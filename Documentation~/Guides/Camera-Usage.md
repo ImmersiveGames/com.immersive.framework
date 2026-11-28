@@ -51,7 +51,7 @@ Additional gameplay cameras such as cutscenes remain game/Cinemachine-owned. The
 
 ## Setup outline
 
-1. On the Game Application, author explicit physical Camera Outputs and their fallback rigs.
+1. On the Game Application, author explicit physical Camera Outputs and their fallback rigs. Boot requires at least one Output with a materialized fallback, including when Player Session is disabled. Run **Apply/Rebuild** on the fallback's Camera Rig Composer and save the prefab. A rig can be valid for Apply/Rebuild before it has a `CinemachineCamera` wired for runtime. In 1.2.3, **Boot Status** in Project Settings reports the missing reference.
 2. Create a `Session Camera Assignment` asset, reference a Rig Prefab with `CameraRigComposer`, then set occurrence, membership and target policies and explicit Outputs. For Individual mode, map each member Slot to its Output on that Assignment.
 3. Reference reusable Assignment assets in the Game Application startup list or in Session Camera command triggers. The asset owns its generated Assignment identity; consumers do not type IDs.
 4. On each Actor occurrence that will be a camera target, author `ActorCameraSubjectAuthoring` and set the intended `ObservationTransform`.

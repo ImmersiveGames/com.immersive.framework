@@ -5,7 +5,7 @@ Immersive Games application around explicit application, Session, Route and
 Activity lifecycles.
 
 `1.1.0` remains the first official Stable compatibility baseline. Package
-version `1.2.0` is Stable; compatibility follows
+releases in the `1.2.x` Stable series follow
 SemVer for contracts explicitly classified Stable, and the package version
 does not promote Experimental or Internal surfaces. Versions before 1.1.0,
 including 1.0.2 and `1.1.0-preview.*`, are historical records and carry no
@@ -22,9 +22,9 @@ reimplementing their primitives.
 
 ## Requirements
 
-- The 1.2.2 source requires Unity `6000.6.10f1` or newer and declares
-  Unity UI (`com.unity.ugui` `2.6.0`) for the loading surface. The registry
-  example below uses the published 1.2.0 package.
+- Published `1.2.2` and the `1.2.3` source candidate require Unity
+  `6000.6.10f1` or newer and declare Unity UI (`com.unity.ugui` `2.6.0`)
+  for the loading surface.
 - Framework `1.2.0` requires Unity `6000.5.0f1` or newer and declares
   Composition `0.1.0-preview.3`, Foundation
   `0.2.3`, Logging `0.2.4`, Cinemachine `3.1.7`, and Input System `1.19.0`.
@@ -48,13 +48,13 @@ scope, then declare the Framework package:
     }
   ],
   "dependencies": {
-    "com.immersive.framework": "1.2.0"
+    "com.immersive.framework": "1.2.2"
   }
 }
 ```
 
-This manifest selects Stable package version `1.2.0`, published through
-[GitHub Releases](https://github.com/ImmersiveGames/com.immersive.framework/releases/tag/v1.2.0)
+This manifest selects Stable package version `1.2.2`, published through
+[GitHub Releases](https://github.com/ImmersiveGames/com.immersive.framework/releases/tag/v1.2.2)
 and [OpenUPM](https://openupm.com/packages/com.immersive.framework/). Package
 Manager does not replace it automatically with another channel or a newer Git
 branch.
@@ -79,7 +79,8 @@ versions before `1.1.0` are not migration baselines for the Stable contract.
 For Framework development from Git, Unity cannot resolve custom-package SemVer
 dependencies to Git packages. Add Framework and each custom package it
 depends on as direct Git dependencies in the project's existing
-`Packages/manifest.json`; the 1.2.0 dependency graph includes:
+`Packages/manifest.json`. The following example lists the custom dependencies
+declared by the 1.2.3 source candidate:
 
 ```json
 {
@@ -111,7 +112,7 @@ SemVer, so do not add a second Composition source in that setup:
     }
   ],
   "dependencies": {
-    "com.immersive.framework": "1.2.0"
+    "com.immersive.framework": "1.2.2"
   }
 }
 ```

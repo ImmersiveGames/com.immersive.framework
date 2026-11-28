@@ -8,14 +8,21 @@ All notable package changes are documented in this file.
   PlayerInputManager limit derived from its Player Session Profile.
 - Reports a missing materialized Camera Session fallback during boot preflight
   and in the Project Settings boot status, before runtime startup.
+- A disposable Unity `6000.6.10f1` project verified the local candidate's
+  repeated limit application and the camera preflight with and without a
+  materialized fallback. Full Play Mode boot and Player admission remain
+  unverified for this candidate.
 
-## [1.2.2] — Release candidate
+## [1.2.2] — Published on OpenUPM
 
 - Declares Unity UI (`com.unity.ugui` `2.6.0`) as a package dependency, carrying
   forward the fix already present in the 1.2.1 source. The published 1.2.0
   package omitted this dependency, which caused compilation failures in clean
   projects when the loading surface referenced `UnityEngine.UI`.
 - Retains the 1.2.1 source baseline of Unity `6000.6.10f1` or newer.
+- A disposable Unity `6000.6.10f1` project imported the OpenUPM package and
+  committed its Startup Route in Play Mode with a materialized fallback and
+  Player Session disabled.
 
 ## [1.2.0] - 2026-11-15 — Stable package release
 

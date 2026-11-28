@@ -8,14 +8,12 @@ Use the Unity and dependency versions listed in the [package README](../../READM
 
 ## Create the application
 
-1. Create a `GameApplicationAsset` from the Immersive Framework asset menu.
-2. Create one or more `RouteAsset` and `ActivityAsset` assets.
-3. Set the application’s `Startup Route` to the first `RouteAsset`.
-4. Configure the Route’s primary scene and, if the Route should open an Activity automatically, its `Startup Activity`.
-5. Create a Persistent Content Scene from `File > New Scene > Immersive Persistent Content`.
-6. Save the resulting scene as a game-owned `.unity` scene and assign it to `GameApplicationAsset > Persistent Content > Content Scene`.
-7. Use the Game Application Inspector action to add or enable that scene in the active Build Profile Scene List.
-8. Use the owning Inspector’s validation action to validate the application and authored content.
+1. Open **Project Settings > Immersive Framework**. Create or assign the **Active Game Application** and confirm that **Performance > Frame Rate** has a valid policy. Assign a **Logging Config** if you want to customize logging. The Framework has default logging settings.
+2. Create or reuse a `RouteAsset`, assign it as the application's **Startup Route**, and assign a primary scene that can load in the active Build Profile. Add a **Startup Activity** only if the Route should open one automatically.
+3. Create a Persistent Content Scene from `File > New Scene > Immersive Persistent Content`. Save it as a game-owned `.unity` scene and assign it to **Game Application > Persistent Content > Content Scene**. Add or enable that scene in the active Build Profile Scene List using the Game Application Inspector.
+4. In **Game Application > Camera Session**, assign a valid Camera Output prefab even if Player Session is disabled. Configure its Unity Camera, Cinemachine Brain, and persistent fallback rig. Run **Apply/Rebuild** on the fallback's Camera Rig Composer and save the prefab with the generated `CinemachineCamera` reference. See [Camera](Camera-Usage.md).
+5. Run the Game Application Inspector validation and check **Boot Status** in Project Settings. In 1.2.3 the boot check reports an unmaterialized fallback before startup.
+6. Open the primary scene and enter Play Mode. Confirm that the Framework started and committed the Startup Route without blocking issues.
 
 The Persistent Content template is a starting composition. It does not create, save, assign or add a consumer scene to the Build Profile automatically.
 
@@ -32,10 +30,10 @@ See [Game Flow](Game-Flow.md) for the ownership model and runtime behavior.
 After the navigation path works, add only the domains the game needs:
 
 - [Player Participation](Player-Usage.md) for a scene-authored Local Player or the experimental manager-provisioned workflow;
-- [Camera](Camera-Usage.md) for Session Camera Outputs and Assignments;
+- [Camera](Camera-Usage.md) for gameplay camera assignments and additional Outputs;
 - [Input and Pause](Pause-Usage.md) for a Player Pause action or authored Pause UI.
 
-These features have their own required composition and validation. A minimal application does not prove optional Player, Camera or Pause authoring is complete.
+Validate Player participation, gameplay camera assignments and Pause separately from the minimum application boot.
 
 ## Samples
 
