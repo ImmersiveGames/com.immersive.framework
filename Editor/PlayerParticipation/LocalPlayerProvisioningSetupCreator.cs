@@ -100,6 +100,53 @@ namespace Immersive.Framework.Editor.PlayerParticipation
             }
         }
 
+        /// <summary>Applies the authored Session slot count to the Input System bridge.</summary>
+        public static bool TryApplyDerivedPlayerLimit(
+            PlayerInputManager manager,
+            PlayerSessionProfile profile,
+            out string issue)
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                issue = "Apply the derived Player limit outside Play Mode.";
+                return false;
+            }
+
+            if (manager == null || profile == null)
+            {
+                issue = "A PlayerInputManager and Player Session Profile are required.";
+                return false;
+            }
+
+            if (!profile.TryValidate(out issue))
+            {
+                return false;
+            }
+
+            int slotCount = profile.SupportedSlotCount;
+            if (manager.maxPlayerCount == slotCount)
+            {
+                issue = string.Empty;
+                return true;
+            }
+
+            var serialized = new SerializedObject(manager);
+            var limit = serialized.FindProperty("m_MaxPlayerCount");
+            if (limit == null)
+            {
+                issue = "The installed Input System does not expose the serialized Player limit.";
+                return false;
+            }
+
+            Undo.RecordObject(manager, "Apply Derived Player Limit");
+            limit.intValue = slotCount;
+            serialized.ApplyModifiedProperties();
+            EditorUtility.SetDirty(manager);
+            PrefabUtility.RecordPrefabInstancePropertyModifications(manager);
+            issue = string.Empty;
+            return true;
+        }
+
         private static void ConfigurePlayerInputManager(
             PlayerInputManager playerInputManager)
         {

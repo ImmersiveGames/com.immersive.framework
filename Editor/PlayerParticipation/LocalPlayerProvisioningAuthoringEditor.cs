@@ -186,10 +186,15 @@ namespace Immersive.Framework.Editor.PlayerParticipation
                             "Apply Derived Player Limit",
                             "Writes PlayerInputManager's serialized limit from the active Game Application Player Session Profile Supported Slots.")))
                 {
-                    ApplyDerivedPlayerInputManagerLimit(
-                        manager,
-                        configuredSlotCount);
-                    MarkValidationOutdated();
+                    if (LocalPlayerProvisioningSetupCreator.TryApplyDerivedPlayerLimit(
+                            manager, gameApplication.DefaultPlayerSessionProfile, out string applyIssue))
+                    {
+                        MarkValidationOutdated();
+                    }
+                    else
+                    {
+                        Debug.LogError(applyIssue, manager);
+                    }
                 }
             }
         }
@@ -235,28 +240,6 @@ namespace Immersive.Framework.Editor.PlayerParticipation
 
             issue = string.Empty;
             return true;
-        }
-
-        private static void ApplyDerivedPlayerInputManagerLimit(
-            PlayerInputManager manager,
-            int configuredSlotCount)
-        {
-            var managerSerializedObject = new SerializedObject(manager);
-            SerializedProperty maxPlayerCount =
-                managerSerializedObject.FindProperty("m_MaxPlayerCount");
-            if (maxPlayerCount == null)
-            {
-                Debug.LogError(
-                    $"PlayerInputManager '{manager.name}' does not expose the serialized max player limit required by this installed Input System version.",
-                    manager);
-                return;
-            }
-
-            Undo.RecordObject(manager, "Apply Derived PlayerInputManager Limit");
-            maxPlayerCount.intValue = configuredSlotCount;
-            managerSerializedObject.ApplyModifiedProperties();
-            EditorUtility.SetDirty(manager);
-            PrefabUtility.RecordPrefabInstancePropertyModifications(manager);
         }
 
         private void DrawValidationSummary()

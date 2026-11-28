@@ -225,7 +225,15 @@ Add Component
 
 ## Manager-Provisioned
 
-Manager-Provisioned owns runtime materialization from provisioning intent:
+Manager-Provisioned owns runtime materialization from provisioning intent.
+
+After assigning the Player Session Profile, use **Apply Derived Player Limit**
+on Local Player Provisioning and save the scene. In Editor automation, call
+`LocalPlayerProvisioningSetupCreator.TryApplyDerivedPlayerLimit` with the
+manager and profile, then save the owner asset or scene. Reapply when Supported
+Slots change.
+
+The runtime sequence is:
 
 ```text
 PlayerSessionProfile

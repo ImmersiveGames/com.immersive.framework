@@ -2,6 +2,13 @@
 
 All notable package changes are documented in this file.
 
+## [1.2.3] — Release candidate
+
+- Exposes one Editor operation for Inspector and CLI authoring to apply the
+  PlayerInputManager limit derived from its Player Session Profile.
+- Reports a missing materialized Camera Session fallback during boot preflight
+  and in the Project Settings boot status, before runtime startup.
+
 ## [1.2.2] — Release candidate
 
 - Declares Unity UI (`com.unity.ugui` `2.6.0`) as a package dependency, carrying

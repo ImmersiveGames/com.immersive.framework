@@ -68,7 +68,7 @@ namespace Immersive.Framework.Bootstrap
                     "Game Application Camera Session configuration is missing.");
             }
 
-            if (!cameraSession.TryValidate(
+            if (!cameraSession.TryValidateForBoot(
                     out string cameraSessionIssue))
             {
                 return FrameworkBootResult.Failed(

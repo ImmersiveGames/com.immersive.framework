@@ -40,6 +40,26 @@ namespace Immersive.Framework.CameraAuthoring
             outputPrefabs != null &&
             outputPrefabs.Count > 0;
 
+        internal bool TryValidateForBoot(out string issue)
+        {
+            if (!TryValidate(out issue))
+            {
+                return false;
+            }
+
+            foreach (GameObject prefab in OutputPrefabs)
+            {
+                var output = prefab.GetComponentInChildren<CameraOutputAuthoring>(true);
+                if (output.FallbackCameraRig.CinemachineCamera == null)
+                {
+                    issue = $"Camera Session Output prefab '{prefab.name}' has no materialized Fallback Camera. Apply/Rebuild its Camera Rig Composer and save the prefab.";
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
         public bool TryValidate(out string issue)
         {
             IReadOnlyList<GameObject> prefabs = OutputPrefabs;
