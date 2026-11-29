@@ -1384,30 +1384,6 @@ namespace Immersive.Framework.ActivityFlow
                 reason);
         }
 
-        private static ActivityContentExecutionParticipantSourceResult
-            MergeParticipantSources(
-                ActivityContentExecutionParticipantSourceRequest request,
-                ActivityContentExecutionParticipantCollection first,
-                ActivityContentExecutionParticipantCollection second,
-                string source,
-                string reason)
-        {
-            IActivityContentExecutionParticipant[] firstParticipants =
-                first.SnapshotParticipants();
-            IActivityContentExecutionParticipant[] secondParticipants =
-                second.SnapshotParticipants();
-            var participants = new List<IActivityContentExecutionParticipant>(
-                firstParticipants.Length + secondParticipants.Length);
-            participants.AddRange(firstParticipants);
-            participants.AddRange(secondParticipants);
-            return ActivityContentExecutionParticipantSourceResult.FromCollection(
-                request,
-                ActivityContentExecutionParticipantCollection.FromParticipants(participants),
-                "ActivityFlowRuntime",
-                reason,
-                "Combined injected and scene-scoped Activity readiness participants.");
-        }
-
         private void ExecuteActivityParticipantExit(
             ActivityParticipantTransitionContext context)
         {

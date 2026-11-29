@@ -6,6 +6,9 @@ All notable package changes are documented in this file.
 
 - Removes the unreferenced Internal type `ProgressionSaveManifestWriteResult`.
 
+- Removes the unreferenced Internal Activity Content lifecycle bridge and
+  participant merge helper; transactional content and event publication remain.
+
 ## [1.2.3] — Release candidate
 
 - Exposes one Editor operation for Inspector and CLI authoring to apply the

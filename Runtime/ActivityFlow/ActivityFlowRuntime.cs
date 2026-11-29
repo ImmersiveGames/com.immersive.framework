@@ -473,16 +473,6 @@ namespace Immersive.Framework.ActivityFlow
             _pauseActivityLifecyclePort = port;
         }
 
-        internal IEventBinding SubscribeActivityEntered(Action<ActivityEnteredEvent> handler)
-        {
-            return _activityEnteredEvents.Subscribe(handler);
-        }
-
-        internal IEventBinding SubscribeActivityExited(Action<ActivityExitedEvent> handler)
-        {
-            return _activityExitedEvents.Subscribe(handler);
-        }
-
         internal IEventBinding SubscribeActivityReadinessUpdates(Action<ActivityReadinessUpdate> handler)
         {
             return _activityReadinessUpdates.Subscribe(handler);
@@ -796,104 +786,6 @@ namespace Immersive.Framework.ActivityFlow
             return roots;
         }
 
-        private ActivityContentExecutionLifecycleResult ExecuteActivityContentLifecycle(
-            ActivityAsset previousActivity,
-            ActivityAsset nextActivity,
-            string source,
-            string reason)
-        {
-            string resolvedSource = NormalizeSource(source);
-            string resolvedReason = NormalizeReason(reason);
-
-            if (previousActivity == null && nextActivity == null)
-            {
-                return ActivityContentExecutionLifecycleResult.None(
-                    resolvedSource,
-                    resolvedReason,
-                    "Activity content execution lifecycle skipped because there is no previous or next Activity.");
-            }
-
-            var participantSourceRequest = new ActivityContentExecutionParticipantSourceRequest(
-                _currentRoute,
-                previousActivity,
-                nextActivity,
-                resolvedSource,
-                resolvedReason);
-            var participantSourceResult = ResolveActivityContentExecutionParticipants(participantSourceRequest);
-            var participants = participantSourceResult.Collection;
-            var enterPlan = default(ActivityContentExecutionPhasePlan);
-            var enterResult = default(ActivityContentExecutionAggregateResult);
-            var exitPlan = default(ActivityContentExecutionPhasePlan);
-            var exitResult = default(ActivityContentExecutionAggregateResult);
-
-            if (previousActivity != null && !ReferenceEquals(previousActivity, nextActivity))
-            {
-                if (TryCreateActivityScopeContext(previousActivity, resolvedSource, resolvedReason, out var exitContext))
-                {
-                    exitPlan = ActivityContentExecutionRequestFactory.CreateExitPlan(
-                        previousActivity,
-                        nextActivity,
-                        exitContext,
-                        participants,
-                        resolvedSource,
-                        resolvedReason);
-                    exitResult = _activityContentExecutionRuntime.ExecutePhasePlan(exitPlan, resolvedSource, resolvedReason);
-                }
-                else
-                {
-                    exitResult = ActivityContentExecutionAggregateResult.RejectedInvalidResults(
-                        ActivityContentExecutionPhase.Exit,
-                        previousActivity,
-                        previousActivity,
-                        nextActivity,
-                        resolvedSource,
-                        resolvedReason,
-                        "Activity content execution exit phase rejected because previous Activity runtime scope context is not available.");
-                }
-            }
-
-            if (nextActivity != null && !ReferenceEquals(previousActivity, nextActivity))
-            {
-                if (TryCreateActivityScopeContext(nextActivity, resolvedSource, resolvedReason, out var enterContext))
-                {
-                    enterPlan = ActivityContentExecutionRequestFactory.CreateEnterPlan(
-                        nextActivity,
-                        previousActivity,
-                        enterContext,
-                        participants,
-                        resolvedSource,
-                        resolvedReason);
-                    enterResult = _activityContentExecutionRuntime.ExecutePhasePlan(enterPlan, resolvedSource, resolvedReason);
-                }
-                else
-                {
-                    enterResult = ActivityContentExecutionAggregateResult.RejectedInvalidResults(
-                        ActivityContentExecutionPhase.Enter,
-                        nextActivity,
-                        previousActivity,
-                        nextActivity,
-                        resolvedSource,
-                        resolvedReason,
-                        "Activity content execution enter phase rejected because next Activity runtime scope context is not available.");
-                }
-            }
-
-            var activity = nextActivity != null ? nextActivity : previousActivity;
-            return ActivityContentExecutionLifecycleResult.FromResults(
-                activity,
-                previousActivity,
-                nextActivity,
-                participantSourceResult,
-                participants,
-                enterPlan,
-                enterResult,
-                exitPlan,
-                exitResult,
-                resolvedSource,
-                resolvedReason,
-                "Activity content execution lifecycle integrated with ActivityFlow using the currently resolved participant collection.");
-        }
-
         private ActivityContentExecutionParticipantSourceResult ResolveActivityContentExecutionParticipants(
             ActivityContentExecutionParticipantSourceRequest request)
         {
@@ -984,55 +876,6 @@ namespace Immersive.Framework.ActivityFlow
             }
 
             return _runtimeContentRuntime.TryCreateScopeContext(CreateActivityOwner(activity), source, reason, out context);
-        }
-
-        private ActivityContentApplyResult ApplyActivityContentThroughLifecycleEvents(
-            ActivityAsset previousActivity,
-            ActivityAsset nextActivity,
-            string source,
-            string reason)
-        {
-            string resolvedSource = NormalizeSource(source);
-            string resolvedReason = NormalizeReason(reason);
-            var discoveryScope =
-                _activitySceneCompositionRuntime.CreateActivityContentDiscoveryScope(
-                    previousActivity,
-                    nextActivity);
-            _activityContentRuntime.SetDiscoveryScope(discoveryScope);
-            _activityContentRuntime.ClearLastApplyResult();
-
-            ActivityContentRuntime.ActivityContentTransitionContext transition =
-                _activityContentRuntime.PrepareActivityContentTransition(
-                    previousActivity,
-                    nextActivity,
-                    resolvedSource,
-                    resolvedReason);
-            _activityContentRuntime.ExitPreviousActivityContent(transition);
-            _activityContentRuntime.EnterTargetActivityContent(transition);
-            ActivityContentApplyResult result =
-                _activityContentRuntime.CompleteActivityContentTransition(
-                    transition);
-            NotifyActivityEntryCompleted(nextActivity);
-
-            // Events are completed facts. They no longer drive content mutation.
-            PublishActivityTransition(
-                previousActivity,
-                nextActivity,
-                resolvedSource,
-                resolvedReason);
-            return result;
-        }
-        private void PublishActivityTransition(ActivityAsset previousActivity, ActivityAsset nextActivity, string source, string reason)
-        {
-            if (previousActivity != null && !ReferenceEquals(previousActivity, nextActivity))
-            {
-                _activityExitedEvents.Publish(new ActivityExitedEvent(previousActivity, nextActivity, source, reason));
-            }
-
-            if (nextActivity != null && !ReferenceEquals(previousActivity, nextActivity))
-            {
-                _activityEnteredEvents.Publish(new ActivityEnteredEvent(nextActivity, previousActivity, source, reason));
-            }
         }
 
         private RuntimeScopeLifecycleResult CreateActivityScopeRoot(ActivityAsset activity, string source, string reason)
