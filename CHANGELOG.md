@@ -2,6 +2,10 @@
 
 All notable package changes are documented in this file.
 
+## [1.3.0] — Release candidate
+
+- Removes the unreferenced Internal type `ProgressionSaveManifestWriteResult`.
+
 ## [1.2.3] — Release candidate
 
 - Exposes one Editor operation for Inspector and CLI authoring to apply the
