@@ -157,6 +157,11 @@ same operational owner used by Route/Activity composition.
 
 ## Query on demand
 
+From 1.3.0, the Route-bound Slot and exact-occurrence query behavior for the
+minimum composed local Player flow is Stable. See
+[IF-ADR-049 Amendment 002](../Architecture/ADRs/IF-ADR-049-AMENDMENT-002-STABLE-LOCAL-PLAYER-OCCURRENCE-QUERY.md)
+for the selectors, replacement and release guarantees.
+
 Use `ActorOccurrenceReferenceBinding` to follow one selector over time. Use the
 query role when targets are only known at runtime. For example, `ActorId`s may
 come from an Actor Group or from evidence a gameplay system holds, and the system

@@ -1,5 +1,10 @@
 # Object Entry Occurrence Queries
 
+From 1.3.0, resolution of scene-authored Object Entries through a committed
+Route or Activity query owner has a bounded Stable behavior contract.
+See [IF-ADR-014](../Architecture/ADRs/IF-ADR-014-STABLE-OBJECT-ENTRY-OCCURRENCE-QUERY.md).
+
+
 Use this API when a game system already has a logical `ObjectEntryId` and needs
 the current physical GameObject associated with it under admitted Route or
 Activity content. The query reuses the Framework's owner-aware Runtime Content

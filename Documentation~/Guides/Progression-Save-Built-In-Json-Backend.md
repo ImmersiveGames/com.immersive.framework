@@ -1,5 +1,10 @@
 # Progression Save — Built-in JSON Backend
 
+From 1.3.0, sequential local slot persistence through the store port has a
+bounded Stable behavior guarantee. See
+[IF-ADR-018 promotion](../Architecture/ADRs/IF-ADR-018-STABLE-LOCAL-JSON-SLOT-PERSISTENCE.md)
+for the scope and evidence.
+
 Status: **Official built-in minimum backend — ADR018-B technically certified**  
 Backend: `JsonProgressionSaveStore`  
 Concrete API maturity: **Experimental; ADR018-C product composition is certified**

@@ -367,6 +367,19 @@ namespace Immersive.Framework.ActivityFlow
                 transaction.MarkTargetParticipantsEntered(
                     "Target Activity participants entered before scene content.");
 
+                string stagedSceneActivationIssue =
+                    _activitySceneCompositionRuntime.ActivateCommittedTargetScenes(
+                        nextActivity,
+                        planEntry => contentTransition?.SuppressTargetScene(
+                            planEntry.ScenePath,
+                            planEntry.SceneName));
+                if (!string.IsNullOrWhiteSpace(stagedSceneActivationIssue))
+                {
+                    targetCompositionIssue = string.IsNullOrWhiteSpace(targetCompositionIssue)
+                        ? stagedSceneActivationIssue
+                        : targetCompositionIssue + " " + stagedSceneActivationIssue;
+                }
+
                 _activityContentRuntime.EnterTargetActivityContent(
                     contentTransition);
                 transaction.MarkTargetContentEntered(
@@ -489,7 +502,7 @@ namespace Immersive.Framework.ActivityFlow
                     sceneReleaseSucceeded,
                     string.IsNullOrEmpty(targetCompositionIssue) && string.IsNullOrEmpty(previousCompositionCleanupIssue)
                         ? "Activity transition reached a terminal committed result."
-                        : "Activity authority committed with an Object Entry composition lifecycle issue. " +
+                        : "Activity authority committed with a target composition lifecycle issue. " +
                           targetCompositionIssue + " " + previousCompositionCleanupIssue);
                 FinishActivityTransition(transaction);
 
@@ -1094,7 +1107,7 @@ namespace Immersive.Framework.ActivityFlow
                 $"Activity transition threw '{exception.GetType().Name}': {exception.Message}";
             if (!string.IsNullOrEmpty(targetCompositionIssue))
             {
-                diagnostic += " Target Object Entry composition activation remains incomplete. " +
+                diagnostic += " Target composition activation remains incomplete. " +
                     targetCompositionIssue;
             }
 

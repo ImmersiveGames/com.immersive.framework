@@ -10,8 +10,8 @@ namespace Immersive.Framework.Editor.Authoring
     {
         private static readonly GUIContent DescriptionLabel =
             new GUIContent(
-                "Description",
-                "Optional note describing the Activity-owned scene composition.");
+                "Purpose",
+                "Optional note describing this Activity's scene composition.");
 
         private static readonly GUIContent SceneLabel =
             new GUIContent(
@@ -25,23 +25,28 @@ namespace Immersive.Framework.Editor.Authoring
 
         private static readonly GUIContent ContentIdLabel =
             new GUIContent(
-                "Content Id",
+                "Stable Content ID",
                 "Stable identity for this scene within the Activity Content Profile. It does not change when the scene asset is renamed.");
 
         private static readonly GUIContent RequirednessLabel =
             new GUIContent(
-                "Requiredness",
-                "Defines whether failure to resolve this scene blocks Activity content composition.");
+                "Load Requirement",
+                "Required scenes block Activity composition if they cannot be loaded. Optional scenes do not.");
 
         private static readonly GUIContent LoadModeLabel =
             new GUIContent(
-                "Load Mode",
+                "Load Method",
                 "How Activity scene composition loads this scene.");
 
         private static readonly GUIContent ReleasePolicyLabel =
             new GUIContent(
-                "Release Policy",
-                "Controls when this Activity-owned scene is released.");
+                "When Activity Changes",
+                "Choose whether this Activity-owned scene is released or kept when another Activity becomes active. Route changes always release Activity-owned scenes.");
+
+        private static readonly GUIContent ActivationPolicyLabel =
+            new GUIContent(
+                "When Content Becomes Active",
+                "Staged activation requires one inactive ActivityContentActivationRoot at the top level of the scene.");
 
         private static readonly GUIContent ValidateLabel =
             new GUIContent(
@@ -73,7 +78,7 @@ namespace Immersive.Framework.Editor.Authoring
             serializedObject.UpdateIfRequiredOrScript();
 
             EditorGUILayout.LabelField(
-                "Activity Content Profile",
+                "Activity Scene Profile",
                 EditorStyles.boldLabel);
 
             DrawProfile();
@@ -94,7 +99,7 @@ namespace Immersive.Framework.Editor.Authoring
 
         private void DrawProfile()
         {
-            DrawSection("Profile");
+            DrawSection("Profile Purpose");
 
             EditorGUILayout.PropertyField(
                 _description,
@@ -103,7 +108,7 @@ namespace Immersive.Framework.Editor.Authoring
 
         private void DrawScenes()
         {
-            DrawSection($"Activity Scenes ({_scenes.arraySize})");
+            DrawSection($"Activity-Owned Scenes ({_scenes.arraySize})");
 
             if (_scenes.arraySize == 0)
             {
@@ -169,7 +174,7 @@ namespace Immersive.Framework.Editor.Authoring
 
         private void DrawSceneList()
         {
-            DrawSection("Build Profile Scene List");
+            DrawSection("Activity Scenes in Build Settings");
 
             BuildSceneListAuthoringUtility
                 .DrawAction(
@@ -194,6 +199,8 @@ namespace Immersive.Framework.Editor.Authoring
                 entry.FindPropertyRelative("loadMode");
             SerializedProperty releasePolicy =
                 entry.FindPropertyRelative("releasePolicy");
+            SerializedProperty activationPolicy =
+                entry.FindPropertyRelative("activationPolicy");
 
             SceneAsset currentScene =
                 LoadSceneAsset(scenePath.stringValue);
@@ -270,8 +277,8 @@ namespace Immersive.Framework.Editor.Authoring
 
                     if (GUILayout.Button(
                             new GUIContent(
-                                "Use Suggested Id",
-                                "Creates a deterministic Content Id from the selected Scene name."),
+                                "Use Suggested ID",
+                                "Suggests a stable Content ID from the selected Scene name."),
                             GUILayout.Width(132f)))
                     {
                         ApplySuggestedContentId(
@@ -292,6 +299,10 @@ namespace Immersive.Framework.Editor.Authoring
             EditorGUILayout.PropertyField(
                 releasePolicy,
                 ReleasePolicyLabel);
+
+            EditorGUILayout.PropertyField(
+                activationPolicy,
+                ActivationPolicyLabel);
 
             if (selectedScene == null)
             {
@@ -320,6 +331,9 @@ namespace Immersive.Framework.Editor.Authoring
                         FrameworkAuthoringValidator
                             .ValidateActivityContentProfile(
                                 (ActivityContentProfileAsset)target);
+                    _lastValidationReport.AddRange(
+                        ActivityContentSceneActivationAuthoringValidator.Validate(
+                            (ActivityContentProfileAsset)target));
 
                     _validationOutdated = false;
                 }

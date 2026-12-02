@@ -10,8 +10,8 @@ namespace Immersive.Framework.Performance
     /// </summary>
     [Serializable]
     [FrameworkApiStatus(
-        FrameworkApiStatus.Experimental,
-        "Application-level frame pacing authoring introduced by IF-APPLICATION-FRAME-RATE-01.")]
+        FrameworkApiStatus.Stable,
+        "Persisted project frame-rate intent and validation under IF-ADR-017.")]
     public sealed class ApplicationFrameRatePolicy
     {
         [SerializeField]

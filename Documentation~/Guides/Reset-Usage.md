@@ -1,5 +1,8 @@
 # Reset Usage
 
+For the Stable single Object active-state Reset behavior from 1.3.0, see
+[IF-ADR-035](../Architecture/ADRs/IF-ADR-035-STABLE-DIRECT-OBJECT-ACTIVE-RESET.md).
+
 Status: IF-ADR-035 Resettable / Composition / Target model implemented; RESET-035-H removes the legacy Adapter path. Consumer scenarios 1-8 were integrated and manually validated in planet-devourer on the earlier canonical model as of 2026-10-02. UPM release validation remains separate.
 Last updated: 2026-10-12
 

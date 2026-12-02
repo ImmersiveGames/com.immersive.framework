@@ -87,6 +87,8 @@ namespace Immersive.Framework.Editor.Validation
                     validationMode);
                 FrameworkResetRestartAuthoringValidator
                     .ValidateOpenScenes(report);
+                PlayerSelectionFlowAuthoringValidator
+                    .ValidateOpenScenes(report);
             }
 
             if (!report.HasIssues)
@@ -848,46 +850,6 @@ namespace Immersive.Framework.Editor.Validation
             }
 
             return components.ToArray();
-        }
-
-        private static void ValidateExactSceneComponentCount<TComponent>(
-            FrameworkAuthoringValidationReport report,
-            Object owner,
-            Scene scene,
-            string label)
-            where TComponent : Component
-        {
-            int count =
-                CountSceneComponents<TComponent>(scene);
-
-            if (count == 1)
-            {
-                return;
-            }
-
-            report.AddError(
-                $"Persistent Content Scene requires exactly one {label}, but found '{count}'.",
-                owner);
-        }
-
-        private static void ValidateMaximumSceneComponentCount<TComponent>(
-            FrameworkAuthoringValidationReport report,
-            Object owner,
-            Scene scene,
-            string label,
-            int maximum)
-            where TComponent : Component
-        {
-            int count = CountSceneComponents<TComponent>(scene);
-
-            if (count <= maximum)
-            {
-                return;
-            }
-
-            report.AddError(
-                $"Persistent Content Scene permits at most '{maximum}' {label}, but found '{count}'.",
-                owner);
         }
 
         private static int CountSceneComponents<TComponent>(

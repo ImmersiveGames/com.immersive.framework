@@ -9,7 +9,7 @@ namespace Immersive.Framework.CameraAuthoring
     /// Exact asset reference is definition authority. OutputId is a stable projection only.
     /// </summary>
     [CreateAssetMenu(fileName = "Camera Output", menuName = "Immersive Framework/Camera/Camera Output")]
-    [FrameworkApiStatus(FrameworkApiStatus.Experimental, "CAMERA-027-A authored definition identity.")]
+    [FrameworkApiStatus(FrameworkApiStatus.Stable, "Authored physical Output identity and CameraOutputId projection under IF-ADR-032.")]
     public sealed class CameraOutputDefinition : ScriptableObject
     {
         [SerializeField, HideInInspector] private string stableId = string.Empty;

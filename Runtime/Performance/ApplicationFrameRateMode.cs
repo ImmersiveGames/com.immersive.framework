@@ -6,8 +6,8 @@ namespace Immersive.Framework.Performance
     /// Selects the application-level frame pacing policy applied during framework boot.
     /// </summary>
     [FrameworkApiStatus(
-        FrameworkApiStatus.Experimental,
-        "Application-level frame pacing authoring introduced by IF-APPLICATION-FRAME-RATE-01.")]
+        FrameworkApiStatus.Stable,
+        "Serialized project frame-rate modes under IF-ADR-017.")]
     public enum ApplicationFrameRateMode
     {
         /// <summary>

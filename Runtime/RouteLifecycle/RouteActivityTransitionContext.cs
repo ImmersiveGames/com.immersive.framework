@@ -4,7 +4,7 @@ using Immersive.Framework.ApiStatus;
 namespace Immersive.Framework.RouteLifecycle
 {
     /// <summary>Read-only facts for one committed Activity transition in a Route.</summary>
-    [FrameworkApiStatus(FrameworkApiStatus.Experimental, "Route-scoped observation of committed Activity transitions.")]
+    [FrameworkApiStatus(FrameworkApiStatus.Stable, "Read-only committed Activity transition facts under IF-ADR-041.")]
     public readonly struct RouteActivityTransitionContext
     {
         internal RouteActivityTransitionContext(

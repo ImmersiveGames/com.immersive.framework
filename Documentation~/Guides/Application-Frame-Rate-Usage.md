@@ -1,6 +1,6 @@
 # Application Frame Rate
 
-Status: Current Stage A product surface; ADR017-A5 technically certified
+Status: Stable project policy and boot behavior from 1.3.0. See the [promotion decision](../Architecture/ADRs/IF-ADR-017-STABLE-PROJECT-FRAME-RATE-POLICY.md).
 Architecture: `IF-ADR-017 — Application Frame Rate Project Authority`
 
 ## Purpose

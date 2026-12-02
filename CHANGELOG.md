@@ -2,14 +2,81 @@
 
 All notable package changes are documented in this file.
 
-## [1.3.0] — Release candidate
+## [1.3.0] — Local Git release
 
 - Removes the unreferenced Internal type `ProgressionSaveManifestWriteResult`.
 
 - Removes the unreferenced Internal Activity Content lifecycle bridge and
   participant merge helper; transactional content and event publication remain.
 
-## [1.2.3] — Release candidate
+- Updates the Composition kernel dependency from preview.3 to Stable 0.1.0.
+  Framework-owned Actor and Object Entry composition APIs remain Experimental.
+  Publish Composition 0.1.0 before distributing Framework 1.3.0.
+
+- Keeps Object Entry composition close retryable after protected-root
+  detach failures and preserves prerequisites while dependent cleanup is pending.
+
+- Removes the unreferenced Internal Local Contribution discovery and validation
+  pipeline. Route and Activity contribution components and public local identity
+  values remain available.
+
+- Removes the unreferenced Experimental passive Transition plan, observation
+  policy and effect snapshot types.
+
+- Removes two unreferenced Internal helpers for flow diagnostics and scope-tail
+  operations.
+
+- Removes the unreferenced Experimental local Player provisioning access
+  snapshot.
+
+- Removes unused Experimental generic RuntimeContent Unity adapter proofs and
+  their adapter interfaces; logical request/result/handle contracts remain.
+
+- Removes two unreferenced private scene-component count validation wrappers.
+
+- Promotes Route-scoped observation of committed Activity transitions and its
+  read-only context. See
+  [IF-ADR-041 promotion](Documentation~/Architecture/ADRs/IF-ADR-041-STABLE-ACTIVITY-TRANSITION-OBSERVATION.md).
+
+- Promotes the minimum Scene-Provided local Player flow: automatic adoption
+  on Activity entry, physical retention across an Activity switch in the same
+  Route, and release after controlled Session stop. See
+  [IF-ADR-003 promotion](Documentation~/Architecture/ADRs/IF-ADR-003-STABLE-MINIMUM-SCENE-PROVIDED-PLAYER-FLOW.md).
+
+- Promotes direct Object Reset of one registered Route subject with an
+  explicit active-state baseline. See
+  [IF-ADR-035 promotion](Documentation~/Architecture/ADRs/IF-ADR-035-STABLE-DIRECT-OBJECT-ACTIVE-RESET.md).
+
+- Promotes sequential local JSON slot write, reopen, read and delete through
+  the Progression Save store port. See
+  [IF-ADR-018 promotion](Documentation~/Architecture/ADRs/IF-ADR-018-STABLE-LOCAL-JSON-SLOT-PERSISTENCE.md).
+
+- Promotes the bounded single local Player camera sequence: initial
+  fallback, exact Output binding after Join, and fallback after Leave.
+  See [IF-ADR-043](Documentation~/Architecture/ADRs/IF-ADR-043-STABLE-SINGLE-PLAYER-CAMERA-OUTPUT.md).
+
+- Promotes the project Frame Rate policy, serialized modes and their
+  application of Unity settings at boot to Stable. See
+  [IF-ADR-017 promotion](Documentation~/Architecture/ADRs/IF-ADR-017-STABLE-PROJECT-FRAME-RATE-POLICY.md).
+
+- Promotes the bounded read-only Object Entry occurrence query under
+  committed Route or Activity owners. See
+  [IF-ADR-014 promotion](Documentation~/Architecture/ADRs/IF-ADR-014-STABLE-OBJECT-ENTRY-OCCURRENCE-QUERY.md).
+
+- Promotes the bounded Route-scoped Actor occurrence query for the minimum
+  composed local Player, including Slot and exact-instance selection,
+  replacement and controlled owner release. See
+  [IF-ADR-049 Amendment 002](Documentation~/Architecture/ADRs/IF-ADR-049-AMENDMENT-002-STABLE-LOCAL-PLAYER-OCCURRENCE-QUERY.md).
+
+- Promotes `CameraOutputDefinition` authored identity to Stable, including
+  persistence, the `CameraOutputId` projection and duplicate rejection
+  within a Camera Session.
+
+- Promotes the bounded single local Manager-Provisioned Player flow with one
+  authored visual Base part and successful controlled Session stop. See
+  [IF-ADR-046 Amendment 004](Documentation~/Architecture/ADRs/IF-ADR-046-AMENDMENT-004-MINIMUM-COMPOSED-PLAYER-FLOW.md).
+
+## [1.2.3] — Published on OpenUPM
 
 - Exposes one Editor operation for Inspector and CLI authoring to apply the
   PlayerInputManager limit derived from its Player Session Profile.
@@ -17,8 +84,9 @@ All notable package changes are documented in this file.
   and in the Project Settings boot status, before runtime startup.
 - A disposable Unity `6000.6.10f1` project verified the local candidate's
   repeated limit application and the camera preflight with and without a
-  materialized fallback. Full Play Mode boot and Player admission remain
-  unverified for this candidate.
+  materialized fallback. A later OpenUPM consumer run recorded successful boot,
+  Join, Actor visual materialization and controlled stop for the bounded
+  single-Player scenario described in IF-ADR-046 Amendment 004.
 
 ## [1.2.2] — Published on OpenUPM
 

@@ -22,7 +22,8 @@ namespace Immersive.Framework.ActivityFlow
             ActivityContentReleasePolicy releasePolicy,
             ActivityOperationSceneAction action,
             int executionOrder,
-            bool isAlreadyLoaded)
+            bool isAlreadyLoaded,
+            ActivityContentSceneActivationPolicy activationPolicy = ActivityContentSceneActivationPolicy.ActivateOnLoad)
         {
             ContentIdentity = contentIdentity;
             ContentId = Normalize(contentId);
@@ -31,6 +32,7 @@ namespace Immersive.Framework.ActivityFlow
             Requiredness = requiredness;
             LoadMode = loadMode;
             ReleasePolicy = releasePolicy;
+            ActivationPolicy = activationPolicy;
             Action = action;
             ExecutionOrder = executionOrder;
             IsAlreadyLoaded = isAlreadyLoaded;
@@ -54,6 +56,8 @@ namespace Immersive.Framework.ActivityFlow
 
         public ActivityContentReleasePolicy ReleasePolicy { get; }
 
+        public ActivityContentSceneActivationPolicy ActivationPolicy { get; }
+
         public ActivityOperationSceneAction Action { get; }
 
         public int ExecutionOrder { get; }
@@ -70,6 +74,10 @@ namespace Immersive.Framework.ActivityFlow
 
         public bool IsSceneSideEffect => (IsLoad || IsRelease) && !IsAlreadyLoaded;
 
+        public bool RequiresPreCommitVisualOcclusion =>
+            IsLoad && IsSceneSideEffect &&
+            ActivationPolicy == ActivityContentSceneActivationPolicy.ActivateOnLoad;
+
         public bool HasBlockingDeclarationIssue => !HasContentIdentity || !HasScene;
 
         public string ToDiagnosticString()
@@ -82,7 +90,7 @@ namespace Immersive.Framework.ActivityFlow
 
             string identity = HasContentIdentity ? ContentIdentity.StableText : "<missing>";
             string contentId = ContentId.ToDiagnosticText("<missing>");
-            return $"identity='{identity}' id='{contentId}' action='{Action}' scene='{scene}' requiredness='{Requiredness}' loadMode='{LoadMode}' releasePolicy='{ReleasePolicy}' order='{ExecutionOrder}' alreadyLoaded='{IsAlreadyLoaded}' sideEffect='{IsSceneSideEffect}' blockingDeclarationIssue='{HasBlockingDeclarationIssue}'";
+            return $"identity='{identity}' id='{contentId}' action='{Action}' scene='{scene}' requiredness='{Requiredness}' loadMode='{LoadMode}' releasePolicy='{ReleasePolicy}' activationPolicy='{ActivationPolicy}' order='{ExecutionOrder}' alreadyLoaded='{IsAlreadyLoaded}' sideEffect='{IsSceneSideEffect}' blockingDeclarationIssue='{HasBlockingDeclarationIssue}'";
         }
 
         public static ActivityOperationPlanSceneEntry FromCompositionPlanEntry(
@@ -99,7 +107,8 @@ namespace Immersive.Framework.ActivityFlow
                 entry.ReleasePolicy,
                 ActivityOperationSceneAction.Load,
                 entry.ExecutionOrder,
-                isAlreadyLoaded);
+                isAlreadyLoaded,
+                entry.ActivationPolicy);
         }
 
         public static ActivityOperationPlanSceneEntry ForRelease(
@@ -110,7 +119,8 @@ namespace Immersive.Framework.ActivityFlow
             FrameworkContentRequiredness requiredness,
             ActivityContentSceneLoadMode loadMode,
             ActivityContentReleasePolicy releasePolicy,
-            int executionOrder)
+            int executionOrder,
+            ActivityContentSceneActivationPolicy activationPolicy = ActivityContentSceneActivationPolicy.ActivateOnLoad)
         {
             return new ActivityOperationPlanSceneEntry(
                 contentIdentity,
@@ -122,7 +132,8 @@ namespace Immersive.Framework.ActivityFlow
                 releasePolicy,
                 ActivityOperationSceneAction.Release,
                 executionOrder,
-                false);
+                false,
+                activationPolicy);
         }
 
         private static string Normalize(string value)

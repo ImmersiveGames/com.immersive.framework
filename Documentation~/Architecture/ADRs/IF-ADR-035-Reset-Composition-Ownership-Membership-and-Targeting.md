@@ -101,7 +101,7 @@ Reset registration must follow this transaction-aware pattern for Route and Acti
 
 `RuntimeMaterializationRequest` carries runtime ownership information.
 
-`UnityPrefabRuntimeMaterializationAdapter` currently instantiates and records the physical object but does not integrate Reset registration.
+At the time of this ADR's implementation review, `UnityPrefabRuntimeMaterializationAdapter` instantiated and recorded the physical object but did not integrate Reset registration. That Experimental proof type was removed as unreferenced in Framework 1.3.0.
 
 Runtime-created Reset content must consume the materialization owner instead of attempting to infer a current global owner.
 

@@ -269,6 +269,11 @@ namespace Immersive.Framework.Editor.Validation
                     entry.HasScene,
                     entry.Requiredness,
                     entryLabel);
+                ActivityContentSceneActivationAuthoringValidator.ValidateEntry(
+                    report,
+                    profile,
+                    entry,
+                    entryLabel);
             }
         }
 

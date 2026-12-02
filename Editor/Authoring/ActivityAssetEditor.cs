@@ -19,7 +19,7 @@ namespace Immersive.Framework.Editor.Authoring
 
         private static readonly GUIContent DescriptionLabel =
             new GUIContent(
-                "Description",
+                "Purpose",
                 "Optional note describing the purpose of this Activity.");
 
         private static readonly GUIContent ParticipationLabel =
@@ -39,27 +39,27 @@ namespace Immersive.Framework.Editor.Authoring
 
         private static readonly GUIContent ReadinessLabel =
             new GUIContent(
-                "Ready When",
+                "Each Player Must Reach",
                 "Minimum cumulative readiness required from every participating Player: joined, Actor selected, logical Actor prepared, or fully gameplay ready.");
 
         private static readonly GUIContent ContentProfileLabel =
             new GUIContent(
-                "Content Profile",
+                "Activity Scene Profile",
                 "Optional Activity-owned scenes composed and released with this Activity.");
 
         private static readonly GUIContent PlayerRelocationLabel =
             new GUIContent(
-                "Player Relocation",
+                "Relocate Players on Entry",
                 "Optional contextual relocation of an already admitted Session Player. Route spatial entry remains Route-owned and independent.");
 
         private static readonly GUIContent EntryReadinessPolicyLabel =
             new GUIContent(
-                "Policy",
+                "Readiness at Entry",
                 "Observe Only releases presentation normally. Wait Covered retains visual cover. Wait Visible reveals preparation while retaining the gameplay capability gate.");
 
         private static readonly GUIContent PresentationLabel =
             new GUIContent(
-                "Presentation",
+                "Visual Transition",
                 "Controls whether Activity changes are seamless, use a fade, or use fade with loading presentation.");
 
         private static readonly GUIContent TransitionGateLabel =
@@ -151,6 +151,7 @@ namespace Immersive.Framework.Editor.Authoring
             DrawPlayers();
             DrawActivityContent();
             DrawSceneList();
+            DrawPlayerPlacement();
             DrawActivityEntryReadiness();
             DrawTransition();
             DrawValidation();
@@ -168,7 +169,7 @@ namespace Immersive.Framework.Editor.Authoring
 
         private void DrawOverview()
         {
-            DrawSection("Overview");
+            DrawSection("Activity Identity & Purpose");
 
             EditorGUILayout.PropertyField(
                 _activityName,
@@ -181,7 +182,7 @@ namespace Immersive.Framework.Editor.Authoring
 
         private void DrawPlayers()
         {
-            DrawSection("Players");
+            DrawSection("Participants");
 
             EditorGUILayout.PropertyField(
                 _playerParticipationProjectionMode,
@@ -203,9 +204,6 @@ namespace Immersive.Framework.Editor.Authoring
                 _playerParticipationRequirementLevel,
                 ReadinessLabel);
 
-            EditorGUILayout.PropertyField(
-                _playerRelocationPolicy,
-                PlayerRelocationLabel);
         }
 
         private bool UsesExplicitSlots()
@@ -220,7 +218,7 @@ namespace Immersive.Framework.Editor.Authoring
 
         private void DrawActivityContent()
         {
-            DrawSection("Activity Content");
+            DrawSection("Activity-Owned Scenes");
 
             EditorGUILayout.PropertyField(
                 _activityContentProfile,
@@ -234,8 +232,8 @@ namespace Immersive.Framework.Editor.Authoring
             {
                 if (GUILayout.Button(
                         new GUIContent(
-                            "Create Content Profile",
-                            "Creates and assigns an Activity Content Profile before scenes are added.")))
+                            "Create Scene Profile",
+                            "Creates and assigns an Activity Scene Profile before Activity-owned scenes are added.")))
                 {
                     ActivityContentProfileAsset created =
                         ImmersiveFrameworkEditorSettingsUtility
@@ -257,8 +255,8 @@ namespace Immersive.Framework.Editor.Authoring
 
             if (GUILayout.Button(
                     new GUIContent(
-                        "Open Content Profile",
-                        "Opens the assigned Profile to add Scenes, configure policies and run detailed validation.")))
+                        "Open Scene Profile",
+                        "Opens the assigned Activity Scene Profile to edit scenes, configure policies and validate.")))
             {
                 Selection.activeObject = profile;
                 EditorGUIUtility.PingObject(profile);
@@ -267,7 +265,7 @@ namespace Immersive.Framework.Editor.Authoring
 
         private void DrawSceneList()
         {
-            DrawSection("Build Profile Scene List");
+            DrawSection("Activity Scenes in Build Settings");
 
             BuildSceneListAuthoringUtility
                 .DrawAction(
@@ -280,7 +278,7 @@ namespace Immersive.Framework.Editor.Authoring
             ActivityContentProfileAsset profile)
         {
             EditorGUILayout.LabelField(
-                "Scenes",
+                "Activity-owned scenes",
                 profile.SceneCount.ToString());
 
             for (int index = 0;
@@ -303,9 +301,18 @@ namespace Immersive.Framework.Editor.Authoring
             }
         }
 
+        private void DrawPlayerPlacement()
+        {
+            DrawSection("Player Placement");
+
+            EditorGUILayout.PropertyField(
+                _playerRelocationPolicy,
+                PlayerRelocationLabel);
+        }
+
         private void DrawActivityEntryReadiness()
         {
-            DrawSection("Activity Entry Readiness");
+            DrawSection("Entry Readiness");
 
             EditorGUILayout.PropertyField(
                 _activityEntryReadinessPolicy,
@@ -381,7 +388,7 @@ namespace Immersive.Framework.Editor.Authoring
 
         private void DrawTransition()
         {
-            DrawSection("Transition");
+            DrawSection("Activity Transition");
 
             EditorGUILayout.PropertyField(
                 _visualTransitionMode,

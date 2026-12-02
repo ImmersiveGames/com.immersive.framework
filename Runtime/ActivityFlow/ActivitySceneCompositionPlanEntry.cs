@@ -20,6 +20,7 @@ namespace Immersive.Framework.ActivityFlow
             FrameworkContentRequiredness requiredness,
             ActivityContentSceneLoadMode loadMode,
             ActivityContentReleasePolicy releasePolicy,
+            ActivityContentSceneActivationPolicy activationPolicy,
             int executionOrder,
             bool hasExplicitContentId)
         {
@@ -30,6 +31,7 @@ namespace Immersive.Framework.ActivityFlow
             Requiredness = requiredness;
             LoadMode = loadMode;
             ReleasePolicy = releasePolicy;
+            ActivationPolicy = activationPolicy;
             ExecutionOrder = executionOrder;
             HasExplicitContentId = hasExplicitContentId;
         }
@@ -51,6 +53,8 @@ namespace Immersive.Framework.ActivityFlow
         public ActivityContentSceneLoadMode LoadMode { get; }
 
         public ActivityContentReleasePolicy ReleasePolicy { get; }
+
+        public ActivityContentSceneActivationPolicy ActivationPolicy { get; }
 
         public int ExecutionOrder { get; }
 
@@ -75,7 +79,7 @@ namespace Immersive.Framework.ActivityFlow
 
             string identity = HasContentIdentity ? ContentIdentity.StableText : "<missing>";
             string contentId = ContentId.ToDiagnosticText("<missing>");
-            return $"identity='{identity}' id='{contentId}' scene='{scene}' requiredness='{Requiredness}' loadMode='{LoadMode}' releasePolicy='{ReleasePolicy}' order='{ExecutionOrder}' explicitId='{HasExplicitContentId}' executionReady='{IsExecutionReady}'";
+            return $"identity='{identity}' id='{contentId}' scene='{scene}' requiredness='{Requiredness}' loadMode='{LoadMode}' releasePolicy='{ReleasePolicy}' activationPolicy='{ActivationPolicy}' order='{ExecutionOrder}' explicitId='{HasExplicitContentId}' executionReady='{IsExecutionReady}'";
         }
 
         public static ActivitySceneCompositionPlanEntry FromEntry(
@@ -89,6 +93,7 @@ namespace Immersive.Framework.ActivityFlow
             var requiredness = entry?.Requiredness ?? FrameworkContentRequiredness.Optional;
             var loadMode = entry?.LoadMode ?? ActivityContentSceneLoadMode.Additive;
             var releasePolicy = entry?.ReleasePolicy ?? ActivityContentReleasePolicy.ReleaseOnActivityChange;
+            var activationPolicy = entry?.ActivationPolicy ?? ActivityContentSceneActivationPolicy.ActivateOnLoad;
             bool hasExplicitContentId = !string.IsNullOrWhiteSpace(explicitContentId);
             FrameworkContentIdentity identity = default;
             if (hasExplicitContentId)
@@ -108,6 +113,7 @@ namespace Immersive.Framework.ActivityFlow
                 requiredness,
                 loadMode,
                 releasePolicy,
+                activationPolicy,
                 declarationIndex,
                 hasExplicitContentId);
         }

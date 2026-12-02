@@ -1100,11 +1100,11 @@ namespace Immersive.Framework.GameFlow
             }
 
             if (RequiresGameplayReady(targetActivity) &&
-                operationPreview.HasSceneSideEffects &&
+                operationPreview.HasUnstagedPreCommitSceneLoads &&
                 !operationPreview.RequiresVisualOcclusion)
             {
                 return FrameworkActivityRequestResult.FailedInvalidConfig(
-                    "GameplayReady Activity switches with scene side effects require explicit visual occlusion before asynchronous target preparation.",
+                    "GameplayReady Activity switches that load scenes active before commit require explicit visual occlusion. Opt staged Activity scenes into activation after Activity commit to use Seamless presentation.",
                     targetActivity,
                     resolvedSource,
                     resolvedReason,

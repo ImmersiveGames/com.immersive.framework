@@ -37,6 +37,8 @@ namespace Immersive.Framework.ActivityFlow
 
         public bool HasSceneSideEffects => Plan.HasSceneSideEffects;
 
+        public bool HasUnstagedPreCommitSceneLoads => Plan.HasUnstagedPreCommitSceneLoads;
+
         public bool RequiresVisualOcclusion => Plan.RequiresVisualOcclusion;
 
         public bool RequiresLoadingSurface => Plan.RequiresLoadingSurface;

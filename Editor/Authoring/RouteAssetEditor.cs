@@ -16,23 +16,23 @@ namespace Immersive.Framework.Editor.Authoring
 
         private static readonly GUIContent DescriptionLabel =
             new GUIContent(
-                "Description",
-                "Optional note describing the purpose of this destination.");
+                "Purpose",
+                "Optional note describing this Route.");
 
         private static readonly GUIContent PrimarySceneLabel =
             new GUIContent(
-                "Scene",
+                "Main Scene",
                 "Main Unity scene opened when this Route starts.");
 
         private static readonly GUIContent StartupActivityLabel =
             new GUIContent(
-                "Activity",
-                "Optional Activity started after the Primary Scene is ready.");
+                "Starting Activity",
+                "Optional Activity started after the Main Scene is ready.");
 
         private static readonly GUIContent ContentProfileLabel =
             new GUIContent(
-                "Content Profile",
-                "Optional additional Route-scoped scenes composed with the Primary Scene.");
+                "Route Scene Profile",
+                "Optional additional scenes loaded with this Route and released when the Route changes.");
 
         private static readonly GUIContent TransitionGateLabel =
             new GUIContent(
@@ -108,8 +108,8 @@ namespace Immersive.Framework.Editor.Authoring
 
             DrawOverview();
             DrawPrimaryScene();
-            DrawFirstActivity();
             DrawAdditionalContent();
+            DrawFirstActivity();
             DrawSceneList();
             DrawTransition();
             DrawValidation();
@@ -127,7 +127,7 @@ namespace Immersive.Framework.Editor.Authoring
 
         private void DrawOverview()
         {
-            DrawSection("Overview");
+            DrawSection("Route Identity & Purpose");
 
             EditorGUILayout.PropertyField(
                 _routeName,
@@ -140,7 +140,7 @@ namespace Immersive.Framework.Editor.Authoring
 
         private void DrawPrimaryScene()
         {
-            DrawSection("Primary Scene");
+            DrawSection("Route Scene");
 
             SceneAsset selectedScene =
                 (SceneAsset)EditorGUILayout.ObjectField(
@@ -193,7 +193,7 @@ namespace Immersive.Framework.Editor.Authoring
 
         private void DrawFirstActivity()
         {
-            DrawSection("First Activity");
+            DrawSection("At Route Start");
 
             EditorGUILayout.PropertyField(
                 _startupActivity,
@@ -237,7 +237,7 @@ namespace Immersive.Framework.Editor.Authoring
 
         private void DrawAdditionalContent()
         {
-            DrawSection("Additional Content");
+            DrawSection("Route-Owned Scenes");
 
             EditorGUILayout.PropertyField(
                 _routeContentProfile,
@@ -251,8 +251,8 @@ namespace Immersive.Framework.Editor.Authoring
             {
                 if (GUILayout.Button(
                         new GUIContent(
-                            "Create Content Profile",
-                            "Creates and assigns a Route Content Profile before additional scenes are added.")))
+                            "Create Scene Profile",
+                            "Creates and assigns a Route Scene Profile before Route-owned scenes are added.")))
                 {
                     RouteContentProfileAsset created =
                         ImmersiveFrameworkEditorSettingsUtility
@@ -277,7 +277,7 @@ namespace Immersive.Framework.Editor.Authoring
                 if (GUILayout.Button(
                         new GUIContent(
                             "Add Scene...",
-                            "Adds an additional Route Scene to the assigned Content Profile and suggests a stable Content Id.")))
+                            "Adds a Route-owned Scene to the assigned Route Scene Profile and suggests a stable Content ID.")))
                 {
                     EditorGUIUtility.ShowObjectPicker<SceneAsset>(
                         null,
@@ -288,8 +288,8 @@ namespace Immersive.Framework.Editor.Authoring
 
                 if (GUILayout.Button(
                         new GUIContent(
-                            "Open Content Profile",
-                            "Opens the assigned Profile for IDs and detailed validation.")))
+                            "Open Scene Profile",
+                            "Opens the assigned Route Scene Profile for scene settings and validation.")))
                 {
                     Selection.activeObject = profile;
                     EditorGUIUtility.PingObject(profile);
@@ -307,7 +307,7 @@ namespace Immersive.Framework.Editor.Authoring
 
         private void DrawSceneList()
         {
-            DrawSection("Build Profile Scene List");
+            DrawSection("Route Scenes in Build Settings");
 
             BuildSceneListAuthoringUtility
                 .DrawAction(
@@ -320,7 +320,7 @@ namespace Immersive.Framework.Editor.Authoring
             RouteContentProfileAsset profile)
         {
             EditorGUILayout.LabelField(
-                "Additional Scenes",
+                "Scenes Loaded with this Route",
                 profile.AdditionalSceneCount.ToString());
 
             for (int index = 0;
@@ -399,7 +399,7 @@ namespace Immersive.Framework.Editor.Authoring
 
         private void DrawTransition()
         {
-            DrawSection("Transition");
+            DrawSection("Transition Gate");
 
             EditorGUILayout.PropertyField(
                 _transitionGateMode,

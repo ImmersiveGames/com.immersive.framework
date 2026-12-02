@@ -130,6 +130,12 @@ for the read-only API and NonPlayer publication path.
 
 ## Scene-Provided
 
+From 1.3.0, the [minimum Scene-Provided flow](../Architecture/ADRs/IF-ADR-003-STABLE-MINIMUM-SCENE-PROVIDED-PLAYER-FLOW.md)
+has a Stable behavior guarantee for one authored Host and Actor. It covers
+automatic adoption on Activity entry, retention across two Activities in the
+same Route and release after controlled Session stop. Contextual admission
+evidence and the joined Session state have separate lifetimes.
+
 Scene-Provided is a physical consumer composition, not an Editor materialization
 workflow:
 
@@ -227,6 +233,13 @@ Add Component
 
 Manager-Provisioned owns runtime materialization from provisioning intent.
 
+From 1.3.0, the [minimum composed local Player flow](../Architecture/ADRs/IF-ADR-046-AMENDMENT-004-MINIMUM-COMPOSED-PLAYER-FLOW.md)
+has a Stable behavior guarantee. It covers one Supported Slot, its default
+Actor with one authored visual part, and release after successful controlled
+Session stop. Wait for the Route Join trigger to bind before requesting Join.
+Use the active Activity's joined Slot projection and Logical Actors Prepared
+requirement for Actor preparation. A Joined outcome reports technical admission.
+
 After assigning the Player Session Profile, use **Apply Derived Player Limit**
 on Local Player Provisioning and save the scene. In Editor automation, call
 `LocalPlayerProvisioningSetupCreator.TryApplyDerivedPlayerLimit` with the
@@ -304,6 +317,31 @@ technical Session Join completed; it does not assert Actor preparation or
 gameplay admission. Use `IPlayerSessionScopedAccess` for its separate Session,
 Slot/Actor, Leave, Joining and Gameplay Availability responsibilities; it is not
 needed to locate or invoke Join.
+
+### Authoring a Session Actor selection button
+
+When a Button combines `PlayerSessionJoinTrigger`, an Actor selection command
+and `ActivityRequestTrigger`, wire its persistent `On Click` listeners in this
+order: Join, selection, then `RequestActivity()`. The Framework's Model
+Readiness check inspects these listeners and trigger references on open scenes.
+In the Project Settings provider, open **Framework > Game Application >
+Advanced / Diagnostics** and run **Run Model Readiness Check**. Errors identify
+missing required references such as the selected `ActorProfile` or target
+Activity; warnings identify missing expected listeners, a missing Activity
+request, or a listener that targets a trigger on another Button. The report
+also displays informational notes, including intentional shared-trigger cases.
+
+An Activity request may intentionally be shared across multiple choice buttons.
+The validator reports that composition as informational and asks the author to
+confirm that the same target Activity is intended for each Button. For
+button-specific transitions, keep the trigger on its own Button and bind that
+Button's listener to it. A non-selection Activity button is outside these
+selection-flow checks.
+
+The choice is recorded in the Player Session. It does not materialize the Actor
+in the Entry Activity. Keep preparation in the later Activity's configured
+Player preparation requirement (for example, `LogicalActorsPrepared`) so a
+player can select an Actor before its runtime Actor is created.
 
 ## Occurrence identity
 
