@@ -60,6 +60,10 @@ namespace Immersive.Framework.ActivityFlow
             ? gameObject.scene.name
             : "<no-scene>";
 
+        internal string ScenePath => gameObject != null && gameObject.scene.IsValid()
+            ? gameObject.scene.path
+            : string.Empty;
+
         internal bool SetContentActive(bool active)
         {
             if (gameObject.activeSelf == active)

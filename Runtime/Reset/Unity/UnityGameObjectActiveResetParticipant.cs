@@ -60,23 +60,23 @@ namespace Immersive.Framework.Reset.Unity
                     "Unity GameObject active reset failed because the target GameObject is missing.");
             }
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            bool beforeActive = resolvedTarget.activeSelf;
-#endif
+            bool captureDiagnostics = Application.isEditor || Debug.isDebugBuild;
+            bool beforeActive = captureDiagnostics ? resolvedTarget.activeSelf : false;
             resolvedTarget.SetActive(baselineActive);
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            bool immediateAfterActive = resolvedTarget.activeSelf;
-            bool verificationSucceeded = immediateAfterActive == baselineActive;
+            if (captureDiagnostics)
+            {
+                bool immediateAfterActive = resolvedTarget.activeSelf;
+                bool verificationSucceeded = immediateAfterActive == baselineActive;
 
-            FrameworkLogger.Create<UnityGameObjectActiveResetParticipant>().Debug(
-                "Unity GameObject active reset immediate verification.",
-                LogFields.Field("participantId", context.Participant.ParticipantId.StableText),
-                LogFields.Field("targetName", resolvedTarget.name),
-                LogFields.Field("baselineActive", baselineActive),
-                LogFields.Field("beforeActive", beforeActive),
-                LogFields.Field("immediateAfterActive", immediateAfterActive),
-                LogFields.Field("verificationSucceeded", verificationSucceeded));
-#endif
+                FrameworkLogger.Create<UnityGameObjectActiveResetParticipant>().Debug(
+                    "Unity GameObject active reset immediate verification.",
+                    LogFields.Field("participantId", context.Participant.ParticipantId.StableText),
+                    LogFields.Field("targetName", resolvedTarget.name),
+                    LogFields.Field("baselineActive", baselineActive),
+                    LogFields.Field("beforeActive", beforeActive),
+                    LogFields.Field("immediateAfterActive", immediateAfterActive),
+                    LogFields.Field("verificationSucceeded", verificationSucceeded));
+            }
 
             return ResetParticipantResult.CreateSucceeded(
                 CreateDescriptorForResult(context),

@@ -1,5 +1,8 @@
 # Camera Usage
 
+For the Stable single local Player Join/Leave flow from 1.3.0, see
+[IF-ADR-043](../Architecture/ADRs/IF-ADR-043-STABLE-SINGLE-PLAYER-CAMERA-OUTPUT.md).
+
 Status: **IF-ADR-038 Session Assignment model active; IF-ADR-039 command boundary and IF-ADR-041 GameFlow consumer path validated. IF-ADR-042/043 focused camera paths have separate QA evidence.**
 Last updated: **2026-10-16**
 

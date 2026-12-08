@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Immersive.Framework.ApiStatus;
 using Immersive.Framework.Authoring;
+using Immersive.Framework.ContentFlow;
 using Immersive.Framework.SceneLifecycle;
 using Immersive.Framework.Loading;
 using Immersive.Framework.Common;
 using Immersive.Framework.RouteLifecycle;
+using Immersive.Framework.Diagnostics;
 
 namespace Immersive.Framework.ActivityFlow
 {
@@ -17,6 +19,7 @@ namespace Immersive.Framework.ActivityFlow
     [FrameworkApiStatus(FrameworkApiStatus.Internal, "F25D Activity scene composition execution and Activity-change release.")]
     internal sealed class ActivitySceneCompositionRuntime
     {
+        private readonly FrameworkLogger _logger = FrameworkLogger.Create<ActivitySceneCompositionRuntime>();
         private readonly SceneLifecycleRuntime _sceneLifecycleRuntime;
         private readonly ActivitySceneLedger _ledger = new ActivitySceneLedger();
         private RouteAsset _currentRoute;
@@ -156,12 +159,45 @@ namespace Immersive.Framework.ActivityFlow
                     "Activity scene composition progress.");
                 progressStepIndex++;
 
+                bool activateAfterCommit = scene.ActivationPolicy ==
+                    ActivityContentSceneActivationPolicy.ActivateAfterActivityCommit;
                 var loadResult = await _sceneLifecycleRuntime.LoadAdditiveSceneAsync(
                     scene.SceneName,
                     scene.ScenePath,
-                    sceneProgressReporter);
+                    sceneProgressReporter,
+                    notifySceneAvailable: !activateAfterCommit);
                 if (loadResult.Loaded)
                 {
+                    if (activateAfterCommit &&
+                        !_sceneLifecycleRuntime.ValidateStagedActivityScene(
+                            scene.SceneName,
+                            scene.ScenePath,
+                            out string activationRootIssue))
+                    {
+                        string diagnostic = activationRootIssue;
+                        if (!loadResult.AlreadyLoaded)
+                        {
+                            SceneLifecycleUnloadResult cleanupResult =
+                                await _sceneLifecycleRuntime.UnloadSceneAsync(
+                                    scene.SceneName,
+                                    scene.ScenePath,
+                                    sceneProgressReporter);
+                            if (cleanupResult is not { Completed: true, Unloaded: true })
+                            {
+                                var cleanupFailedLoadedEntry =
+                                    ActivitySceneCompositionResultEntry.LoadedEntry(scene, loadResult);
+                                TrackLoadedScene(plan.Activity, cleanupFailedLoadedEntry);
+                                diagnostic += " Staged scene cleanup did not complete. " +
+                                    cleanupResult.Message;
+                            }
+                        }
+
+                        entries.Add(ActivitySceneCompositionResultEntry.FailedEntry(
+                            scene,
+                            SceneLifecycleLoadResult.Failed(diagnostic)));
+                        continue;
+                    }
+
                     var loadedEntry = ActivitySceneCompositionResultEntry.LoadedEntry(scene, loadResult);
                     entries.Add(loadedEntry);
                     TrackLoadedScene(plan.Activity, loadedEntry);
@@ -313,6 +349,55 @@ namespace Immersive.Framework.ActivityFlow
             return ActivitySceneReleaseResult.FromEntries(activity, entries, source, reason);
         }
 
+        internal string ActivateCommittedTargetScenes(
+            ActivityAsset activity,
+            Action<ActivitySceneCompositionPlanEntry> suppressActivityContent)
+        {
+            if (activity == null)
+            {
+                return string.Empty;
+            }
+
+            List<ActivitySceneLedgerEntry> records =
+                _ledger.CollectLoadedForActivityRouteInstance(activity, _currentRouteInstanceId);
+            var issues = new List<string>();
+            for (int i = 0; i < records.Count; i++)
+            {
+                ActivitySceneCompositionPlanEntry planEntry = records[i].PlanEntry;
+                if (planEntry.ActivationPolicy !=
+                    ActivityContentSceneActivationPolicy.ActivateAfterActivityCommit)
+                {
+                    continue;
+                }
+
+                SceneCompositionResult activationResult =
+                    _sceneLifecycleRuntime.ActivateStagedActivityScene(
+                        planEntry.SceneName,
+                        planEntry.ScenePath);
+                if (activationResult.Succeeded)
+                {
+                    continue;
+                }
+
+                suppressActivityContent?.Invoke(planEntry);
+                if (planEntry.Requiredness == FrameworkContentRequiredness.Required)
+                {
+                    issues.Add(activationResult.Diagnostic);
+                }
+                else
+                {
+                    _logger.Warning(
+                        "Optional staged Activity scene activation failed and its content was skipped. " +
+                        activationResult.Diagnostic);
+                }
+            }
+
+            return issues.Count == 0
+                ? string.Empty
+                : "Staged Activity scene activation failed after commit. " +
+                  string.Join(" | ", issues);
+        }
+
         private static int CountExecutionReadyScenes(ActivitySceneCompositionPlan plan)
         {
             if (!plan.HasScenes)
@@ -429,7 +514,8 @@ namespace Immersive.Framework.ActivityFlow
                     planEntry.Requiredness,
                     planEntry.LoadMode,
                     planEntry.ReleasePolicy,
-                    planEntry.ExecutionOrder));
+                    planEntry.ExecutionOrder,
+                    planEntry.ActivationPolicy));
             }
         }
 

@@ -29,6 +29,25 @@ namespace Immersive.Framework.RouteLifecycle.Tests
                 AssetDatabase.CreateFolder("Assets", "__RouteContentContributionCompositionTests");
                 _createdFolder = true;
             }
+
+            Scene activeScene = SceneManager.GetActiveScene();
+            if (!activeScene.IsValid() ||
+                !activeScene.isLoaded ||
+                string.IsNullOrWhiteSpace(activeScene.path))
+            {
+                Scene testHostScene = EditorSceneManager.NewScene(
+                    NewSceneSetup.EmptyScene,
+                    NewSceneMode.Single);
+                _scenes.Add(testHostScene);
+
+                string testHostScenePath = AssetDatabase.GenerateUniqueAssetPath(
+                    $"{TestFolder}/TestHost.unity");
+                Assert.That(
+                    EditorSceneManager.SaveScene(testHostScene, testHostScenePath),
+                    Is.True,
+                    "Could not save the host scene required for additive test scenes.");
+                _scenePaths.Add(testHostScenePath);
+            }
         }
 
         [Test]

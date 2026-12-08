@@ -76,6 +76,22 @@ namespace Immersive.Framework.ActivityFlow
 
         public bool HasSceneSideEffects => SceneSideEffectCount > 0;
 
+        public bool HasUnstagedPreCommitSceneLoads
+        {
+            get
+            {
+                for (int i = 0; i < Scenes.Count; i++)
+                {
+                    if (Scenes[i].RequiresPreCommitVisualOcclusion)
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+        }
+
         public bool RequiresLoadingSurface => VisualMode == ActivityVisualTransitionMode.FadeWithLoading && HasSceneSideEffects;
 
         public bool RequiresVisualOcclusion => VisualMode is ActivityVisualTransitionMode.Fade or ActivityVisualTransitionMode.FadeWithLoading;

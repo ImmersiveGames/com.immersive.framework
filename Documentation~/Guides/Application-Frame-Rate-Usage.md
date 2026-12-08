@@ -1,7 +1,7 @@
 # Application Frame Rate
 
-Status: Stable authoring contract for ApplicationFrameRatePolicy + ApplicationFrameRateMode, accepted by IF-ADR-017 Amendment 001 on 2026-12-06; first included in the next eligible MINOR after 1.2.3.
-Architecture: IF-ADR-017 — Application Frame Rate Project Authority; accepted [Amendment 001](../Architecture/ADRs/IF-ADR-017-AMENDMENT-001-STABLE-BOUNDARY.md)
+Status: Stable project policy and boot behavior from 1.3.0, accepted by IF-ADR-017 Amendment 001 on 2026-12-06.
+Architecture: IF-ADR-017 — Application Frame Rate Project Authority; see [Amendment 001](../Architecture/ADRs/IF-ADR-017-AMENDMENT-001-STABLE-BOUNDARY.md) and [the 1.3.0 promotion record](../Architecture/ADRs/IF-ADR-017-STABLE-PROJECT-FRAME-RATE-POLICY.md)
 
 ## Purpose
 

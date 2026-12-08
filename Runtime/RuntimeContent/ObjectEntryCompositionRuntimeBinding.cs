@@ -427,6 +427,7 @@ namespace Immersive.Framework.RuntimeContent
 
         private async Task<string> CloseComposerAndReconcileAsync()
         {
+            bool closeMayRetry = false;
             if (_closeTask == null && !_closeContextConfirmed && string.IsNullOrEmpty(_closeIssue))
             {
                 try
@@ -459,16 +460,12 @@ namespace Immersive.Framework.RuntimeContent
                             _composer.ContextId,
                             materializerConfirmedProtectedRootFailure))
                         {
-                            CompositionResult closeConfirmation = await _composer.CloseAsync();
-                            _closeContextConfirmed = closeConfirmation != null &&
-                                closeConfirmation.ContextId == _composer.ContextId &&
-                                closeConfirmation.Status == CompositionResultStatus.NoChange;
-                            if (!_closeContextConfirmed)
-                            {
-                                _closeIssue = BuildIssue(
-                                    "Composition Composer did not confirm its previously faulted context as closed.",
-                                    closeConfirmation);
-                            }
+                            _closeIssue = BuildIssue(
+                                "Composition Composer close is pending while the protected Object Entry root remains in an acquired part.",
+                                _closeResult);
+                            _closeTask = null;
+                            _closeResult = null;
+                            closeMayRetry = true;
                         }
                         else
                         {
@@ -487,9 +484,15 @@ namespace Immersive.Framework.RuntimeContent
 
             if (!_closeContextConfirmed)
             {
-                return _closeIssue.Length == 0
+                string closeIssue = _closeIssue.Length == 0
                     ? "Composition Composer close has not confirmed completion."
                     : _closeIssue;
+                if (closeMayRetry)
+                {
+                    _closeIssue = string.Empty;
+                }
+
+                return closeIssue;
             }
 
             string reconciliationIssue;

@@ -230,6 +230,9 @@ namespace Immersive.Framework.Editor.Authoring
 
             entry.FindPropertyRelative("releasePolicy")
                 .enumValueIndex = 0;
+
+            entry.FindPropertyRelative("activationPolicy")
+                .enumValueIndex = 0;
         }
     }
 }

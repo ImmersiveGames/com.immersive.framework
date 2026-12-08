@@ -1,3 +1,4 @@
+using System;
 using Immersive.Framework.Authoring;
 using Immersive.Framework.Editor.Settings;
 using UnityEditor;
@@ -86,6 +87,14 @@ namespace Immersive.Framework.Editor.PlayMode
 
         private static void ValidateBeforeEnteringPlayMode()
         {
+            if (IsUnityCommandLineTestRun())
+            {
+                // Unity Test Framework has already created its own startup scene and controller.
+                // Keep that scene; runtime Framework startup still reads FrameworkStartup and boots normally.
+                ApplyCurrentSceneOnly();
+                return;
+            }
+
             ImmersiveFrameworkSettingsAsset settings =
                 ImmersiveFrameworkEditorSettingsUtility.LoadOrCreateSettingsAsset();
 
@@ -149,6 +158,20 @@ namespace Immersive.Framework.Editor.PlayMode
             }
 
             EditorSceneManager.playModeStartScene = null;
+        }
+
+        private static bool IsUnityCommandLineTestRun()
+        {
+            string[] arguments = Environment.GetCommandLineArgs();
+            for (int i = 0; i < arguments.Length; i++)
+            {
+                if (string.Equals(arguments[i], "-runTests", StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private static void ScheduleSynchronization()

@@ -31,7 +31,7 @@ namespace Immersive.Framework.Reset.Unity
             return displayName.NormalizeTextOrFallback(GetType().Name);
         }
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || DEBUG
         internal void ConfigureDefaults(
             ResetParticipantRequiredness defaultRequiredness,
             int defaultOrder,

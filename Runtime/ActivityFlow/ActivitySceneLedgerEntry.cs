@@ -85,7 +85,7 @@ namespace Immersive.Framework.ActivityFlow
                 scene = "<missing>";
             }
 
-            return $"routeInstance='{routeInstanceId}' route='{route}' activity='{activity}' ownership='{Ownership}' status='{Status}' identity='{identity}' id='{contentId}' scene='{scene}' releasePolicy='{ReleasePolicy}'";
+            return $"routeInstance='{routeInstanceId}' route='{route}' activity='{activity}' ownership='{Ownership}' status='{Status}' identity='{identity}' id='{contentId}' scene='{scene}' releasePolicy='{ReleasePolicy}' activationPolicy='{PlanEntry.ActivationPolicy}'";
         }
 
         private static string Normalize(string value)

@@ -33,33 +33,6 @@ namespace Immersive.Framework.ActivityFlow
             _hasLastApplyResult = false;
         }
 
-        internal void HandleActivityEntered(ActivityEnteredEvent activityEnteredEvent)
-        {
-            if (activityEnteredEvent != null)
-            {
-                StoreLastApplyResult(ApplyTransitionUsingRule(activityEnteredEvent.PreviousActivity, activityEnteredEvent.Activity, activityEnteredEvent.Source, activityEnteredEvent.Reason));
-            }
-        }
-
-        internal void HandleActivityExited(ActivityExitedEvent activityExitedEvent)
-        {
-            if (activityExitedEvent != null && activityExitedEvent.NextActivity == null)
-            {
-                StoreLastApplyResult(ApplyTransitionUsingRule(activityExitedEvent.Activity, null, activityExitedEvent.Source, activityExitedEvent.Reason));
-            }
-        }
-
-        internal ActivityContentApplyResult ApplyActiveActivity(ActivityAsset activeActivity) =>
-            ApplyTransitionUsingRule(null, activeActivity, "Unknown", "None");
-
-        private ActivityContentApplyResult ApplyTransitionUsingRule(ActivityAsset previousActivity, ActivityAsset activeActivity, string source, string reason)
-        {
-            ActivityContentTransitionContext context = PrepareActivityContentTransition(previousActivity, activeActivity, source, reason);
-            ExitPreviousActivityContent(context);
-            EnterTargetActivityContent(context);
-            return CompleteActivityContentTransition(context);
-        }
-
         private IReadOnlyList<ActivityContentContribution> CollectActivityContentContributions(ActivityAsset previousActivity, ActivityAsset activeActivity) =>
             CollectComponents<ActivityContentContribution>(previousActivity, activeActivity);
 

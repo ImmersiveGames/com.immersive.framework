@@ -10,8 +10,8 @@ namespace Immersive.Framework.Editor.Authoring
     {
         private static readonly GUIContent DescriptionLabel =
             new GUIContent(
-                "Description",
-                "Optional note describing the additional Route scene composition.");
+                "Purpose",
+                "Optional note describing this Route's scene composition.");
 
         private static readonly GUIContent SceneLabel =
             new GUIContent(
@@ -25,13 +25,13 @@ namespace Immersive.Framework.Editor.Authoring
 
         private static readonly GUIContent ContentIdLabel =
             new GUIContent(
-                "Content Id",
+                "Stable Content ID",
                 "Stable identity for this scene within the Route Content Profile. It does not change when the scene asset is renamed.");
 
         private static readonly GUIContent RequirednessLabel =
             new GUIContent(
-                "Requiredness",
-                "Defines whether failure to resolve this scene blocks Route scene composition.");
+                "Load Requirement",
+                "Required scenes block Route composition if they cannot be loaded. Optional scenes do not.");
 
         private static readonly GUIContent ValidateLabel =
             new GUIContent(
@@ -65,7 +65,7 @@ namespace Immersive.Framework.Editor.Authoring
             serializedObject.UpdateIfRequiredOrScript();
 
             EditorGUILayout.LabelField(
-                "Route Content Profile",
+                "Route Scene Profile",
                 EditorStyles.boldLabel);
 
             DrawProfile();
@@ -86,7 +86,7 @@ namespace Immersive.Framework.Editor.Authoring
 
         private void DrawProfile()
         {
-            DrawSection("Profile");
+            DrawSection("Profile Purpose");
 
             EditorGUILayout.PropertyField(
                 _description,
@@ -96,12 +96,12 @@ namespace Immersive.Framework.Editor.Authoring
         private void DrawScenes()
         {
             DrawSection(
-                $"Additional Route Scenes ({_additionalScenes.arraySize})");
+                $"Route-Owned Scenes ({_additionalScenes.arraySize})");
 
             if (_additionalScenes.arraySize == 0)
             {
                 EditorGUILayout.LabelField(
-                    "No additional Route scenes configured.",
+                    "No Route-owned scenes configured.",
                     EditorStyles.miniLabel);
             }
 
@@ -163,7 +163,7 @@ namespace Immersive.Framework.Editor.Authoring
 
         private void DrawSceneList()
         {
-            DrawSection("Build Profile Scene List");
+            DrawSection("Route Scenes in Build Settings");
 
             BuildSceneListAuthoringUtility
                 .DrawAction(
@@ -265,8 +265,8 @@ namespace Immersive.Framework.Editor.Authoring
 
                     if (GUILayout.Button(
                             new GUIContent(
-                                "Use Suggested Id",
-                                "Creates a deterministic Content Id from the selected Scene name."),
+                                "Use Suggested ID",
+                                "Suggests a stable Content ID from the selected Scene name."),
                             GUILayout.Width(132f)))
                     {
                         ApplySuggestedContentId(

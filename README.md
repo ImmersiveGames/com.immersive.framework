@@ -4,13 +4,12 @@
 Immersive Games application around explicit application, Session, Route and
 Activity lifecycles.
 
-`1.1.0` remains the first official Stable compatibility baseline.
-`1.2.3` is the latest published Stable package in the `1.2.x` line; Stable
-releases in this line follow
-SemVer for contracts explicitly classified Stable, and the package version
-does not promote Experimental or Internal surfaces. Versions before 1.1.0,
-including 1.0.2 and `1.1.0-preview.*`, are historical records and carry no
-generic migration obligation to this baseline. See
+1.1.0 remains the first official Stable compatibility baseline. Framework
+1.3.0 adds accepted Stable contracts. From 1.1.0 onward, releases follow
+SemVer for contracts explicitly classified Stable; package versions do not
+promote Experimental or Internal surfaces. Versions before 1.1.0, including
+1.0.2 and `1.1.0-preview.*`, are historical records and carry no generic
+migration obligation to this baseline. See
 [IF-ADR-047](Documentation~/Architecture/ADRs/IF-ADR-047-Initial-Stable-Baseline-and-Versioning-Policy.md)
 and [IF-GOV-001](Documentation~/Architecture/Governance/IF-GOV-001-API-MATURITY-AND-VALIDATION-GOVERNANCE.md).
 Release evidence and any remaining gates are recorded in the
@@ -23,8 +22,7 @@ reimplementing their primitives.
 
 ## Requirements
 
-- Published `1.2.2` and `1.2.3` require Unity
-  `6000.6.10f1` or newer and declare Unity UI (`com.unity.ugui` `2.6.0`)
+- Published Framework 1.2.3 and 1.3.0 require Unity `6000.6.10f1` or newer and declare Unity UI (`com.unity.ugui` `2.6.0`)
   for the loading surface.
 - Framework `1.2.0` requires Unity `6000.5.0f1` or newer and declares
   Composition `0.1.0-preview.3`, Foundation
@@ -49,13 +47,13 @@ scope, then declare the Framework package:
     }
   ],
   "dependencies": {
-    "com.immersive.framework": "1.2.3"
+    "com.immersive.framework": "1.3.0"
   }
 }
 ```
 
-This manifest selects Stable package version `1.2.3`, published through
-[GitHub Releases](https://github.com/ImmersiveGames/com.immersive.framework/releases/tag/v1.2.3)
+This manifest selects Stable package version `1.3.0`, published through
+[GitHub Releases](https://github.com/ImmersiveGames/com.immersive.framework/releases/tag/v1.3.0)
 and [OpenUPM](https://openupm.com/packages/com.immersive.framework/). Package
 Manager does not replace it automatically with another channel or a newer Git
 branch.
@@ -81,23 +79,21 @@ For Framework development from Git, Unity cannot resolve custom-package SemVer
 dependencies to Git packages. Add Framework and each custom package it
 depends on as direct Git dependencies in the project's existing
 `Packages/manifest.json`. The following example lists the custom dependencies
-declared by Framework `1.2.3`:
-
+declared by Framework 1.3.0:
 ```json
 {
   "dependencies": {
-    "com.immersive.framework": "https://github.com/ImmersiveGames/com.immersive.framework",
-    "com.immersive.composition": "https://github.com/ImmersiveGames/com.immersive.composition.git",
-    "com.immersive.foundation": "https://github.com/ImmersiveGames/com.immersive.foundation.git",
-    "com.immersive.logging": "https://github.com/ImmersiveGames/com.immersive.logging.git"
+    "com.immersive.framework": "https://github.com/ImmersiveGames/com.immersive.framework.git#v1.3.0",
+    "com.immersive.composition": "https://github.com/ImmersiveGames/com.immersive.composition.git#v0.1.0",
+    "com.immersive.foundation": "https://github.com/ImmersiveGames/com.immersive.foundation.git#v0.3.1",
+    "com.immersive.logging": "https://github.com/ImmersiveGames/com.immersive.logging.git#v0.2.4"
   }
 }
 ```
 
-These URLs select the repositories' default branches because no tag/ref is
-specified. `Packages/packages-lock.json` still pins the resolved commit hashes;
-Unity does not continuously follow branch updates. Refresh a package through
-Package Manager to resolve a newer commit. Do not hand-edit the lockfile.
+These refs select the releases declared by Framework 1.3.0. The
+`Packages/packages-lock.json` file also records the resolved commit hashes.
+Update package refs through Package Manager and do not hand-edit the lockfile.
 
 For a registry installation, declare Framework only and let it resolve
 Composition transitively. The Framework package declares Composition's minimum
@@ -113,7 +109,7 @@ SemVer, so do not add a second Composition source in that setup:
     }
   ],
   "dependencies": {
-    "com.immersive.framework": "1.2.3"
+    "com.immersive.framework": "1.3.0"
   }
 }
 ```

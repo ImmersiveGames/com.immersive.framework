@@ -366,7 +366,7 @@ namespace Immersive.Framework.Editor.Settings
             }
 
             FrameworkAuthoringValidationGui.DrawSummary(_lastModelReadinessReport);
-            FrameworkAuthoringValidationGui.DrawIssues(_lastModelReadinessReport, false);
+            FrameworkAuthoringValidationGui.DrawIssues(_lastModelReadinessReport, true);
         }
 
         private static void DrawConfigurationFiles(

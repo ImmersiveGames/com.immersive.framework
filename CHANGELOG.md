@@ -4,20 +4,36 @@ All notable package changes are documented in this file.
 
 ## [1.3.0] - 2026-12-08
 
-- Gives `RouteContentContribution` the Framework-owned Inspector title `Immersive Framework Route Lifecycle Binding` through its Add Component menu leaf; the Stable C# type, serialized fields and existing component references are preserved. See the [Unity component catalog](Documentation~/API/Unity-Component-Catalog.md).
-- Requires Foundation `0.3.1` for the design-facing Unity timer host title.
+- Gives RouteContentContribution the Framework-owned Inspector title Immersive Framework Route Lifecycle Binding through its Add Component menu leaf; its Stable C# type, serialized fields and existing component references are preserved. See the Unity component catalog.
+- Requires Foundation 0.3.1 for the design-facing Unity timer host title.
+- Updates the Composition kernel dependency from preview.3 to Stable 0.1.0; Framework-owned Actor and Object Entry composition APIs remain Experimental.
+- Keeps Object Entry composition close retryable after protected-root detach failures and preserves prerequisites while dependent cleanup is pending.
 - Aligns Route Content Contribution authoring validation with the active Route composition: the Primary Scene and execution-ready Additional Scenes are accepted, while unrelated loaded scenes remain outside Route discovery.
-- Promotes the Activity and Route local content lifecycle contracts and shared local ID/scope/requiredness values to Stable for the next eligible 1.x MINOR under IF-ADR-009 Amendment 001 and IF-ADR-041 Amendment 002. The UnityEvent lifecycle bridges and broader LocalContentIdentity remain Experimental.
-- Promotes ActivityVisibilityRule, ActivityVisibilityEvaluation, ActivityVisibilityMatchMode and ActivityVisibilityNoActivePolicy to Stable for the next eligible 1.x MINOR under IF-ADR-009 Amendment 002. Serialized field names and enum values remain unchanged; Activities now returns a read-only view.
-- Promotes the standalone LoadingProgress normalized scalar to Stable under IF-ADR-006 Amendment 001 for the next eligible 1.x MINOR. It does not stabilize the Loading surface policy, adapters or readiness progress behavior.
-- Promotes the optional Audio BGM authoring, Director, policy and logical result contracts to Stable under IF-ADR-013 Amendment 001. The optional Framework.Audio assembly now uses provider version define 0.2.4; physical playback and fade/crossfade timing remain provider-owned.
-- Promotes RouteActivityTransitionObserverBinding, RouteActivityTransitionContext and IRouteActivityTransitionObserver to Stable for the next eligible 1.x MINOR. The accepted boundary supports explicit Route composition registration and RouteContentContribution discovery.
-
-- Adds the Stable project-level frame-rate authoring contract for ApplicationFrameRatePolicy and ApplicationFrameRateMode, including serialized fields, defaults, validation ranges and stable enum values. Accepted under IF-ADR-017 Amendment 001 on 2026-12-06; intended for the next eligible MINOR after 1.2.3.
-- Keeps ApplicationFrameRateApplicationResult and ApplicationFrameRateApplicationStatus Experimental; the current runtime does not expose a typed diagnostic access path to consumers.
+- Removes the unreferenced Internal type ProgressionSaveManifestWriteResult.
+- Removes the unreferenced Internal Activity Content lifecycle bridge and participant merge helper; transactional content and event publication remain.
+- Removes the unreferenced Internal Local Contribution discovery and validation pipeline. Route and Activity contribution components and public local identity values remain available.
+- Removes unreferenced Experimental passive Transition plan, observation policy and effect snapshot types.
+- Removes two unreferenced Internal helpers for flow diagnostics and scope-tail operations.
+- Removes the unreferenced Experimental local Player provisioning access snapshot.
+- Removes unused Experimental generic RuntimeContent Unity adapter proofs and their adapter interfaces; logical request/result/handle contracts remain.
+- Removes two unreferenced private scene-component count validation wrappers.
+- Promotes Route and Activity local content lifecycle contracts and shared local ID, scope and requiredness values to Stable under IF-ADR-009 Amendment 001 and IF-ADR-041 Amendment 002. The UnityEvent lifecycle bridges and broader LocalContentIdentity remain Experimental.
+- Promotes ActivityVisibilityRule, ActivityVisibilityEvaluation, ActivityVisibilityMatchMode and ActivityVisibilityNoActivePolicy to Stable under IF-ADR-009 Amendment 002. Serialized field names and enum values remain unchanged; Activities returns a read-only view.
+- Promotes standalone LoadingProgress to Stable under IF-ADR-006 Amendment 001; this does not stabilize Loading surface policies, adapters or readiness progress behavior.
+- Promotes optional Audio BGM authoring, Director, policies and logical result contracts to Stable under IF-ADR-013 Amendment 001. Framework.Audio uses provider version define 0.2.4; physical playback and fade/crossfade timing remain provider-owned.
+- Promotes RouteActivityTransitionObserverBinding, RouteActivityTransitionContext and IRouteActivityTransitionObserver to Stable under IF-ADR-041; registration is limited to the active Route composition.
+- Promotes the minimum Scene-Provided local Player flow: automatic adoption on Activity entry, physical retention across an Activity switch in the same Route, and release after controlled Session stop.
+- Promotes direct Object Reset of one registered Route subject with an explicit active-state baseline.
+- Promotes sequential local JSON slot write, reopen, read and delete through the Progression Save store port.
+- Promotes the bounded single local Player camera sequence: initial fallback, exact Output binding after Join, and fallback after Leave.
+- Promotes the bounded read-only Object Entry occurrence query under committed Route or Activity owners.
+- Promotes the bounded Route-scoped Actor occurrence query for the minimum composed local Player, including Slot and exact-instance selection, replacement and controlled owner release.
+- Promotes CameraOutputDefinition authored identity to Stable, including persistence, the CameraOutputId projection and duplicate rejection within a Camera Session.
+- Promotes the bounded single local Manager-Provisioned Player flow with one authored visual Base part and successful controlled Session stop.
+- Promotes ApplicationFrameRatePolicy and ApplicationFrameRateMode to Stable for the 1.3.0 release under IF-ADR-017 Amendment 001. ApplicationFrameRateApplicationResult and ApplicationFrameRateApplicationStatus remain Experimental.
+- Keeps PlayerGameplayInputReader Experimental; it reads from the exact current PlayerInput and Activity gameplay binding but does not author action bindings or control Action Map posture.
 
 ## [1.2.3] — Published Stable on GitHub Releases and OpenUPM
-
 - Exposes one Editor operation for Inspector and CLI authoring to apply the
   PlayerInputManager limit derived from its Player Session Profile.
 - Reports a missing materialized Camera Session fallback during boot preflight

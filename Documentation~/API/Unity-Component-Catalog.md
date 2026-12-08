@@ -2,6 +2,14 @@
 
 **Snapshot:** 2026-12-08. This catalog inventories public `MonoBehaviour` contracts intended for Unity scene composition across the Immersive packages in this workspace. It complements [Public API](Public-API.md), which remains the source for the broader C# API and contract maturity. The suggestions below are naming recommendations; they do not silently promote or rename contracts.
 
+## Reference components
+
+| Current C# type | Package owner | Design-facing role | Inspector title / Add Component path | Suggested summary | Compatibility impact |
+|---|---|---|---|---|---|
+| UnityTimerHost | com.immersive.foundation 0.3.1 | Advances Foundation timers using Unity time. | Foundation Timer Updater / Immersive Foundation/Timing/Foundation Timer Updater | Advances timers registered with Foundation using Unity time. It does not register or configure timers. | C# type, namespace, assembly, script GUID and serialized fields are unchanged. The AddComponentMenu leaf updates the menu label and attached component title. |
+| RouteContentContribution | com.immersive.framework 1.3.0 | Connects a group to a Route so its components receive entry and exit callbacks. | Immersive Framework Route Lifecycle Binding / Immersive Framework/Immersive Framework Route Lifecycle Binding | Connects this group to a Route's entry and exit callbacks. It does not load scenes or control visibility. | Stable C# type, namespace, assembly, script GUID and serialized fields are unchanged. The AddComponentMenu leaf updates the menu label and attached component title. |
+
+The file names stay aligned with their stable C# types. Renaming a script file alone does not change the Inspector title; Unity 6 uses the AddComponentMenu leaf, as confirmed by tests on attached components. A C# type rename would change the public API and serialization identity and requires owner approval and a migration plan.
 ## Inspector naming rules
 
 A component has several independent names:
@@ -11,7 +19,7 @@ A component has several independent names:
 - **`AddComponentMenu` path** controls the Add Component menu location. The Unity 6 Inspector title resolver also reads its final path segment for component headers. The EditMode checks below attach the component to a GameObject and verify Unity's title resolver; they do not include a rendered Inspector screenshot.
 - **Tooltip text** is attached to serialized fields. It does not name the component. Put a short component summary in a custom Inspector body or first-field label when a general explanation is needed.
 
-`RouteContentContribution` keeps its Stable C# type and serialized fields. Its menu leaf is `Immersive Framework Route Lifecycle Binding`, and its custom Inspector includes a direct summary tooltip. The Unity 6000.6.10f1 EditMode test `AttachedContribution_UsesTheFrameworkOwnedInspectorTitle` passed with the component attached to a GameObject and confirmed this title through Unity's Inspector title resolver.
+RouteContentContribution keeps its Stable C# type and serialized fields. Its AddComponentMenu leaf is Immersive Framework Route Lifecycle Binding, and its custom Inspector includes a direct summary. Unity 6000.6.10f1 EditMode test AttachedContribution_UsesTheFrameworkOwnedInspectorTitle verifies that title on a GameObject-attached component through the Inspector title resolver.
 
 ### Compatibility rule
 
@@ -21,12 +29,13 @@ Do not rename a Stable C# type or serialized field as a naming-only cleanup. Sta
 
 ## Immersive Framework scene components
 
-Owner: `com.immersive.framework`. The Add Component paths and expected Inspector title values below are read from the current source `AddComponentMenu` attributes. Visual validation in the installed Editor is still required for changed titles.
+Owner: `com.immersive.framework`. The Add Component paths and expected Inspector title values below are read from the current source `AddComponentMenu` attributes. Attached-component EditMode checks use Unity 6000.6.10f1 and verify the Inspector title resolver through ObjectNames.GetInspectorTitle; no rendered Inspector screenshot was captured.
 
 | Public C# type | API status | Add Component path | Expected Inspector header (Unity 6) | Scene-composition role | Naming recommendation |
 |---|---|---|---|---|---|
 | [`ActivityBgmAuthoring`](../../Runtime/Audio/ActivityBgmAuthoring.cs) | Stable | `Immersive Framework/Audio/Framework Activity Music` | Framework Activity Music | Declares music intent for an Activity. | Keep. |
 | [`ActivityContentContribution`](../../Runtime/ActivityFlow/ActivityContentContribution.cs) | Stable | `Immersive Framework/Framework Activity Content Group` | Framework Activity Content Group | Makes a subtree Activity-owned callback content. | Keep. |
+| [`ActivityContentActivationRoot`](../../Runtime/Authoring/ActivityContentActivationRoot.cs) | Experimental | Immersive Framework/Activity Content Activation Root | Activity Content Activation Root | Holds an Activity scene-content root inactive until its Activity is committed. | Consider Framework Activity Content Activation; Root describes hierarchy placement rather than the scene authoring intent. |
 | [`ActivityContentLifecycleEvents`](../../Runtime/ActivityFlow/ActivityContentLifecycleEvents.cs) | Experimental | `Immersive Framework/Framework Activity Entry and Exit Events` | Framework Activity Entry and Exit Events | Connects UnityEvents to Activity content entry/exit. | Keep. |
 | [`ActivityCycleResetTrigger`](../../Runtime/CycleReset/ActivityCycleResetTrigger.cs) | Experimental | `Immersive Framework/Cycle Reset/Framework Reset Activity Cycle` | Framework Reset Activity Cycle | Requests an Activity cycle reset. | Keep. |
 | [`ActivityCycleResetTriggerUnityEventBridge`](../../Runtime/CycleReset/ActivityCycleResetTriggerUnityEventBridge.cs) | Experimental | `Immersive Framework/Cycle Reset/Framework Activity Cycle Reset Events` | Framework Activity Cycle Reset Events | Connects UnityEvents to Activity cycle reset requests. | Keep. |
@@ -105,6 +114,20 @@ These public types support inheritance; they are not directly attachable scene c
 | `PlayerSessionCommandTriggerBase` | Internal | Shared implementation base for Player session commands. |
 | `PlayerSessionScopedAccessConsumer` | Internal | Shared implementation base for scoped Player access. |
 
+### Other public MonoBehaviour types
+
+These public Unity behaviors were checked but are not direct scene-composition choices in the package API:
+
+| Package | Type | Why it is not listed as a designer-facing component |
+|---|---|---|
+| com.immersive.audio | AudioBgmService, AudioGlobalSfxService | Created by AudioRuntimeHost under its playback root; not authored as scene components. |
+| com.immersive.audio | DirectAudioPlaybackHandle, PooledAudioPlaybackHandle | Created for individual playback instances; not authored as scene components. |
+| com.immersive.pooling | PoolableBehaviour | Abstract lifecycle base for consumer-defined pooled GameObject components. |
+| com.immersive.pooling | PoolReturnHandle | Added by the pool when an instance is rented; it is not an authoring choice. |
+| com.immersive.pooling | PoolServiceCoroutineHost | Hidden host added by the pool service for coroutine scheduling. |
+| com.immersive.pooling | PoolingQaContextMenuDriver, PoolingQaMockPooledObject | QA helpers in the package runtime assembly, not production authoring components. |
+
+The scan of the checked-out Framework, Foundation, Audio and Pooling Runtime folders found 86 public MonoBehaviour declarations, counting inherited public scene-component types. The inventory classifies 72 as designer-facing components (68 Framework, 1 Foundation, 2 Audio and 1 Pooling) and lists the other 14 declarations above and under Framework abstract bases.
 ## Other Immersive packages
 
 | Package / workspace version | Public scene component | Add Component path | Expected Inspector header (Unity 6) | Role / review |
@@ -113,39 +136,96 @@ These public types support inheritance; they are not directly attachable scene c
 | `com.immersive.audio` 0.2.4 | `AudioRuntimeHost` | `Immersive Audio/Playback/Audio Playback Setup` | Audio Playback Setup | Composes audio playback services. Suggested title: `Immersive Audio Playback Setup`. |
 | `com.immersive.audio` 0.2.4 | `AudioListenerRuntimeHost` | `Immersive Audio/Listener/Audio Listener Setup` | Audio Listener Setup | Creates/maintains the listener. Suggested title: `Immersive Audio Listener Setup`. |
 | `com.immersive.pooling` 0.2.3 | `PoolRuntimeHost` | `Immersive Pooling/Setup/Pooling Setup` | Pooling Setup | Configures pooling services. Suggested title: `Immersive Pooling Setup`. |
-| `com.immersivegames.face-system` 1.1.0 | `FaceController` | `Immersive Face System/Animation/Face System Face Animation` | Face System Face Animation | Applies face states/animations to visual tracks. Suggested title: `Immersive Face System Animation`. This package is not installed in Planet Devourer. |
 
-`com.immersive.composition` 0.1.1 and `com.immersive.logging` 0.2.4 contain no public scene-composition `MonoBehaviour` in this snapshot. Audio playback services/handles and Pool return handles are runtime-created or hidden; they are not designer-facing Add Component choices. QA-only pooling components are excluded from the public scene-composition list.
+`com.immersive.composition` 0.1.1 and `com.immersive.logging` 0.2.4 contain no public scene-composition `MonoBehaviour` in this snapshot. Audio playback services/handles and Pool return handles are runtime-created or hidden; they are not designer-facing Add Component choices. QA-only pooling components are excluded from the public scene-composition list. The Face System package is not checked out here and is outside this inventory.
 
 ## Tooltip guidance
 
 Unity has field-level `[Tooltip]` metadata rather than a general component-class tooltip. Use an Inspector `HelpBox` or explanatory field label for the component summary, then keep tooltips on individual fields for their serialized values. Keep the description direct: state the capability and its boundary.
 
-Suggested copy for the two reference components:
+Suggested summaries for the reviewed components are copy proposals for a custom Inspector HelpBox or first serialized field. Each says what the component enables and names a relevant boundary; these suggestions do not add runtime behavior.
 
-- **`UnityTimerHost`:** “Advances timers registered with Foundation using Unity time. It does not register or configure timers.”
-- **`RouteContentContribution`:** “Associates this group with a Route so its components receive entry and exit callbacks. It does not load or unload scenes or control visibility.”
+| Component | Suggested summary |
+|---|---|
+| ActivityBgmAuthoring | Declares music for this Activity. It does not play audio by itself. |
+| ActivityContentActivationRoot | Holds this Activity content inactive until the Activity is committed. It does not load the scene or choose the next Activity. |
+| ActivityContentContribution | Connects this group to the Activity's entry and exit callbacks. It does not load scenes or control visibility. |
+| ActivityContentLifecycleEvents | Raises UnityEvents when this Activity content enters or exits. It does not change the active Activity. |
+| ActivityCycleResetTrigger | Requests a new cycle for the active Activity. It does not switch to another Activity. |
+| ActivityCycleResetTriggerUnityEventBridge | Connects UnityEvents to Activity cycle reset requests. It does not decide when a reset is allowed. |
+| ActivityPauseAuthoring | Connects the Activity to its required Player pause control. It does not create input bindings. |
+| ActivityPlayerRelocationAuthoring | Defines Player destinations for this Activity. It does not create Player instances. |
+| ActivityReadinessEvents | Exposes Activity setup events. It does not activate content or load scenes. |
+| ActivityReadinessParticipant | Adds setup callbacks and a readiness requirement. It does not load scenes. |
+| ActivityRequestTrigger | Requests a change to an Activity. It does not load that Activity's scenes directly. |
+| ActivityRequestTriggerUnityEventBridge | Connects UnityEvents to Activity requests. It does not choose when a request occurs. |
+| ActivityRestartTrigger | Requests a restart of this Activity. It does not change the Route. |
+| ActivityVisibilityRule | Shows or hides this object based on the active Activity. It does not change the active Activity. |
+| ActorCameraSubjectAuthoring | Sets the observation point for an Actor camera. It does not create the camera or Actor. |
+| ActorDeclaration | Gives this object an Actor identity in its scope. It does not create an Actor occurrence. |
+| ActorGroupAccessBinding | Limits which Actor groups this object can query. It does not create or own Actors. |
+| ActorOccurrencePublication | Makes an existing Actor available to scoped queries. It does not create the Actor. |
+| ActorOccurrencePublicationScope | Limits where a dynamically available Actor can be found. It does not create the Actor. |
+| ActorOccurrenceQueryBinding | Enables lookup of an Actor within its owner scope. It does not spawn Actors. |
+| ActorOccurrenceReferenceBinding | Links this object to a selected Actor occurrence. It does not search for or create Actors. |
+| CameraOutputAuthoring | Defines a Camera output for the Session. It does not create a Camera. |
+| CameraRigComposer | Sets up the Camera rig on this object. It does not choose which output is active. |
+| FrameworkBgmDirector | Applies Route and Activity music choices through the audio provider. It does not control physical playback or guarantee transition timing. |
+| LocalPlayerHostAuthoring | Connects PlayerInput and Actor mounting for a Local Player. It does not start the join flow. |
+| LocalPlayerProvisioningAuthoring | Configures Player joining through the selected manager. It does not request a join by itself. |
+| LocalPlayerProvisioningEndpointRegistration | Connects this join point to the configured Player manager. It does not create a Player or open joining. |
+| ObjectEntryCompositionAuthoring | Declares optional attachments for a tracked object. It does not create the object. |
+| ObjectEntryDeclaration | Gives this tracked object an identity in the Framework. It does not create or attach it. |
+| ObjectEntryOccurrenceQueryBinding | Enables a scoped lookup for a tracked object. It does not create the object. |
+| PauseRequestTrigger | Requests a pause-state change. It does not display the pause screen. |
+| PlayerActorCompositionAccess | Enables additions to Player character composition. It does not choose the selected character. |
+| PlayerActorDeclaration | Identifies this Actor as a Player character. It does not create or select it. |
+| PlayerActorRuntimeHost | Provides the runtime root for a Player character. It does not configure Session joining. |
+| PlayerGameplayAvailabilityBlockTrigger | Blocks Player gameplay through the Framework. It does not read controls or edit bindings. |
+| PlayerGameplayInputReader | Reads actions through the current Player gameplay binding. It does not create bindings or change the Gameplay Action Map. |
+| PlayerPauseInput | Connects the Player pause action. It does not create the input binding or display the pause screen. |
+| PlayerSessionClearActorSelectionCommandTrigger | Clears the selected Player character. It does not remove the Player from the Session. |
+| PlayerSessionCloseJoiningCommandTrigger | Stops additional Players from joining. It does not remove existing Players. |
+| PlayerSessionDefaultActorSelectionCommandTrigger | Selects the configured default character for a Player. It does not create the Player. |
+| PlayerSessionJoinTrigger | Requests that a Player join the Session. It does not guarantee admission. |
+| PlayerSessionLeaveCommandTrigger | Requests that the selected Player leave the Session. It does not close the Session. |
+| PlayerSessionObserver | Exposes Player Session status changes. It does not change Session membership. |
+| PlayerSessionOpenJoiningCommandTrigger | Allows new Players to join. It does not add a Player by itself. |
+| PlayerSessionReplaceActorSelectionCommandTrigger | Requests a replacement Player character. It does not change Session membership. |
+| PlayerSessionSelectActorCommandTrigger | Requests a character selection for the Player. It does not create the character. |
+| ResetComposition | Groups resettable objects for one reset request. It does not define each object's reset effects. |
+| ResetRequestTrigger | Requests a reset of the configured target. It does not define how each object resets. |
+| Resettable | Marks this object as a reset boundary. It does not restore fields without reset participants. |
+| RouteActivityTransitionObserverBinding | Receives committed Activity changes for this Route. It does not start or cancel transitions. |
+| RouteBgmAuthoring | Declares music for this Route. It does not play audio by itself. |
+| RouteContentContribution | Connects this group to a Route's entry and exit callbacks. It does not load scenes or control visibility. |
+| RouteContentLifecycleEvents | Raises UnityEvents when Route content enters or exits. It does not change the active Route. |
+| RouteCycleResetTrigger | Requests a new cycle for the active Route. It does not switch to another Route. |
+| RouteCycleResetTriggerUnityEventBridge | Connects UnityEvents to Route cycle reset requests. It does not decide when a reset is allowed. |
+| RoutePlayerSpatialEntryAuthoring | Defines Player destinations for Route entry. It does not create Player instances. |
+| RouteRequestTrigger | Requests a change to a Route. It does not load that Route's scenes directly. |
+| RouteRequestTriggerUnityEventBridge | Connects UnityEvents to Route requests. It does not choose when a request occurs. |
+| SceneLifecycleEvents | Raises events for Framework scene entry and exit. It does not load or unload scenes. |
+| SceneProvidedLocalPlayerAuthoring | Provides an authored Local Player to the Framework flow. It does not spawn the Player object. |
+| SessionCameraAssignmentCommandTrigger | Connects events to Player Camera assignment requests. It does not create Camera outputs. |
+| UnityFadeCurtainEffectAdapter | Presents a fade during a transition. It does not choose or start the transition. |
+| UnityGameObjectActiveResetParticipant | Restores the target GameObject's active state during reset. It does not reset other state. |
+| UnityLoadingSurfaceAdapter | Displays loading progress on configured UI objects. It does not decide what work is loading. |
+| UnityPauseResidentSurfaceAdapter | Displays a pause screen that persists across scene changes. It does not decide when the game pauses. |
+| UnityPauseSurfaceAdapter | Displays pause state on configured UI. It does not handle input or choose pause policy. |
+| UnityPlayerInputGateAdapter | Applies the Framework gameplay gate to Player controls. It does not bind device input or read controls. |
+| UnityTransformResetParticipant | Restores selected Transform values during reset. It does not restore the object's active state. |
+| UnityTimerHost | Advances timers registered with Foundation using Unity time. It does not register or configure timers. |
+| AudioRuntimeHost | Composes audio playback from its configured defaults. It does not author sound cue contents. |
+| AudioListenerRuntimeHost | Creates or maintains an AudioListener on the configured target. It does not configure the audio mix. |
+| PoolRuntimeHost | Initializes the configured object pools. It does not decide when gameplay requests objects. |
 
-Suggested copy for the other reviewed titles:
-
-- **`ActivityReadinessEvents`:** “Exposes Activity setup events. It does not activate content or load scenes.”
-- **`ActorGroupAccessBinding`:** “Limits which Actor groups this object can query. It does not create or own Actors.”
-- **`PlayerGameplayInputReader`:** “Reads actions through the current Player gameplay binding. It does not create bindings or change the Gameplay Action Map.”
-- **`RouteActivityTransitionObserverBinding`:** “Receives committed Activity changes for this Route. It does not start or cancel transitions.”
-- **`UnityPlayerInputGateAdapter`:** “Enables or blocks the Framework gameplay gate. It does not read device keys or create bindings.”
-
-These are copy proposals only. The current authoring fields and custom Editors remain the source for the exact serialized behavior and presentation.
+The suggestions are not field metadata or class attributes. The current authoring fields and custom Editors remain authoritative for serialized behavior and in-Inspector presentation.
 
 ## Script identity finding
 
 `ActorOccurrencePublicationScope` currently shares `ActorOccurrencePublication.cs` with `ActorOccurrencePublication`. Unity CLI could create it in memory, but a saved/reopened scene did not retain it as a component because it has no independent `MonoScript` asset path/GUID. A Planet Devourer scene/prefab scan found no serialized references in this consumer. Keep the C# type name, but give it a matching `ActorOccurrencePublicationScope.cs` script asset before promoting or relying on scene serialization; verify external consumers first. This is an authoring/serialization follow-up, not an Inspector-title fix.
 
-## Release/version snapshot
+## Package-version snapshot
 
-- Foundation `v0.3.0` is tagged at `613ec3935edc595e13ed91cfe61bef3ab96b1fc0`, the current `main`/`origin/main` commit in its checkout. Its local Inspector-menu change and `docs/` files are uncommitted and are not part of that tag. Planet Devourer's manifest and lock now pin Foundation `v0.3.0` at the tag hash above.
-- Framework manifest in this checkout is `1.3.0` as a local candidate; GitHub Releases lists `1.2.3` as the latest published stable release. No `1.3.0` release has been published.
-- The candidate manifest pins Foundation `0.3.0` and Composition `0.1.0`; Planet Devourer's lock resolves Foundation `0.3.0`. Release gates and attached-component header verification remain before distribution.
-- This Framework repository has a local `v1.3.0` tag and `release/1.3.0` branch at the previous preparation commit `0fa109e387fd8c3342a55d6f2dd24de6912f9b29`. They remain unchanged while this candidate is reconciled. Before publication, align the accepted source commit, package manifest, changelog and tag under the signed release workflow.
-- The previous local label `1.4.0` appears in test-provenance notes recorded before the owner resumed the `1.3.0` line. Those results remain historical evidence for the then-labeled dirty source; they do not certify the retargeted 1.3.0 candidate.
-
-No package is published by this catalog. Confirm package version, dependency pins, tag/source identity and owner release gates as a separate release operation.
+The inventory was checked against package manifests in these workspaces on 2026-12-08: Framework 1.3.0, Foundation 0.3.1, Audio 0.2.4 and Pooling 0.2.3. The Foundation v0.3.1 source and Framework 1.3.0 dependency declaration include the title-only Unity component presentation updates. The two attached-component EditMode checks use Unity 6000.6.10f1 and verify the Inspector title resolver; logs and NUnit XML are recorded under _codex_validation/release-1x-gates-20261208.

@@ -114,21 +114,22 @@ namespace Immersive.Framework.Reset.Unity
             bool scaleApplied = !resetScale || Approximately(resolvedTarget.localScale, baselineLocalScale, ScaleTolerance);
             bool verified = positionApplied && rotationApplied && scaleApplied;
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-            FrameworkLogger.Create<UnityTransformResetParticipant>().Debug(
-                "Unity Transform reset immediate verification.",
-                LogFields.Field("participantId", context.Participant.ParticipantId.StableText),
-                LogFields.Field("targetName", resolvedTarget.name),
-                LogFields.Field("baselineLocalPosition", baselineLocalPosition.ToString()),
-                LogFields.Field("beforeLocalPosition", beforePosition.ToString()),
-                LogFields.Field("immediateAfterLocalPosition", resolvedTarget.localPosition.ToString()),
-                LogFields.Field("characterControllerPresent", controller != null),
-                LogFields.Field("characterControllerOriginallyEnabled", controllerOriginallyEnabled),
-                LogFields.Field("positionApplied", positionApplied),
-                LogFields.Field("rotationApplied", rotationApplied),
-                LogFields.Field("scaleApplied", scaleApplied),
-                LogFields.Field("verificationSucceeded", verified));
-#endif
+            if (Application.isEditor || Debug.isDebugBuild)
+            {
+                FrameworkLogger.Create<UnityTransformResetParticipant>().Debug(
+                    "Unity Transform reset immediate verification.",
+                    LogFields.Field("participantId", context.Participant.ParticipantId.StableText),
+                    LogFields.Field("targetName", resolvedTarget.name),
+                    LogFields.Field("baselineLocalPosition", baselineLocalPosition.ToString()),
+                    LogFields.Field("beforeLocalPosition", beforePosition.ToString()),
+                    LogFields.Field("immediateAfterLocalPosition", resolvedTarget.localPosition.ToString()),
+                    LogFields.Field("characterControllerPresent", controller != null),
+                    LogFields.Field("characterControllerOriginallyEnabled", controllerOriginallyEnabled),
+                    LogFields.Field("positionApplied", positionApplied),
+                    LogFields.Field("rotationApplied", rotationApplied),
+                    LogFields.Field("scaleApplied", scaleApplied),
+                    LogFields.Field("verificationSucceeded", verified));
+            }
 
             if (!verified)
             {
@@ -157,7 +158,7 @@ namespace Immersive.Framework.Reset.Unity
             return (left - right).sqrMagnitude <= tolerance * tolerance;
         }
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
+#if UNITY_EDITOR || DEBUG
         internal void ConfigureTransformForQa(
             Transform qaTarget,
             bool qaCaptureOnEnable,

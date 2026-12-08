@@ -44,6 +44,8 @@ namespace Immersive.Framework.ActivityFlow
 
         public ActivityContentReleasePolicy ReleasePolicy => PlanEntry.ReleasePolicy;
 
+        public ActivityContentSceneActivationPolicy ActivationPolicy => PlanEntry.ActivationPolicy;
+
         public bool Unloaded => Status == ActivitySceneReleaseEntryStatus.Unloaded;
 
         public bool Skipped => Status is ActivitySceneReleaseEntryStatus.SkippedKeepOnActivityChange or ActivitySceneReleaseEntryStatus.SkippedNotLoaded;
@@ -63,7 +65,7 @@ namespace Immersive.Framework.ActivityFlow
             string identity = ContentIdentity.IsValid ? ContentIdentity.StableText : "<missing>";
             string contentId = ContentId.ToDiagnosticText("<missing>");
             string message = Message.ToDiagnosticText();
-            return $"identity='{identity}' id='{contentId}' scene='{scene}' requiredness='{Requiredness}' releasePolicy='{ReleasePolicy}' status='{Status}' blocksRelease='{BlocksRelease}' message='{message}'";
+            return $"identity='{identity}' id='{contentId}' scene='{scene}' requiredness='{Requiredness}' releasePolicy='{ReleasePolicy}' activationPolicy='{ActivationPolicy}' status='{Status}' blocksRelease='{BlocksRelease}' message='{message}'";
         }
 
         public static ActivitySceneReleaseResultEntry UnloadedEntry(

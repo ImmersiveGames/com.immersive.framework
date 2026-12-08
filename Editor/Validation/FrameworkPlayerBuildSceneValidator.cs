@@ -134,7 +134,60 @@ namespace Immersive.Framework.Editor.Validation
                 {
                     ActivityContentSceneEntry entry = profile.Scenes[index];
                     CheckScene(owner, $"Activity Content entry {index + 1} [{entry?.ContentId}]", entry?.ScenePath, entry?.SceneName);
+                    if (entry?.ActivationPolicy == ActivityContentSceneActivationPolicy.ActivateAfterActivityCommit)
+                    {
+                        string stagingScenePath = ResolveStagedScenePath(entry.ScenePath, entry.SceneName);
+                        if (string.IsNullOrWhiteSpace(stagingScenePath))
+                        {
+                            _errors.Add(
+                                $"'{owner}' Activity Content entry {index + 1} [{entry.ContentId}] cannot resolve a unique scheduled Scene asset for staged activation validation.");
+                            continue;
+                        }
+
+                        string stagingIssue =
+                            ActivityContentSceneActivationAuthoringValidator.ValidateSceneAsset(stagingScenePath);
+                        if (!string.IsNullOrWhiteSpace(stagingIssue))
+                        {
+                            _errors.Add(
+                                $"'{owner}' Activity Content entry {index + 1} [{entry.ContentId}] has invalid staged activation authoring. {stagingIssue}");
+                        }
+                    }
                 }
+            }
+
+            private string ResolveStagedScenePath(string path, string name)
+            {
+                if (!string.IsNullOrWhiteSpace(path))
+                {
+                    return path;
+                }
+
+                if (string.IsNullOrWhiteSpace(name))
+                {
+                    return string.Empty;
+                }
+
+                string resolvedPath = string.Empty;
+                foreach (string candidate in _scheduled)
+                {
+                    if (!string.Equals(
+                            Path.GetFileNameWithoutExtension(candidate),
+                            name,
+                            StringComparison.OrdinalIgnoreCase) ||
+                        !IsSceneAsset(candidate))
+                    {
+                        continue;
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(resolvedPath))
+                    {
+                        return string.Empty;
+                    }
+
+                    resolvedPath = candidate;
+                }
+
+                return resolvedPath;
             }
 
             private void CheckScene(string owner, string entry, string path, string name)

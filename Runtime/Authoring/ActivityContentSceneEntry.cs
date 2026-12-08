@@ -37,6 +37,10 @@ namespace Immersive.Framework.Authoring
         [Tooltip("Whether this Activity-owned scene is released or kept when the active Activity changes. Route changes always release Activity-owned scenes regardless of this policy.")]
         private ActivityContentReleasePolicy releasePolicy = ActivityContentReleasePolicy.ReleaseOnActivityChange;
 
+        [SerializeField]
+        [Tooltip("Whether Unity activates this scene as it loads or the Framework holds its single inactive ActivityContentActivationRoot until the target Activity commits.")]
+        private ActivityContentSceneActivationPolicy activationPolicy = ActivityContentSceneActivationPolicy.ActivateOnLoad;
+
         public string ExplicitContentId
         {
             get
@@ -116,6 +120,16 @@ namespace Immersive.Framework.Authoring
                 return Enum.IsDefined(typeof(ActivityContentReleasePolicy), releasePolicy)
                     ? releasePolicy
                     : ActivityContentReleasePolicy.ReleaseOnActivityChange;
+            }
+        }
+
+        internal ActivityContentSceneActivationPolicy ActivationPolicy
+        {
+            get
+            {
+                return Enum.IsDefined(typeof(ActivityContentSceneActivationPolicy), activationPolicy)
+                    ? activationPolicy
+                    : ActivityContentSceneActivationPolicy.ActivateOnLoad;
             }
         }
 

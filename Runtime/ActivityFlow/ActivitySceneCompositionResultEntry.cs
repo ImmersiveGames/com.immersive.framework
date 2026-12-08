@@ -47,6 +47,8 @@ namespace Immersive.Framework.ActivityFlow
 
         public ActivityContentReleasePolicy ReleasePolicy => PlanEntry.ReleasePolicy;
 
+        public ActivityContentSceneActivationPolicy ActivationPolicy => PlanEntry.ActivationPolicy;
+
         public int ExecutionOrder => PlanEntry.ExecutionOrder;
 
         public bool Planned => Status == ActivitySceneCompositionEntryStatus.Planned;
@@ -74,7 +76,7 @@ namespace Immersive.Framework.ActivityFlow
             string identity = ContentIdentity.IsValid ? ContentIdentity.StableText : "<missing>";
             string contentId = ContentId.ToDiagnosticText("<missing>");
             string message = Message.ToDiagnosticText();
-            return $"identity='{identity}' id='{contentId}' scene='{scene}' requiredness='{Requiredness}' loadMode='{LoadMode}' releasePolicy='{ReleasePolicy}' order='{ExecutionOrder}' status='{Status}' blocksComposition='{BlocksComposition}' message='{message}'";
+            return $"identity='{identity}' id='{contentId}' scene='{scene}' requiredness='{Requiredness}' loadMode='{LoadMode}' releasePolicy='{ReleasePolicy}' activationPolicy='{ActivationPolicy}' order='{ExecutionOrder}' status='{Status}' blocksComposition='{BlocksComposition}' message='{message}'";
         }
 
         public static ActivitySceneCompositionResultEntry PlannedEntry(ActivitySceneCompositionPlanEntry planEntry)

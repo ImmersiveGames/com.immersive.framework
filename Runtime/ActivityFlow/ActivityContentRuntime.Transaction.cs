@@ -24,6 +24,8 @@ namespace Immersive.Framework.ActivityFlow
                 Warnings = new List<string>();
                 RequiredInvalidContributionDiagnostics = new List<string>();
                 ActiveContentEntries = new List<ActivityContentEntry>();
+                SuppressedTargetScenePaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                SuppressedTargetSceneNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             }
 
             internal ActivityAsset PreviousActivity { get; }
@@ -36,6 +38,8 @@ namespace Immersive.Framework.ActivityFlow
             internal List<string> Warnings { get; }
             internal List<string> RequiredInvalidContributionDiagnostics { get; }
             internal List<ActivityContentEntry> ActiveContentEntries { get; }
+            internal HashSet<string> SuppressedTargetScenePaths { get; }
+            internal HashSet<string> SuppressedTargetSceneNames { get; }
             internal int ContributionCount { get; set; }
             internal int VisibilityRuleCount { get; set; }
             internal int ActivatedCount { get; set; }
@@ -55,6 +59,26 @@ namespace Immersive.Framework.ActivityFlow
             internal bool ExitExecuted { get; set; }
             internal bool EnterExecuted { get; set; }
             internal int ComponentCount => ContributionCount + VisibilityRuleCount;
+
+            internal void SuppressTargetScene(string scenePath, string sceneName)
+            {
+                if (!string.IsNullOrWhiteSpace(scenePath))
+                {
+                    SuppressedTargetScenePaths.Add(scenePath.Trim());
+                }
+                else if (!string.IsNullOrWhiteSpace(sceneName))
+                {
+                    SuppressedTargetSceneNames.Add(sceneName.Trim());
+                }
+            }
+
+            internal bool IsTargetSceneSuppressed(string scenePath, string sceneName)
+            {
+                return !string.IsNullOrWhiteSpace(scenePath)
+                    ? SuppressedTargetScenePaths.Contains(scenePath.Trim())
+                    : !string.IsNullOrWhiteSpace(sceneName) &&
+                      SuppressedTargetSceneNames.Contains(sceneName.Trim());
+            }
         }
 
         internal ActivityContentTransitionContext PrepareActivityContentTransition(ActivityAsset previousActivity, ActivityAsset activeActivity, string source, string reason)
@@ -103,6 +127,7 @@ namespace Immersive.Framework.ActivityFlow
                 {
                     ActivityContentContribution contribution = context.Contributions[index];
                     if (contribution == null || !contribution.IsSceneBinding || !contribution.MatchesActivity(context.ActiveActivity) || !contribution.TryValidate(out _)) continue;
+                    if (context.IsTargetSceneSuppressed(contribution.ScenePath, contribution.SceneName)) continue;
                     context.ActiveContentEntries.Add(CreateActivityContentEntry(contribution, context.ActiveActivity, context.Source, context.Reason));
                     context.EnterBindingCount++;
                     DispatchActivityContentEntered(contribution, context.ActiveActivity, context.PreviousActivity, context.Source, context.Reason, out int receiverCount, out int failedReceiverCount);
@@ -202,6 +227,7 @@ namespace Immersive.Framework.ActivityFlow
             {
                 ActivityVisibilityRule rule = context.VisibilityRules[index];
                 if (rule == null || !rule.IsSceneBinding) continue;
+                if (context.IsTargetSceneSuppressed(rule.ScenePath, rule.SceneName)) continue;
                 ActivityVisibilityEvaluation evaluation = rule.EvaluateVisibility(context.ActiveActivity);
                 if (!evaluation.IsValid) continue;
                 bool wasActive = rule.gameObject.activeSelf;

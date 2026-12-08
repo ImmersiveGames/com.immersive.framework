@@ -104,7 +104,7 @@ for (int index = 0; index < _activities.Count; index++)
             _ruleObject.SetActive(!expectedVisibility);
             ActivityContentRuntime runtime = CreateRuntimeForRouteRoot(_ruleObject);
 
-            ActivityContentApplyResult result = runtime.ApplyActiveActivity(null);
+            ActivityContentApplyResult result = ApplyActivityTransition(runtime, null);
 
             Assert.That(_ruleObject.activeSelf, Is.EqualTo(expectedVisibility));
             Assert.That(result.InvalidBindingCount, Is.Zero);
@@ -216,13 +216,13 @@ for (int index = 0; index < _activities.Count; index++)
             _ruleObject.SetActive(false);
             ActivityContentRuntime runtime = CreateRuntimeForRouteRoot(_ruleObject);
 
-            runtime.ApplyActiveActivity(_listedActivity);
+            ApplyActivityTransition(runtime, _listedActivity);
             Assert.That(_ruleObject.activeSelf, Is.True, "Listed Activity should reveal the inactive rule object.");
 
-            runtime.ApplyActiveActivity(_otherActivity);
+            ApplyActivityTransition(runtime, _otherActivity);
             Assert.That(_ruleObject.activeSelf, Is.False, "Unlisted Activity should hide the rule object.");
 
-            runtime.ApplyActiveActivity(_listedActivity);
+            ApplyActivityTransition(runtime, _listedActivity);
             Assert.That(_ruleObject.activeSelf, Is.True, "The hidden object should be found and revealed again.");
         }
 
@@ -233,7 +233,7 @@ for (int index = 0; index < _activities.Count; index++)
             _ruleObject.SetActive(true);
             ActivityContentRuntime runtime = CreateRuntimeForRouteRoot(_ruleObject);
 
-            ActivityContentApplyResult result = runtime.ApplyActiveActivity(_listedActivity);
+            ActivityContentApplyResult result = ApplyActivityTransition(runtime, _listedActivity);
 
             Assert.That(_ruleObject.activeSelf, Is.True);
             Assert.That(result.InvalidBindingCount, Is.EqualTo(1));
@@ -260,6 +260,20 @@ for (int index = 0; index < _activities.Count; index++)
             _activities.Add(activity);
             SetString(activity, "activityId", id);
             return activity;
+        }
+
+        private static ActivityContentApplyResult ApplyActivityTransition(
+            ActivityContentRuntime runtime,
+            ActivityAsset activeActivity)
+        {
+            var context = runtime.PrepareActivityContentTransition(
+                null,
+                activeActivity,
+                "Unknown",
+                "None");
+            runtime.ExitPreviousActivityContent(context);
+            runtime.EnterTargetActivityContent(context);
+            return runtime.CompleteActivityContentTransition(context);
         }
 
         private static ActivityContentRuntime CreateRuntimeForRouteRoot(GameObject routeRoot)

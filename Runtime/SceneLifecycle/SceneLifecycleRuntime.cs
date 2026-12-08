@@ -135,6 +135,19 @@ namespace Immersive.Framework.SceneLifecycle
             string scenePath,
             IFrameworkLoadingProgressReporter progressReporter)
         {
+            return await LoadAdditiveSceneAsync(
+                sceneName,
+                scenePath,
+                progressReporter,
+                notifySceneAvailable: true);
+        }
+
+        internal async Task<SceneLifecycleLoadResult> LoadAdditiveSceneAsync(
+            string sceneName,
+            string scenePath,
+            IFrameworkLoadingProgressReporter progressReporter,
+            bool notifySceneAvailable)
+        {
             sceneName = Normalize(sceneName);
             scenePath = Normalize(scenePath);
             if (string.IsNullOrWhiteSpace(sceneName) && string.IsNullOrWhiteSpace(scenePath))
@@ -150,7 +163,7 @@ namespace Immersive.Framework.SceneLifecycle
             var loadedScene = FindLoadedScene(scenePath, sceneName);
             if (loadedScene.IsValid() && loadedScene.isLoaded)
             {
-                if (!NotifySceneAvailable(loadedScene, out string availableIssue))
+                if (notifySceneAvailable && !NotifySceneAvailable(loadedScene, out string availableIssue))
                 {
                     return SceneLifecycleLoadResult.Failed(availableIssue);
                 }
@@ -180,7 +193,7 @@ namespace Immersive.Framework.SceneLifecycle
                     $"Scene Lifecycle could not resolve loaded Additive Scene '{ResolveSceneLabel(scenePath, sceneName)}' after load.");
             }
 
-            if (!NotifySceneAvailable(loadedScene, out string loadedAdditiveAvailableIssue))
+            if (notifySceneAvailable && !NotifySceneAvailable(loadedScene, out string loadedAdditiveAvailableIssue))
             {
                 return SceneLifecycleLoadResult.Failed(loadedAdditiveAvailableIssue);
             }
@@ -190,6 +203,145 @@ namespace Immersive.Framework.SceneLifecycle
                 GetScenePathForDiagnostics(loadedScene, scenePath),
                 false,
                 AdditiveLoadMode);
+        }
+
+        internal bool IsSceneAvailable(string sceneName, string scenePath)
+        {
+            Scene scene = FindLoadedScene(Normalize(scenePath), Normalize(sceneName));
+            return IsSceneAvailable(scene);
+        }
+
+        internal bool IsSceneAvailable(Scene scene)
+        {
+            return scene.IsValid() && scene.isLoaded &&
+                   _availableScopes.Contains(SceneCompositionScope.ForScene(scene));
+        }
+
+        internal bool ValidateStagedActivityScene(
+            string sceneName,
+            string scenePath,
+            out string issue)
+        {
+            issue = string.Empty;
+            Scene scene = FindLoadedScene(Normalize(scenePath), Normalize(sceneName));
+            return ValidateStagedActivityScene(scene, sceneName, scenePath, out issue);
+        }
+
+        internal bool ValidateStagedActivityScene(
+            Scene scene,
+            out string issue)
+        {
+            return ValidateStagedActivityScene(scene, scene.name, scene.path, out issue);
+        }
+
+        private bool ValidateStagedActivityScene(
+            Scene scene,
+            string sceneName,
+            string scenePath,
+            out string issue)
+        {
+            issue = string.Empty;
+            if (!scene.IsValid() || !scene.isLoaded)
+            {
+                issue = $"Staged Activity Scene '{ResolveSceneLabel(scenePath, sceneName)}' is not loaded.";
+                return false;
+            }
+
+            GameObject[] roots = scene.GetRootGameObjects();
+            if (roots == null || roots.Length != 1 || roots[0] == null)
+            {
+                issue = $"Staged Activity Scene '{ResolveSceneLabel(scenePath, sceneName)}' must contain exactly one top-level content root.";
+                return false;
+            }
+
+            if (!roots[0].TryGetComponent(out ActivityContentActivationRoot activationRoot))
+            {
+                issue = $"Staged Activity Scene '{ResolveSceneLabel(scenePath, sceneName)}' requires ActivityContentActivationRoot on its only top-level object.";
+                return false;
+            }
+
+            bool alreadyAvailable = IsSceneAvailable(scene);
+            if (!alreadyAvailable && !activationRoot.IsTopLevelInactiveRoot)
+            {
+                issue = $"Staged Activity Scene '{ResolveSceneLabel(scenePath, sceneName)}' must keep its ActivityContentActivationRoot inactive until Activity commit.";
+                return false;
+            }
+
+            return true;
+        }
+
+        internal SceneCompositionResult ActivateStagedActivityScene(
+            string sceneName,
+            string scenePath)
+        {
+            sceneName = Normalize(sceneName);
+            scenePath = Normalize(scenePath);
+            Scene scene = FindLoadedScene(scenePath, sceneName);
+            return ActivateStagedActivityScene(scene, sceneName, scenePath);
+        }
+
+        internal SceneCompositionResult ActivateStagedActivityScene(Scene scene)
+        {
+            return ActivateStagedActivityScene(scene, scene.name, scene.path);
+        }
+
+        private SceneCompositionResult ActivateStagedActivityScene(
+            Scene scene,
+            string sceneName,
+            string scenePath)
+        {
+            if (!scene.IsValid() || !scene.isLoaded)
+            {
+                return SceneCompositionResult.Rejected(
+                    default,
+                    SceneCompositionOperation.Available,
+                    $"Staged Activity Scene '{ResolveSceneLabel(scenePath, sceneName)}' is not loaded at activation time.");
+            }
+
+            if (!ValidateStagedActivityScene(scene, sceneName, scenePath, out string validationIssue))
+            {
+                return SceneCompositionResult.Rejected(
+                    SceneCompositionScope.ForScene(scene),
+                    SceneCompositionOperation.Available,
+                    validationIssue);
+            }
+
+            var scope = SceneCompositionScope.ForScene(scene);
+            bool wasAlreadyAvailable = _availableScopes.Contains(scope);
+            GameObject rootObject = scene.GetRootGameObjects()[0];
+            ActivityContentActivationRoot activationRoot =
+                rootObject.GetComponent<ActivityContentActivationRoot>();
+            if (!wasAlreadyAvailable && !NotifySceneAvailable(scene, out string availableIssue))
+            {
+                return SceneCompositionResult.Rejected(
+                    scope,
+                    SceneCompositionOperation.Available,
+                    availableIssue);
+            }
+
+            try
+            {
+                activationRoot.ActivateContent();
+            }
+            catch (Exception exception)
+            {
+                string compensation = string.Empty;
+                if (!wasAlreadyAvailable &&
+                    !NotifySceneReleasing(scene, "staged-activity-activation-failed", out string releaseIssue))
+                {
+                    compensation = " Framework scene lifecycle compensation failed. " + releaseIssue;
+                }
+
+                return SceneCompositionResult.Rejected(
+                    scope,
+                    SceneCompositionOperation.Available,
+                    $"Staged Activity Scene '{ResolveSceneLabel(scenePath, sceneName)}' could not activate its content root. {exception.GetType().Name}: {exception.Message}{compensation}");
+            }
+
+            return SceneCompositionResult.Completed(
+                scope,
+                SceneCompositionOperation.Available,
+                $"Staged Activity Scene '{ResolveSceneLabel(scenePath, sceneName)}' became Framework-available and its content root was activated after Activity commit.");
         }
 
 
@@ -225,7 +377,9 @@ namespace Immersive.Framework.SceneLifecycle
                     $"Scene Lifecycle cannot unload active Scene '{ResolveSceneLabel(scenePath, sceneName)}'. Active Primary Scene is controlled by Single load.");
             }
 
-            if (!NotifySceneReleasing(loadedScene, "scene-unload", out string releaseIssue))
+            SceneCompositionScope scope = SceneCompositionScope.ForScene(loadedScene);
+            bool wasAvailable = _availableScopes.Contains(scope);
+            if (wasAvailable && !NotifySceneReleasing(loadedScene, "scene-unload", out string releaseIssue))
             {
                 return SceneLifecycleUnloadResult.Failed(releaseIssue);
             }
@@ -236,7 +390,11 @@ namespace Immersive.Framework.SceneLifecycle
                 var operation = SceneManager.UnloadSceneAsync(loadedScene);
                 if (operation == null)
                 {
-                    TryCompensateWithSceneAvailable(loadedScene, out string startCompensationDiagnostic);
+                    string startCompensationDiagnostic = string.Empty;
+                    if (wasAvailable)
+                    {
+                        TryCompensateWithSceneAvailable(loadedScene, out startCompensationDiagnostic);
+                    }
                     return SceneLifecycleUnloadResult.Failed(
                         $"Scene Lifecycle failed to start unloading Scene '{sceneLabel}'.{startCompensationDiagnostic}");
                 }
@@ -273,7 +431,11 @@ namespace Immersive.Framework.SceneLifecycle
                 var remainingScene = FindLoadedScene(scenePath, sceneName);
                 if (remainingScene.IsValid() && remainingScene.isLoaded)
                 {
-                    TryCompensateWithSceneAvailable(remainingScene, out string stillLoadedCompensationDiagnostic);
+                    string stillLoadedCompensationDiagnostic = string.Empty;
+                    if (wasAvailable)
+                    {
+                        TryCompensateWithSceneAvailable(remainingScene, out stillLoadedCompensationDiagnostic);
+                    }
                     return SceneLifecycleUnloadResult.Failed(
                         $"Scene Lifecycle could not confirm Scene '{ResolveSceneLabel(scenePath, sceneName)}' was unloaded.{stillLoadedCompensationDiagnostic}");
                 }
@@ -284,7 +446,11 @@ namespace Immersive.Framework.SceneLifecycle
             }
             catch (Exception exception)
             {
-                TryCompensateWithSceneAvailable(loadedScene, out string exceptionCompensationDiagnostic);
+                string exceptionCompensationDiagnostic = string.Empty;
+                if (wasAvailable)
+                {
+                    TryCompensateWithSceneAvailable(loadedScene, out exceptionCompensationDiagnostic);
+                }
                 return SceneLifecycleUnloadResult.Failed(
                     $"Scene Lifecycle failed to unload Scene '{ResolveSceneLabel(scenePath, sceneName)}'. {exception.GetType().Name}: {exception.Message}{exceptionCompensationDiagnostic}");
             }
@@ -816,6 +982,7 @@ namespace Immersive.Framework.SceneLifecycle
 
             if (participants == null || participants.Count == 0)
             {
+                _availableScopes.Add(scope);
                 return SceneCompositionResult.Completed(
                     scope,
                     SceneCompositionOperation.Available,
