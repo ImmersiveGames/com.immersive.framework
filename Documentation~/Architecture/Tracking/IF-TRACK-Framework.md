@@ -1,16 +1,49 @@
 # IF-TRACK — Immersive Framework
 
-Status: **Complete — Stable 1.2.3 published and verified 2026-11-28**
+Status: **Complete — Stable 1.3.0 published and verified 2026-12-08**
 
-Last updated: **2026-12-07**
+Last updated: **2026-12-08**
 
-## Current API maturity checkpoint — 2026-12-07
+## Stable package release 1.3.0 — 2026-12-08
 
-`LoadingProgress` is Stable under IF-ADR-006 Amendment 001 for the next eligible 1.x MINOR after 1.2.3. Current source contains 137 Stable / 452 Experimental / 18 Internal / 27 DevelopmentTooling public declarations (634 public total), with 50 Experimental families remaining. The published 1.2.3 package is unchanged.
+**Source:** Tag `v1.3.0` resolves to commit
+`ed353f9097439568ac8a9c231a43f5e7a78ddeb9`. The release branch is
+`release/1.3.0`.
+
+**Publication:** [GitHub Release `v1.3.0`](https://github.com/ImmersiveGames/com.immersive.framework/releases/tag/v1.3.0)
+is Stable and not marked as a prerelease. OpenUPM publishes
+`com.immersive.framework@1.3.0`. The GitHub Release asset and OpenUPM tarball
+are byte-identical, SHA-256
+`cc5523820a736d943c368476dafcdecd9f9129502a8d6c42cb46681b8d7435e9`.
+The [signed release workflow run #29](https://github.com/ImmersiveGames/com.immersive.framework/actions/runs/48160695343)
+completed successfully, built the immutable candidate, verified provenance,
+published the Release asset and confirmed the same bytes in OpenUPM.
+
+**Dependencies:** Framework 1.3.0 requires Foundation `0.3.1`, Composition
+`0.1.0`, Logging `0.2.4`, Cinemachine `3.1.7`, Input System `1.19.0` and Unity
+UI `2.6.0`.
+
+**Validation:** Unity `6000.6.10f1` CLI passed the complete Framework EditMode
+suite **660/660** and PlayMode suite **1/1**. The Route Content Composition
+suite passed **4/4**, including the inspector-title check on an attached
+`RouteContentContribution`. [EditMode XML](../../../../_codex_validation/release-1x-gates-20261208/Framework-1.3.0-merged-EditMode-final.xml),
+[PlayMode XML](../../../../_codex_validation/release-1x-gates-20261208/Framework-1.3.0-merged-PlayMode.xml),
+[Route title and composition XML](../../../../_codex_validation/release-1x-gates-20261208/Framework-1.3.0-RouteContentContributionCompositionTests.xml).
+
+**Component presentation:** The [Unity component catalog](../../API/Unity-Component-Catalog.md)
+documents the public attachable MonoBehaviours. `RouteContentContribution`
+keeps its Stable C# type, namespace, script identity, serialized fields and
+existing references; its Framework-owned Inspector title comes from the leaf
+of its `AddComponentMenu` path. The Foundation timer host's design-facing title
+was released separately in Foundation `0.3.1`.
+
+## Current API maturity checkpoint — 2026-12-08
+
+`LoadingProgress` is Stable under IF-ADR-006 Amendment 001 in release 1.3.0. Current source and the published package contain 137 Stable / 452 Experimental / 18 Internal / 27 DevelopmentTooling public declarations (634 public total), with 50 Experimental families remaining.
 
 **Evidence:** Unity 6000.6.10f1 CLI: LoadingProgressTests 13/13; FrameworkApiStatusMetadataTests 15/15 after promotion; a non-friend consumer probe compiled and exercised `FromPercent`/`PercentRounded`. [Focused XML](../../../../_codex_validation/maturity-stable-20261207/Current-LoadingProgressTests-red.xml), [external consumer XML](../../../../_codex_validation/maturity-stable-20261207/Current-LoadingProgressExternalConsumer.xml), [metadata XML](../../../../_codex_validation/maturity-stable-20261207/Current-FrameworkApiStatusMetadata-LoadingProgress.xml).
 
-**Remaining maturity gates:** PlayerGameplayInputReader remains Experimental after 9/9 focused and 116/116 PlayerParticipation tests; positive Input Action phases and a Framework Gate/consumer integration are still missing. Reset semantic targeting remains Experimental after Reset 139/139 and a public consumer probe; `planet-devourer` imports this local checkout and its Minimal Game scene uses post-H Resettable/ResetRequestTrigger authoring, but its eight-scenario manual record predates H and the exact Stable dependency boundary remains unresolved. PEGA pins tag v1.3.0 rather than this checkout; no FirstGame checkout is available here. The remaining nine synchronous Loading declarations and async adapter remain Experimental; `LoadingSurfacePolicy` has no serialized GameApplication field or runtime decision path in current source.
+**Remaining maturity gates:** PlayerGameplayInputReader remains Experimental after 9/9 focused and 116/116 PlayerParticipation tests; positive Input Action phases and a Framework Gate/consumer integration are still missing. Reset semantic targeting remains Experimental after Reset 139/139 and a public consumer probe; `planet-devourer` uses the published `v1.3.0` tag, but its eight-scenario manual record predates H and the exact Stable dependency boundary remains unresolved. No FirstGame checkout is available here. The remaining nine synchronous Loading declarations and async adapter remain Experimental; `LoadingSurfacePolicy` has no serialized GameApplication field or runtime decision path in current source.
 
 ## Historical checkpoint — Stable Activity visibility promotion — 2026-12-07
 
