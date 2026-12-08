@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Immersive.Framework.PlayerParticipation
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Player/Commands/Close Joining")]
+    [AddComponentMenu("Immersive Framework/Player/Commands/Framework Close Player Joining")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental,
         "IF-PLAYER-SURFACE-07 explicit Player Session Close Joining command.")]
     public sealed class PlayerSessionCloseJoiningCommandTrigger : PlayerSessionCommandTriggerBase

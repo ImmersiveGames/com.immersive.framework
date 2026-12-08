@@ -10,7 +10,7 @@ namespace Immersive.Framework.Reset.Unity
     /// It does not register a subject, own content, or execute Reset.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Reset/Reset Composition")]
+    [AddComponentMenu("Immersive Framework/Reset/Framework Reset Group")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "IF-ADR-035 RESET-035-D ResetComposition authoring boundary.")]
     public sealed class ResetComposition : MonoBehaviour
     {

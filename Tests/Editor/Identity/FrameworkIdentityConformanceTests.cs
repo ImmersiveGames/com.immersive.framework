@@ -7,7 +7,9 @@ using Immersive.Framework.Authoring;
 using Immersive.Framework.Camera;
 using Immersive.Framework.CameraAuthoring;
 using Immersive.Framework.Common;
+using Immersive.Framework.ContentFlow;
 using Immersive.Framework.Identity;
+using Immersive.Framework.LocalContribution;
 using Immersive.Framework.PlayerParticipation;
 using Immersive.Framework.PlayerSlots;
 using Immersive.Framework.RuntimeContent;
@@ -61,6 +63,96 @@ namespace Immersive.Framework.Identity.Tests
             Assert.That(normalized, Is.EqualTo(same));
             Assert.That(normalized.GetHashCode(), Is.EqualTo(same.GetHashCode()));
             Assert.That(normalized, Is.Not.EqualTo(differentCase));
+        }
+
+        [Test]
+        public void LocalContentId_NormalizesTextAndUsesStableLocalIdentityEquality()
+        {
+            LocalContentId normalized = new("  Content.Main  ");
+            LocalContentId same = LocalContentId.From("Content.Main");
+            LocalContentId differentCase = LocalContentId.From("content.main");
+
+            Assert.That(normalized.Domain, Is.EqualTo(FrameworkIdentityDomain.Local));
+            Assert.That(normalized.StableText, Is.EqualTo("Content.Main"));
+            Assert.That(normalized, Is.EqualTo(same));
+            Assert.That(normalized.GetHashCode(), Is.EqualTo(same.GetHashCode()));
+            Assert.That(normalized, Is.Not.EqualTo(differentCase));
+            Assert.That(default(LocalContentId).IsValid, Is.False);
+            Assert.Throws<ArgumentException>(() => LocalContentId.From("  "));
+        }
+
+        [Test]
+        public void LocalContentIdentity_UsesItsOwnerScopeAndExplicitLocalIdAsFunctionalIdentity()
+        {
+            LocalContentIdentity routeIdentity = LocalContentIdentity.FromOwnerValue(
+                FrameworkContentScope.Route,
+                " Route.Main ",
+                LocalContentScopeKind.SceneAuthored,
+                " Content.Entry ");
+            LocalContentIdentity sameIdentity = new(
+                FrameworkContentScope.Route,
+                new FrameworkIdentityKey(FrameworkIdentityDomain.Route, new FrameworkIdentityValue("Route.Main")),
+                LocalContentScopeKind.SceneAuthored,
+                LocalContentId.From("Content.Entry"));
+            LocalContentIdentity differentOwner = LocalContentIdentity.FromOwnerValue(
+                FrameworkContentScope.Route,
+                "Route.Other",
+                LocalContentScopeKind.SceneAuthored,
+                "Content.Entry");
+            LocalContentIdentity differentLocalId = LocalContentIdentity.FromOwnerValue(
+                FrameworkContentScope.Route,
+                "Route.Main",
+                LocalContentScopeKind.SceneAuthored,
+                "Content.Other");
+
+            Assert.That(routeIdentity.IsValid, Is.True);
+            Assert.That(routeIdentity.ScopeOwner.Domain, Is.EqualTo(FrameworkIdentityDomain.Route));
+            Assert.That(routeIdentity.StableText, Is.EqualTo("local:Route:Route.Main:SceneAuthored:Content.Entry"));
+            Assert.That(routeIdentity, Is.EqualTo(sameIdentity));
+            Assert.That(routeIdentity.GetHashCode(), Is.EqualTo(sameIdentity.GetHashCode()));
+            Assert.That(routeIdentity, Is.Not.EqualTo(differentOwner));
+            Assert.That(routeIdentity, Is.Not.EqualTo(differentLocalId));
+            Assert.That(routeIdentity == sameIdentity, Is.True);
+            Assert.That(routeIdentity != differentLocalId, Is.True);
+        }
+
+        [Test]
+        public void LocalContentIdentity_RejectsUnsupportedOrIncompleteOwnerAndLocalScope()
+        {
+            var routeOwner = new FrameworkIdentityKey(
+                FrameworkIdentityDomain.Route,
+                new FrameworkIdentityValue("Route.Main"));
+
+            Assert.Throws<ArgumentOutOfRangeException>(() => new LocalContentIdentity(
+                FrameworkContentScope.RuntimeSpawned,
+                routeOwner,
+                LocalContentScopeKind.SceneAuthored,
+                LocalContentId.From("Content.Entry")));
+            Assert.Throws<ArgumentException>(() => new LocalContentIdentity(
+                FrameworkContentScope.Route,
+                new FrameworkIdentityKey(FrameworkIdentityDomain.Activity, new FrameworkIdentityValue("Activity.Main")),
+                LocalContentScopeKind.SceneAuthored,
+                LocalContentId.From("Content.Entry")));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new LocalContentIdentity(
+                FrameworkContentScope.Route,
+                routeOwner,
+                LocalContentScopeKind.Unknown,
+                LocalContentId.From("Content.Entry")));
+            Assert.Throws<ArgumentException>(() => new LocalContentIdentity(
+                FrameworkContentScope.Route,
+                routeOwner,
+                LocalContentScopeKind.SceneAuthored,
+                default));
+            Assert.That(default(LocalContentIdentity).IsValid, Is.False);
+        }
+
+        [Test]
+        public void LocalContributionEnums_PreserveStableValues()
+        {
+            Assert.That((int)LocalContentScopeKind.Unknown, Is.EqualTo(0));
+            Assert.That((int)LocalContentScopeKind.SceneAuthored, Is.EqualTo(10));
+            Assert.That((int)FrameworkContentRequiredness.Optional, Is.EqualTo(0));
+            Assert.That((int)FrameworkContentRequiredness.Required, Is.EqualTo(10));
         }
 
         [TestCase(null)]

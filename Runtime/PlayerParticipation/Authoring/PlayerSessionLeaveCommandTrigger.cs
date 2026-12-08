@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Immersive.Framework.PlayerParticipation
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Player/Commands/Leave")]
+    [AddComponentMenu("Immersive Framework/Player/Commands/Framework Remove Player from Session")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental,
         "IF-PLAYER-SURFACE-07 explicit Player Session Leave command.")]
     public sealed class PlayerSessionLeaveCommandTrigger : PlayerSessionCommandTriggerBase

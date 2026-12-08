@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Immersive.Framework.PlayerParticipation
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Player/Commands/Select Actor")]
+    [AddComponentMenu("Immersive Framework/Player/Commands/Framework Select Player Actor")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental,
         "IF-PLAYER-SURFACE-07 explicit Player Session Actor selection command.")]
     public sealed class PlayerSessionSelectActorCommandTrigger : PlayerSessionCommandTriggerBase

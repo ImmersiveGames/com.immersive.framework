@@ -15,7 +15,7 @@ namespace Immersive.Framework.ActivityRestart
     /// API status: Experimental. Scene-authored Activity Restart request bound to an explicit runtime port.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Activity Restart/Activity Restart Trigger")]
+    [AddComponentMenu("Immersive Framework/Activity Restart/Framework Restart Activity")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "H2.2.6 explicit runtime binding for Activity Restart.")]
     public sealed class ActivityRestartTrigger : MonoBehaviour
     {

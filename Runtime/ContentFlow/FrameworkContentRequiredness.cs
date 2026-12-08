@@ -2,10 +2,9 @@ using Immersive.Framework.ApiStatus;
 namespace Immersive.Framework.ContentFlow
 {
     /// <summary>
-    /// API status: Experimental. Do not treat this as a stable materialization or contribution contract before F1/F5/F8.
-    /// Declares whether a content declaration must resolve for its owning lifecycle to continue.
+    /// Stable Required/Optional value vocabulary. Each owning contract defines whether and how the value affects its lifecycle.
     /// </summary>
-    [FrameworkApiStatus(FrameworkApiStatus.Experimental, "Baseline surface kept for development use until the owning roadmap phase stabilizes it.")]
+    [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable Required/Optional vocabulary; behavior is defined by each owning contract.")]
     public enum FrameworkContentRequiredness
     {
         Optional = 0,

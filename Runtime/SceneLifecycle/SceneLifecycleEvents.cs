@@ -11,7 +11,7 @@ namespace Immersive.Framework.SceneLifecycle
     /// scene events by itself.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Scene Lifecycle Events")]
+    [AddComponentMenu("Immersive Framework/Framework Scene Entry and Exit Events")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "Scene lifecycle callbacks are an authoring bridge over the internal SceneLifecycleRuntime.")]
     public sealed class SceneLifecycleEvents : MonoBehaviour
     {

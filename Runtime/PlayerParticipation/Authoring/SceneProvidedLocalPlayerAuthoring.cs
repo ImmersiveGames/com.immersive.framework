@@ -13,7 +13,7 @@ namespace Immersive.Framework.PlayerParticipation
     /// The scene supplies an exact Actor occurrence; visual content is optional and subordinate.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Player/Scene-Provided/Local Player")]
+    [AddComponentMenu("Immersive Framework/Player/Scene-Provided/Framework Player in Scene")]
     [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable Scene-Provided Local Player authoring surface. Manager-Provisioned and Session-Persistent remain Experimental.")]
     public sealed class SceneProvidedLocalPlayerAuthoring : MonoBehaviour
     {

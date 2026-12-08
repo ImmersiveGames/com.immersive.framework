@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Immersive.Framework.PlayerParticipation
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Player/Commands/Default Actor Selection")]
+    [AddComponentMenu("Immersive Framework/Player/Commands/Framework Select Default Player Actor")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental,
         "IF-PLAYER-SURFACE-07 explicit Player Session default Actor selection command.")]
     public sealed class PlayerSessionDefaultActorSelectionCommandTrigger : PlayerSessionCommandTriggerBase

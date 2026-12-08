@@ -9,7 +9,7 @@ namespace Immersive.Framework.RouteLifecycle
     /// Prefer this for scene-authored Route content that needs lifecycle callbacks
     /// without manually implementing IRouteContentLifecycleReceiver.
     /// </summary>
-    [FrameworkApiStatus(FrameworkApiStatus.Experimental, "Route local content callbacks are active in the F3 Route baseline and may still change before stabilization.")]
+    [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable callback base for Route-owned local content; see IF-ADR-041 Amendment 002.")]
     public abstract class RouteContentBehaviour : MonoBehaviour, IRouteContentLifecycleReceiver
     {
         public bool IsRouteContentActive { get; private set; }

@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Immersive.Framework.PlayerParticipation
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Player/Commands/Replace Actor Selection")]
+    [AddComponentMenu("Immersive Framework/Player/Commands/Framework Replace Player Actor")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental,
         "IF-PLAYER-SURFACE-07 explicit Player Session Actor-selection replacement command.")]
     public sealed class PlayerSessionReplaceActorSelectionCommandTrigger : PlayerSessionCommandTriggerBase

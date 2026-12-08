@@ -4,10 +4,10 @@ using Immersive.Framework.ApiStatus;
 namespace Immersive.Framework.Loading
 {
     /// <summary>
-    /// API status: Experimental. Normalized Loading progress value in the inclusive range 0..1.
+    /// API status: Stable. Normalized Loading progress value in the inclusive range 0..1.
     /// This is not a visual loading bar and does not imply UI, fade, curtain or loading screen prefab.
     /// </summary>
-    [FrameworkApiStatus(FrameworkApiStatus.Experimental, "F22B normalized Loading progress primitive.")]
+    [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable normalized finite Loading progress value.")]
     public readonly struct LoadingProgress : IEquatable<LoadingProgress>
     {
         public static readonly LoadingProgress Zero = new LoadingProgress(0f);

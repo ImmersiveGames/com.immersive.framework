@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Immersive.Framework.PlayerParticipation
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Player/Commands/Clear Actor Selection")]
+    [AddComponentMenu("Immersive Framework/Player/Commands/Framework Clear Player Actor Selection")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental,
         "IF-PLAYER-SURFACE-07 explicit Player Session Actor-selection clear command.")]
     public sealed class PlayerSessionClearActorSelectionCommandTrigger : PlayerSessionCommandTriggerBase

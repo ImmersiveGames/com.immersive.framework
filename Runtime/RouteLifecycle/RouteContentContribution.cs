@@ -12,12 +12,12 @@ namespace Immersive.Framework.RouteLifecycle
     /// Route Lifecycle uses this component to notify local receivers; it does not own GameObject visibility.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Route Content Contribution")]
-    [FrameworkApiStatus(FrameworkApiStatus.Experimental, "Route local content callbacks are active in the F3 Route baseline and may still change before stabilization.")]
+    [AddComponentMenu("Immersive Framework/Immersive Framework Route Lifecycle Binding")]
+    [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable scene-authored Route content ownership and callback boundary under IF-ADR-041 Amendment 002.")]
     public sealed class RouteContentContribution : MonoBehaviour
     {
         [SerializeField]
-        [Tooltip("Route asset that owns this scene. Use the Route whose Primary Scene is this scene.")]
+        [Tooltip("Route asset that owns this contribution. Use the Route whose composition includes this scene: its Primary Scene or an execution-ready Additional Scene in its Route Content Profile.")]
         private RouteAsset route;
 
         [SerializeField]
@@ -25,7 +25,7 @@ namespace Immersive.Framework.RouteLifecycle
         private string localContentId = string.Empty;
 
         [SerializeField]
-        [Tooltip("Declares whether this local Route contribution should be treated as required by future contribution consumers. F5F records this policy but does not validate absence yet.")]
+        [Tooltip("Records Required/Optional policy metadata. Route-local content callbacks do not reject a Route based on missing contributions or this value.")]
         private FrameworkContentRequiredness requiredness = FrameworkContentRequiredness.Required;
 
         public RouteAsset Route => route;

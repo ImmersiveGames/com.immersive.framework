@@ -1,13 +1,13 @@
 # Audio BGM Usage
 
-Status: Current / Experimental  
-Last updated: 2026-08-24
+Status: Current / Stable optional contract (when `com.immersive.audio` v0.2.4+ is installed)
+Last updated: 2026-12-07
 
 ## Dependency and boundary
 
-Install a compatible `com.immersive.audio` package when BGM integration is required. The optional `Immersive.Framework.Audio` assembly isolates the provider dependency; Framework Core remains independent from Audio.
+Install `com.immersive.audio` v0.2.4 or newer when BGM integration is required. The optional `Immersive.Framework.Audio` assembly uses version define `0.2.4` to isolate the provider dependency; Framework Core remains independent from Audio. The Stable authoring and logical result contract is introduced for the next eligible 1.x MINOR after 1.2.3; it is not part of the published 1.2.3 artifact.
 
-The Framework owns Route/Activity BGM intent and provider-confirmed presentation evidence. `com.immersive.audio` owns physical playback and transitions.
+The Stable Framework contract owns Route/Activity BGM intent and provider-confirmed logical presentation evidence. `com.immersive.audio` owns physical playback and transitions. Stable does not guarantee audible output, fade or crossfade shape, duration, latency or frame timing.
 
 ## Canonical composition
 
@@ -76,7 +76,9 @@ The policy is the complete Route intent. Cue presence alone is not the policy.
 | `UseRoute` | Inherit the complete Route intent. |
 | `Silence` | Explicitly request silence/stop. |
 
-Owner exit never automatically restores an older Route or Activity cue.
+Owner exit never automatically restores an older Route or Activity cue. A successful provider result updates the Framework's confirmed evidence; a rejected or unavailable operation does not claim that the requested presentation was applied.
+
+The Stable BGM surface consists of `RouteBgmAuthoring`, `ActivityBgmAuthoring`, `FrameworkBgmDirector`, both policy enums, and the operation/result vocabulary. Route and Activity content lifecycle dependencies are Stable under [IF-ADR-009 Amendment 001](../Architecture/ADRs/IF-ADR-009-AMENDMENT-001-STABLE-CONTENT-CONTRIBUTION-BOUNDARY.md) and [IF-ADR-041 Amendment 002](../Architecture/ADRs/IF-ADR-041-AMENDMENT-002-STABLE-ROUTE-CONTENT-LIFECYCLE.md). The accepted BGM boundary is [IF-ADR-013 Amendment 001](../Architecture/ADRs/IF-ADR-013-AMENDMENT-001-STABLE-OPTIONAL-BGM-CONTRACT.md).
 
 ## Sticky confirmed presentation
 

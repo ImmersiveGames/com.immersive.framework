@@ -1,8 +1,80 @@
 # IF-TRACK — Immersive Framework
 
-Status: **Complete — Stable 1.2.0 published and verified 2026-11-15**
+Status: **Complete — Stable 1.2.3 published and verified 2026-11-28**
 
-Last updated: **2026-11-23**
+Last updated: **2026-12-07**
+
+## Current API maturity checkpoint — 2026-12-07
+
+`LoadingProgress` is Stable under IF-ADR-006 Amendment 001 for the next eligible 1.x MINOR after 1.2.3. Current source contains 137 Stable / 452 Experimental / 18 Internal / 27 DevelopmentTooling public declarations (634 public total), with 50 Experimental families remaining. The published 1.2.3 package is unchanged.
+
+**Evidence:** Unity 6000.6.10f1 CLI: LoadingProgressTests 13/13; FrameworkApiStatusMetadataTests 15/15 after promotion; a non-friend consumer probe compiled and exercised `FromPercent`/`PercentRounded`. [Focused XML](../../../../_codex_validation/maturity-stable-20261207/Current-LoadingProgressTests-red.xml), [external consumer XML](../../../../_codex_validation/maturity-stable-20261207/Current-LoadingProgressExternalConsumer.xml), [metadata XML](../../../../_codex_validation/maturity-stable-20261207/Current-FrameworkApiStatusMetadata-LoadingProgress.xml).
+
+**Remaining maturity gates:** PlayerGameplayInputReader remains Experimental after 9/9 focused and 116/116 PlayerParticipation tests; positive Input Action phases and a Framework Gate/consumer integration are still missing. Reset semantic targeting remains Experimental after Reset 139/139 and a public consumer probe; `planet-devourer` imports this local checkout and its Minimal Game scene uses post-H Resettable/ResetRequestTrigger authoring, but its eight-scenario manual record predates H and the exact Stable dependency boundary remains unresolved. PEGA pins tag v1.3.0 rather than this checkout; no FirstGame checkout is available here. The remaining nine synchronous Loading declarations and async adapter remain Experimental; `LoadingSurfacePolicy` has no serialized GameApplication field or runtime decision path in current source.
+
+## Historical checkpoint — Stable Activity visibility promotion — 2026-12-07
+
+The Project Owner accepted IF-ADR-009 Amendment 002. `ActivityVisibilityRule`, `ActivityVisibilityEvaluation`, `ActivityVisibilityMatchMode` and `ActivityVisibilityNoActivePolicy` are Stable in current source for the next eligible 1.x MINOR after 1.2.3. At this checkpoint, the corrected inventory was 136 Stable / 453 Experimental / 18 Internal / 27 DevelopmentTooling public declarations (634 public total). The later `LoadingProgress` promotion changed current totals to 137 / 452; the maturity ledger records the inclusive inventory.
+
+**Current-source evidence:** Unity 6000.6.10f1 CLI: ActivityVisibilityRuleTests 15/15 passed; the final external consumer probe passed 18/18; FrameworkApiStatusMetadataTests later passed 15/15 after the LoadingProgress promotion. Both probe sources and their .meta files were removed. [Focused XML](../../../../_codex_validation/maturity-stable-20261207/Current-ActivityVisibilityRuleTests-green.xml), [external consumer XML](../../../../_codex_validation/maturity-stable-20261207/Current-ActivityVisibilityExternalConsumer-final.xml). The tests assert serialized field names and enum values; the cached read-only wrapper adds no serialized state.
+
+**Boundary:** presentation only, using Framework-supplied Route/Activity scene scope. Invalid rules are ignored, non-mutating and non-blocking. No Activity ownership, Requiredness, readiness, transition, lifecycle bridge or scene authority is added. This does not publish a package or certify a Player build.
+
+## Dependency-closed API maturity promotion — 2026-12-07 (historical snapshot)
+
+The Project Owner authorized stabilizing the Route/Activity lifecycle and shared-value dependencies needed by Optional Audio BGM. Accepted IF-ADR-009 Amendment 001, IF-ADR-041 Amendment 002 and IF-ADR-013 Amendment 001 promote exactly 21 public declarations: five Activity lifecycle/contribution contracts, five Route lifecycle/contribution contracts, three local-content identity/requiredness values and eight optional BGM contracts. At this earlier checkpoint source had 132 Stable / 457 Experimental public declarations (18 Internal and 27 DevelopmentTooling; 634 public declarations total) across 51 Experimental families. Later Activity visibility and `LoadingProgress` promotions supersede those counts. The [maturity ledger](../Reconciliation/IF-API-MATURITY-1X-LEDGER.v1.md) contains the current inventory and family dispositions.
+
+**Boundary:** Activity and Route typed lifecycle callbacks preserve the accepted order, context, hierarchy discovery and failure-isolation rules. `LocalContentId`, `LocalContentScopeKind` and `FrameworkContentRequiredness` are Stable values. The Activity/Route UnityEvent bridges and `LocalContentIdentity` remain Experimental. Optional `Immersive.Framework.Audio` remains a separate package and its provider floor is 0.2.4; Stable BGM covers authoring/director policies and provider-confirmed logical outcomes, not physical playback or transition timing. `PlayerGameplayInputReader` remains Experimental.
+
+**Verification state:** current-source Unity CLI passed [RouteLifecycle 37/37](../../../../_codex_validation/maturity-stable-20261207/Current-RouteLifecycle-ActivityVisibility.xml), [ActivityVisibilityRuleTests 15/15](../../../../_codex_validation/maturity-stable-20261207/Current-ActivityVisibilityRuleTests-green.xml), [LoadingProgressTests 13/13](../../../../_codex_validation/maturity-stable-20261207/Current-LoadingProgressTests-red.xml), [FrameworkApiStatusMetadataTests 15/15](../../../../_codex_validation/maturity-stable-20261207/Current-FrameworkApiStatusMetadata-LoadingProgress.xml), [FrameworkBgmDirectorCompositionTests 6/6](../../../../_codex_validation/maturity-stable-20261207/Current3-FrameworkBgmDirectorCompositionTests-Provider.xml) and [FrameworkIdentityConformanceTests 16/16](../../../../_codex_validation/maturity-stable-20261207/Current-FrameworkIdentityConformanceTests.xml). External consumer probes passed Activity Visibility 18/18, LoadingProgress 13/13, and BGM 4/4 using the existing `planet-devourer` project and Audio provider 0.2.4 ([BGM test source](../../../../../planet-devourer/Assets/Tests/EditMode/BgmConsumerValidation/BgmConsumerSceneImportTests.cs), [NUnit XML](../../../../_codex_validation/maturity-stable-20261207/PlanetDevourer-BgmConsumerTests-final2.xml), [CLI log](../../../../_codex_validation/maturity-stable-20261207/PlanetDevourer-BgmConsumerTests-final2.log)). The BGM suite covers consumer scene authoring/import, prefab wiring and provider-confirmed logical outcome. LocalContentIdentity-specific behavior remains unverified on the latest source. No Player build or package release is claimed. Close the remaining identity check before packaging the next eligible 1.x MINOR after 1.2.3.
+
+## Prior API maturity plan — Route observer restricted registration cut (2026-12-07; superseded for content dependencies)
+
+### Original observer-only cut: decision and evidence
+
+The Project Owner approved the staged maturity plan [IF-PLAN-1X-API-MATURITY-AND-2.0-READINESS.v1](../Plans/IF-PLAN-1X-API-MATURITY-AND-2.0-READINESS.v1.md) and selected the independent Route Activity observer registration boundary in accepted IF-ADR-041 Amendment 001. The dispatcher retains nested-contribution deduplication and now discovers observers beneath RouteActivityTransitionObserverBinding from explicit active Route composition roots.
+
+**Current-source evidence:** Unity 6000.6.10f1, existing package-linked project: observer 13/13 PASS, RouteLifecycle assembly 17/17 PASS, FrameworkApiStatusMetadataTests 13/13 PASS. The `planet-devourer` package lock resolves this checkout; both GameFlow scenes serialize the new marker and consumer batch import/compile exited 0. XML and import log are linked in the maturity plan.
+
+**Maturity status:** RouteActivityTransitionObserverBinding, RouteActivityTransitionContext and IRouteActivityTransitionObserver are Stable after focused tests, metadata validation and consumer import/compile passed on 2026-12-07. The marker is authored in the Basic and Basic_Readiness GameFlow scenes. At this initial observer-only cut, RouteContentContribution and its local identity/requiredness contracts remained Experimental; that disposition is superseded by the dependency-closed promotion above.
+
+## API maturity ledger — source inventory pass (2026-12-06)
+
+The first source-indexed pass is recorded in the [1.x API maturity ledger](../Reconciliation/IF-API-MATURITY-1X-LEDGER.v1.md). Its initial CLI scan reported 632 public declarations: 107 Stable, 480 Experimental, 18 Internal and 27 DevelopmentTooling, plus 33 non-public Experimental declarations. The 2026-12-07 inclusive recount found that the scan had placed two public nested `Binding` classes in the non-public bucket; the earlier totals are historical scan output, not an inclusive inventory. It also corrected the post-visibility source count. The corrected dependency-closed checkpoint is 132 Stable / 457 Experimental public declarations across 51 families; current source is 137 Stable / 452 Experimental across 50 families. The ledger records the full current totals.
+
+The approved candidate review order remains Route observer, Project Frame Rate, then Player Gameplay Input Reader. The Frame Rate authoring pair and the Route Activity observer binding, context and interface are now Stable in source. Optional Audio BGM was the fourth candidate discovered by the scan; its Stable boundary and provider floor are now accepted under IF-ADR-013 Amendment 001. The observer binding adds one public type, now included in the current inventory above.
+
+## Project Frame Rate source reconciliation — 2026-12-06
+
+The current-source Performance Editor suite passed **15/15**, FrameworkRuntimeHostControlledStopTests passed **9/9**, and FrameworkApiStatusMetadataTests passed **12/12** after the maturity change, on Unity 6000.6.10f1 CLI using the existing linked project. The focused XML is [FrameRate-policy-current](../../../../_codex_validation/player-gameplay-input-read-allocations/cli-player-participation-suite/FrameRate-policy-current.xml); the host regression XML is [FrameRate-host-current](../../../../_codex_validation/player-gameplay-input-read-allocations/cli-player-participation-suite/FrameRate-host-current.xml); the [accepted maturity metadata XML](../../../../_codex_validation/player-gameplay-input-read-allocations/cli-player-participation-suite/FrameRate-accepted-maturity-current.xml).
+
+The accepted Amendment 001 establishes a Stable authoring boundary for ApplicationFrameRatePolicy and ApplicationFrameRateMode. ApplicationFrameRateApplicationResult and ApplicationFrameRateApplicationStatus remain Experimental because consumers have no public access path. The two authoring declarations, Public-API, guide and Unreleased changelog are aligned; the addition is intended for the next eligible MINOR after 1.2.3. FrameworkApiStatusMetadataTests passed 12/12. The editor suite projects mobile-limited diagnostic results but no Android/iOS/tvOS Player run was performed.
+
+## 1.2.3 Stable package release — 2026-11-28
+
+**Release:** Stable package version `1.2.3`; `1.1.0` remains the first Stable
+compatibility baseline. Package publication does not promote Experimental or
+Internal APIs. See the [Public API](../../API/Public-API.md) for per-contract
+maturity.
+
+**Source and artifact:** Tag `v1.2.3` resolves to
+`cad0929aa253ff9bb21aa1780d6b7e54302ce925`. GitHub Release
+[`v1.2.3`](https://github.com/ImmersiveGames/com.immersive.framework/releases/tag/v1.2.3)
+is published and not marked as a prerelease. Its package archive is
+`com.immersive.framework-1.2.3.tgz`, SHA-256
+`3ded4bfd29a713ffe90f6048fc142de8fd734abeb6fadcc250bdc5c999c9a071`.
+
+**OpenUPM publication:** GitHub Actions run
+[#28](https://github.com/ImmersiveGames/com.immersive.framework/actions/runs/46155560026)
+completed successfully. The stable promotion verified the tagged source and
+release asset, published the package through OpenUPM, and verified that the
+registry tarball matched the release asset bytes.
+
+**Validation boundary:** A disposable Unity `6000.6.10f1` project verified
+repeated PlayerInputManager limit application and Camera fallback preflight
+with and without a materialized fallback. Full Play Mode boot and Player
+admission were not verified for this release. These results do not certify
+unrelated runtime paths or promote Experimental APIs.
 
 ## 1.2.x maintenance review
 
@@ -847,9 +919,26 @@ The user reports Unity validation for this Adapter-removal cut: QAFramework
 EditMode **306/306 PASS**, Reset EditMode **69/69 PASS**, `QA-NEW-002` Play Mode
 **PASS**, and `QA-NEW-003` Play Mode **PASS**. This is manually reported
 evidence; raw logs and an execution SHA were not supplied. FirstGame consumer
-validation against an immutable candidate remains **PENDING**. PEGA has no
-source/GUID reference in the inspected checkout, but its registry installation
-likewise does not validate the new package source.
+validation against an immutable candidate remains **PENDING**. At this
+checkpoint PEGA used the registry package noted in the 2026-12-06 record; a
+2026-12-07 inspection found its manifest/lock now pin tag v1.3.0, which still
+does not import this local working checkout.
+
+### Post-H consumer/import follow-up — 2026-12-07
+
+The existing `planet-devourer` checkout resolves `com.immersive.framework`
+from this exact local package path. Its batch import compiled successfully on
+2026-12-07 (exit code 0); the existing Minimal Game scene serializes
+`Resettable` and `ResetRequestTrigger`, and the inspected sample scene/guide
+contain no removed Adapter references. `RESET-USAGE.md` records scenarios 1–8
+as manually validated on 2026-10-02, before H, so the import proves
+current-source compilation/asset recognition, not post-H runtime behavior.
+Current package Reset tests passed 139/139 and a public consumer probe
+compiled. The semantic 9-type family still exposes Experimental `Resettable`,
+`ResetExecutionResult` and `ResetSelectionResolution` types; keep it
+Experimental until that dependency boundary and a post-H runtime consumer
+scenario are accepted. PEGA currently pins Framework tag v1.3.0 and does not
+import this local checkout; no FirstGame checkout is present in this workspace.
 
 ## Current Player state
 

@@ -11,7 +11,7 @@ namespace Immersive.Framework.Pause
     /// bind input, create Pause runtime, or mutate Pause state.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Pause/Pause Activity Authoring")]
+    [AddComponentMenu("Immersive Framework/Pause/Framework Activity Pause Setup")]
     [FrameworkApiStatus(
         FrameworkApiStatus.Stable,
         "Stable Activity authoring contract for required product Pause binding.")]

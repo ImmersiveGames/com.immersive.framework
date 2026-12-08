@@ -12,7 +12,7 @@ Use the Unity and dependency versions listed in the [package README](../../READM
 2. Create or reuse a `RouteAsset`, assign it as the application's **Startup Route**, and assign a primary scene that can load in the active Build Profile. Add a **Startup Activity** only if the Route should open one automatically.
 3. Create a Persistent Content Scene from `File > New Scene > Immersive Persistent Content`. Save it as a game-owned `.unity` scene and assign it to **Game Application > Persistent Content > Content Scene**. Add or enable that scene in the active Build Profile Scene List using the Game Application Inspector.
 4. In **Game Application > Camera Session**, assign a valid Camera Output prefab even if Player Session is disabled. Configure its Unity Camera, Cinemachine Brain, and persistent fallback rig. Run **Apply/Rebuild** on the fallback's Camera Rig Composer and save the prefab with the generated `CinemachineCamera` reference. See [Camera](Camera-Usage.md).
-5. Run the Game Application Inspector validation and check **Boot Status** in Project Settings. In 1.2.3 the boot check reports an unmaterialized fallback before startup.
+5. Run the Game Application Inspector validation. In Framework `1.2.3`, also check **Boot Status** in Project Settings; it reports an unmaterialized fallback before startup. This extra check is not present in `1.2.2`.
 6. Open the primary scene and enter Play Mode. Confirm that the Framework started and committed the Startup Route without blocking issues.
 
 The Persistent Content template is a starting composition. It does not create, save, assign or add a consumer scene to the Build Profile automatically.

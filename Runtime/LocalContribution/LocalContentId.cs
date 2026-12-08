@@ -5,10 +5,10 @@ using Immersive.Framework.Identity;
 namespace Immersive.Framework.LocalContribution
 {
     /// <summary>
-    /// API status: Experimental. Explicit id for local content inside its owning local identity scope.
-    /// This value must be authored or provided explicitly; it must not be inferred from object names or paths.
+    /// Stable explicit id for local content inside its owning local identity scope.
+    /// Text normalization and ordinal equality follow FrameworkIdentityValue; names and paths are never identity fallbacks.
     /// </summary>
-    [FrameworkApiStatus(FrameworkApiStatus.Experimental, "Explicit local content id introduced by F5B.")]
+    [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable explicit local content identity value under IF-ADR-009 Amendment 001.")]
     public readonly struct LocalContentId : IFrameworkIdentity, IEquatable<LocalContentId>
     {
         private readonly FrameworkIdentityValue _value;

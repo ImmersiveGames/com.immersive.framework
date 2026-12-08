@@ -14,7 +14,7 @@ namespace Immersive.Framework.Pause
     /// </summary>
     [DisallowMultipleComponent]
     [AddComponentMenu(
-        "Immersive Framework/Pause/Pause Request Trigger")]
+        "Immersive Framework/Pause/Framework Pause Controls")]
     [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable single-player Pause/Input/Gate product surface. Multiplayer policy is out of scope.")]
     public sealed class PauseRequestTrigger :
         MonoBehaviour

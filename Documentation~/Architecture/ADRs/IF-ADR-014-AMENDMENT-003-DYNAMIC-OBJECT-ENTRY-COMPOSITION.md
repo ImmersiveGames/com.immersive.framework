@@ -131,4 +131,10 @@ The Project Owner explicitly approved all five recommended architectural directi
 
 ## 6. Status
 
-**Accepted — 2026-11-05 (Project Owner).** The five decisions in §5 are approved and C1 implementation is authorized subject to its scoped API and regression review. C2–C4 remain planned cuts with their own evidence gates. C3 must prove stop/cancellation ordering and teardown behavior against the accepted B2 contract; any proposal to weaken teardown guarantees requires **separate explicit Project Owner approval**, not granted here. Corte C runtime is **not yet implemented, integrated or validated**; the B2 518/518 Edit Mode and 10/10 Play Mode evidence does not certify C.
+**Decision status at acceptance (2026-11-05):** The five decisions in §5 were approved and C1 implementation was authorized subject to scoped API and regression review. At that date C2-C4 had not yet closed. This historical status snapshot is superseded by the 2026-12-06 implementation/evidence update below.
+
+## 7. Implementation and evidence status update — 2026-12-06
+
+IF-PLAN-014-C records C1-C3 integrated in Framework and C4 integrated in QAFramework. The Project Owner supplied C3 566/566 Edit Mode evidence and C4 21/21 Play Mode evidence; separate B2 evidence is 518/518 Edit Mode and 10/10 Play Mode. These are owner-provided visual/console records without NUnit XML or an immutable tested-source SHA; they were not rerun in this maturity review. The evidence validates the defined Route/Activity scope only.
+
+The public seven-type composition family remains Experimental. Session admission, dynamic spawning, owner transfer, mobile-item lifecycle, broader platforms and Player builds remain outside the tested scope. The accepted abrupt-teardown limit remains: OnDestroy/OnApplicationQuit synchronously invalidate access and request cancellation, but cannot confirm physical cleanup. This update records implementation and evidence status; it does not accept Stable promotion, package release or a 2.0 breaking decision. See the dynamic composition plan for per-cut evidence and bounds.

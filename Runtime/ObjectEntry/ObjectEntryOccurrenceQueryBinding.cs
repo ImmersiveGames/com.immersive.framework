@@ -12,7 +12,7 @@ namespace Immersive.Framework.ObjectEntry
     /// or identifies the candidate occurrence without transferring owner authority.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Object Entry/Occurrence Query")]
+    [AddComponentMenu("Immersive Framework/Object Entry/Framework Find Tracked Object")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "Owner-bound Object Entry occurrence and physical recognition query anchor.")]
     public sealed class ObjectEntryOccurrenceQueryBinding : MonoBehaviour, IObjectEntryOccurrenceQuery, IObjectEntryRecognitionQuery
     {

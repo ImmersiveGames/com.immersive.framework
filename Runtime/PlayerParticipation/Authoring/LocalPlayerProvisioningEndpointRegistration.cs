@@ -10,7 +10,7 @@ namespace Immersive.Framework.PlayerParticipation
     /// </summary>
     [DisallowMultipleComponent]
     [AddComponentMenu(
-        "Immersive Framework/Player/Provisioning/Endpoint Registration")]
+        "Immersive Framework/Player/Provisioning/Framework Player Join Point")]
     [FrameworkApiStatus(
         FrameworkApiStatus.Experimental,
         "Explicit UIGlobal registration for Local Player provisioning bootstrap composition.")]

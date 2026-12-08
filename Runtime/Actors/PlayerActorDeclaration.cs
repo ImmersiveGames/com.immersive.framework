@@ -12,7 +12,7 @@ namespace Immersive.Framework.Actors
     /// Local Player Host and may be injected later by an explicit composition adapter.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Actors/Player Actor Declaration")]
+    [AddComponentMenu("Immersive Framework/Actors/Framework Player Actor Identity")]
     [FrameworkApiStatus(
         FrameworkApiStatus.Experimental,
         "P3J.2 contextual Player Actor declaration separated from the stable Local Player Host.")]

@@ -10,15 +10,15 @@ using UnityEngine;
 namespace Immersive.Framework.Audio
 {
     /// <summary>
-    /// API status: Experimental. Framework-owned Route/Activity BGM intent director.
+    /// Stable optional Framework-owned Route/Activity BGM intent director.
     ///
     /// Confirmed BGM presentation is sticky: removing Route/Activity ownership or having no new
     /// request does not mutate provider playback. Only an explicit Play cue or explicit Silence
     /// intent is sent to the optional Immersive Audio provider.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Audio/BGM Director")]
-    [FrameworkApiStatus(FrameworkApiStatus.Experimental, "BGM-CONTINUITY-1 persistent BGM intent authority.")]
+    [AddComponentMenu("Immersive Framework/Audio/Framework Route and Activity Music")]
+    [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable optional Route/Activity BGM intent authority; provider-confirmed outcomes only.")]
     public sealed class FrameworkBgmDirector : MonoBehaviour, IActivityContentEntryCompletionReceiver
     {
         [Header("Audio")]

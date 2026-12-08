@@ -4,8 +4,9 @@
 Immersive Games application around explicit application, Session, Route and
 Activity lifecycles.
 
-`1.1.0` remains the first official Stable compatibility baseline. Package
-releases in the `1.2.x` Stable series follow
+`1.1.0` remains the first official Stable compatibility baseline.
+`1.2.3` is the latest published Stable package in the `1.2.x` line; Stable
+releases in this line follow
 SemVer for contracts explicitly classified Stable, and the package version
 does not promote Experimental or Internal surfaces. Versions before 1.1.0,
 including 1.0.2 and `1.1.0-preview.*`, are historical records and carry no
@@ -22,7 +23,7 @@ reimplementing their primitives.
 
 ## Requirements
 
-- Published `1.2.2` and the `1.2.3` source candidate require Unity
+- Published `1.2.2` and `1.2.3` require Unity
   `6000.6.10f1` or newer and declare Unity UI (`com.unity.ugui` `2.6.0`)
   for the loading surface.
 - Framework `1.2.0` requires Unity `6000.5.0f1` or newer and declares
@@ -48,13 +49,13 @@ scope, then declare the Framework package:
     }
   ],
   "dependencies": {
-    "com.immersive.framework": "1.2.2"
+    "com.immersive.framework": "1.2.3"
   }
 }
 ```
 
-This manifest selects Stable package version `1.2.2`, published through
-[GitHub Releases](https://github.com/ImmersiveGames/com.immersive.framework/releases/tag/v1.2.2)
+This manifest selects Stable package version `1.2.3`, published through
+[GitHub Releases](https://github.com/ImmersiveGames/com.immersive.framework/releases/tag/v1.2.3)
 and [OpenUPM](https://openupm.com/packages/com.immersive.framework/). Package
 Manager does not replace it automatically with another channel or a newer Git
 branch.
@@ -63,8 +64,8 @@ Version `1.2.0` includes the experimental Actor Group and Actor composition
 surfaces, Actor occurrence references / queries / physical recognition, and
 Object Entry identity, recognition and optional composition. The C3 Edit Mode
 and C4 Play Mode results recorded for Object Entry are limited to their stated
-source and Route / Activity scenario; they do not certify the current
-1.2.0 revision. The Project Owner confirms the recognition path was run and
+source and Route / Activity scenario; they do not certify the exact `1.2.3`
+release. The Project Owner confirms the recognition path was run and
 proven in PEGA using the local Framework package. Existing `1.1.0`
 `CameraRigComposer` rigs were also exercised with Preview, Save Configuration
 and Apply/Rebuild. The Editor recognition test suite was not run. See the
@@ -80,7 +81,7 @@ For Framework development from Git, Unity cannot resolve custom-package SemVer
 dependencies to Git packages. Add Framework and each custom package it
 depends on as direct Git dependencies in the project's existing
 `Packages/manifest.json`. The following example lists the custom dependencies
-declared by the 1.2.3 source candidate:
+declared by Framework `1.2.3`:
 
 ```json
 {
@@ -112,7 +113,7 @@ SemVer, so do not add a second Composition source in that setup:
     }
   ],
   "dependencies": {
-    "com.immersive.framework": "1.2.2"
+    "com.immersive.framework": "1.2.3"
   }
 }
 ```
@@ -139,7 +140,7 @@ to find the canonical guide for each domain.
 | Readiness and Loading | readiness participants, loading policies and loading surface adapters | commit/readiness gates, progress, interruption and terminal failure evidence |
 | Player | `PlayerSessionProfile`, Slot/Actor profiles, Local Player and Scene-Provided authoring | Join/Leave, Actor selection, physical preparation, relocation and scoped observation |
 | Camera | Session Camera Assignments, Camera Definitions, Outputs and `CameraRigComposer` | Assignment/Occurrence lifetime, membership and Subject resolution, transactional replacement and Output/Fallback application |
-| Input and Pause | `PlayerPauseInput`, pause triggers and presentation adapters | transactional input state, pause ownership and resident/activity presentation |
+| Input and Pause | `PlayerPauseInput`, `UnityPlayerInputGateAdapter`, pause triggers and presentation adapters; optional Experimental `PlayerGameplayInputReader` | logical Gate evaluation and physical Gameplay Action Map projection, Activity-scoped gameplay reads, pause ownership and resident/activity presentation |
 | Transition | transition policies and explicit effect adapters | transition planning, gating, effects and continuity |
 | Reset | reset subjects/participants, Object Reset, Cycle Reset and Activity Restart triggers | scoped reset registration and explicit execution |
 | Object Entries | `ObjectEntryDeclaration`, `ObjectEntryIdReference` and `StableObjectReference` Inspector authoring | logical identity entry and picker suggestions stay separate from optional owner selection, current physical occurrence queries and caller-supplied Collider recognition |

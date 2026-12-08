@@ -1,7 +1,7 @@
 # IF-ADR-013 — Optional Audio BGM Adapter
 
-Status: **Accepted / Experimental — Scene Composition migration implemented and validated**
-Last updated: **2026-10-03**
+Status: **Accepted / Stable optional BGM contract under Amendment 001**
+Last updated: **2026-12-07**
 Package implementation: **Implemented — IF-ADR-013A + BGM-CONTINUITY-1 + BGM-ROUTE-POLICY-1 + Startup Activity lifecycle completion**  
 Technical QA: **Current post-IF-ADR-040 certification — QA-NEW-005 12/12 PASS; historical Audio QA 44/44 retained as prior baseline**
 FIRSTGAME / Samples: **Proven — Game Flow contextual BGM + Minimal Game Route BGM + Player Provisioning Activity BGM**  
@@ -13,6 +13,7 @@ External provider currently certified: `com.immersive.audio`
 > `../Reconciliation/IF-ADR-013-BGM-Continuity-Technical-Certification-2026-08-19.md`.
 > The current Startup Activity lifecycle correction is recorded in
 > `../Reconciliation/IF-ADR-013-Startup-Activity-BGM-Lifecycle-Reconciliation-2026-08-24.md`.
+> Current maturity decision: [IF-ADR-013 Amendment 001 — Stable Optional BGM Contract](IF-ADR-013-AMENDMENT-001-STABLE-OPTIONAL-BGM-CONTRACT.md). It supersedes the Experimental disposition recorded before 2026-12-07; it does not expand physical-playback guarantees.
 
 ## Context
 
@@ -415,9 +416,7 @@ This is consumer evidence that `ActivityBgmAuthoring` is independently useful an
 
 ## Experimental promotion
 
-The technical runtime, current QA and real-consumer gates are closed. ADR-013 remains `Experimental` until a separate explicit product-maturity promotion cut updates supported API status consistently.
-
-Experimental status is maturity governance, not an unresolved BGM defect.
+Historical status note (2026-10-03): the technical runtime, current QA and real-consumer gates were closed while ADR-013 remained `Experimental` pending an explicit product-maturity decision. That disposition was superseded on 2026-12-07 by accepted IF-ADR-013 Amendment 001.
 
 ## Current disposition
 
@@ -429,8 +428,8 @@ Startup Activity ordering: lifecycle-completion driven
 Persistent completion wiring: explicit via FrameworkRuntimeHost -> ActivityFlowRuntime
 QA: Current QA-NEW-005 12/12 PASS post-IF-ADR-040; historical 44/44 retained as prior baseline
 Consumer evidence: Game Flow + Minimal Game + Player Provisioning
-Status: Accepted / Experimental
-Next: optional explicit product-maturity promotion decision
+Status: Accepted / Stable optional BGM contract under Amendment 001, for the next eligible 1.x MINOR after 1.2.3
+Next: preserve the provider-confirmed logical boundary; physical transition guarantees remain provider-owned
 ```
 
 ## Normative summary

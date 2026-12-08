@@ -1,6 +1,6 @@
 # Actor Occurrence References
 
-Status: **Experimental in package version `1.2.0`. Actor occurrence references, scoped queries and physical recognition do not receive Stable guarantees from the package release. The Project Owner confirms the recognition path was run and proven in PEGA using the local Framework source under Unity `6000.5.0f1`; the focused Editor test suite was not run, and the PEGA Git revision/logs were not captured. Earlier Actor References evidence is scoped in the Framework tracker.**
+Status: **Experimental.** Actor occurrence references, scoped queries and physical recognition shipped in Framework `1.2.0` and remain Experimental in the `1.2.x` line. The Project Owner reported manual PEGA validation using local Framework source under Unity `6000.5.0f1`; the focused Editor test suite was not run, and the PEGA Git revision/logs were not captured. That result is not SHA-linked evidence for the published `1.2.3` release. Earlier Actor References evidence is scoped in the Framework tracker.
 Decision: [IF-ADR-049 — Public Actor Occurrence Reference and Resolution](../Architecture/ADRs/IF-ADR-049-Public-Actor-Occurrence-Reference-and-Resolution.md) and [Amendment 001 — Scoped On-Demand Actor Occurrence Query](../Architecture/ADRs/IF-ADR-049-AMENDMENT-001-SCOPED-ON-DEMAND-OCCURRENCE-QUERY.md)
 
 ## Contract

@@ -15,7 +15,7 @@ namespace Immersive.Framework.Pause
     /// </summary>
     [DisallowMultipleComponent]
     [AddComponentMenu(
-        "Immersive Framework/Pause/Unity Pause Surface Adapter")]
+        "Immersive Framework/Pause/Framework Pause Screen")]
     [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable single-player Pause/Input/Gate product surface. Multiplayer policy is out of scope.")]
     public sealed class UnityPauseSurfaceAdapter :
         MonoBehaviour,

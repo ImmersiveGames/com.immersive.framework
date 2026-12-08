@@ -700,6 +700,8 @@ ResetRequestTrigger is the sole request surface and feeds the existing Reset exe
 
 ## 24. Consumer proof closure — 2026-10-02
 
+**Status note (2026-12-06):** This proof predates RESET-035-H and remains evidence for the earlier accepted architecture only. It does not validate the breaking Adapter removal or the post-H package candidate; see §26.
+
 The IF-ADR-035 consumer authoring/proving slice is closed in `planet-devourer` for the current implementation.
 
 Integrated and manually validated scenarios:
@@ -726,3 +728,24 @@ Owner-aware Resettable rollback and release retain retry evidence until `ResetRe
 For a partially completed owner release, successful members clear their receipt and are removed from the retry set; only failed members remain. A later retry therefore cannot unregister successful members twice. Atomic registration rollback follows the same rule and reports incomplete compensation instead of claiming that all registrations were removed. The registry remains the authority for whether a registration exists; local owner bookkeeping is not proof of registry removal.
 
 This invariant does not add automatic or unbounded retries. The owning Route/Activity transaction remains responsible for observing a failed release and deciding when to retry. Unity EditMode and lifecycle integration validation are required for execution evidence.
+## 26. Post-RESET-035-H consumer and maturity status — 2026-12-06
+
+RESET-035-H removed the legacy UnityResetSubjectAdapter path and made owner-aware Resettable Route/Activity transactions the only subject registration authority. Tracking records Project Owner-reported QAFramework 306/306 EditMode, Reset 69/69 EditMode, and QA-NEW-002/-003 Play Mode PASS for the removal cut. The reports lack raw logs and an immutable execution SHA. FirstGame and PEGA resolve registry package 1.1.0-preview.8, so they do not compile the post-H package candidate. A post-H game-consumer package import/compile and authoring migration validation remain pending.
+
+The 2026-10-02 consumer proof closure above predates H and cannot be treated as validation of this breaking change. Keep the Reset public families Experimental in source. Reset semantic targeting/authoring is a provisional later-1.x Stable candidate after the post-H consumer, import and serialized migration gates pass; capability and registry/execution contracts remain Experimental pending their own boundaries. This status update does not promote any declaration or accept a 2.0 break.
+
+**Follow-up (2026-12-07):** The existing `planet-devourer` checkout resolves
+this local Framework package and its batch import compiled successfully
+(exit code 0). Its Minimal Game scene serializes `Resettable` and
+`ResetRequestTrigger`; the inspected scene/guide contain no removed Adapter
+references. The sample's eight-scenario manual PASS record is dated
+2026-10-02, before H, so this import validates current-source compilation and
+asset recognition, not post-H runtime behavior. Current Reset package tests
+passed 139/139 and a non-friend consumer probe compiled. FirstGame has no
+checkout in this workspace; PEGA's manifest/lock now pin tag v1.3.0 rather
+than this local working tree. Do not change the maturity decision from these
+results alone: the nine semantic targeting/authoring declarations expose
+Experimental `Resettable`, `ResetExecutionResult` and `ResetSelectionResolution`
+dependencies. Close that dependency boundary and the post-H runtime consumer
+scenario before proposing Stable; capability and registry/execution families
+remain Experimental pending their own decisions.

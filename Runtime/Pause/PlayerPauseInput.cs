@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 namespace Immersive.Framework.Pause
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Pause/Pause PlayerInput Binding")]
+    [AddComponentMenu("Immersive Framework/Pause/Framework Pause Button Setup")]
     [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable single-player Pause/Input/Gate product surface. Multiplayer policy is out of scope.")]
     public sealed class PlayerPauseInput : MonoBehaviour
     {

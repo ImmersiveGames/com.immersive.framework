@@ -1617,7 +1617,7 @@ namespace Immersive.Framework.Editor.Validation
             if (string.IsNullOrWhiteSpace(scenePath))
             {
                 report.AddWarning(
-                    $"Route Content Contribution on GameObject '{objectName}' is in an unsaved scene. Save the scene so it can be compared against Route.PrimaryScenePath.",
+                    $"Route Content Contribution on GameObject '{objectName}' is in an unsaved scene. Save the scene so it can be compared against the Route composition.",
                     binding);
                 return;
             }
@@ -1630,12 +1630,69 @@ namespace Immersive.Framework.Editor.Validation
                 return;
             }
 
-            if (!string.Equals(scenePath, route.PrimaryScenePath, System.StringComparison.OrdinalIgnoreCase))
+            if (!route.HasValidRouteId)
             {
                 report.AddWarning(
-                    $"Route Content Contribution on GameObject '{objectName}' points to Route '{GetRouteLabel(route)}', but it is authored in scene '{scenePath}'. The Route primary scene is '{route.PrimaryScenePath}'. This will cause Route callbacks and Route Callback Smoke to resolve the binding for the wrong Route.",
+                    $"Route Content Contribution on GameObject '{objectName}' points to Route '{GetRouteLabel(route)}', but that Route has no valid Route ID. Its effective composition cannot be resolved to verify this scene.",
+                    binding);
+                return;
+            }
+
+            if (!IsSceneInRouteComposition(route, scenePath, scene.name))
+            {
+                report.AddWarning(
+                    $"Route Content Contribution on GameObject '{objectName}' points to Route '{GetRouteLabel(route)}', but scene '{scenePath}' is not part of the Route composition. Contributions are discovered only from that Route's Primary Scene and execution-ready Additional Scenes; independently loaded scenes are not included.",
                     binding);
             }
+        }
+
+        private static bool IsSceneInRouteComposition(
+            RouteAsset route,
+            string scenePath,
+            string sceneName)
+        {
+            RouteSceneCompositionPlan plan = RouteSceneCompositionPlan.FromRoute(
+                route,
+                "authoring-validation",
+                "RouteContentContribution");
+
+            if (plan.PrimaryScene.IsExecutionReady &&
+                MatchesRouteCompositionScene(plan.PrimaryScene, scenePath, sceneName))
+            {
+                return true;
+            }
+
+            for (int i = 0; i < plan.AdditionalScenes.Count; i++)
+            {
+                RouteSceneCompositionPlanEntry entry = plan.AdditionalScenes[i];
+                if (entry.IsExecutionReady &&
+                    MatchesRouteCompositionScene(entry, scenePath, sceneName))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static bool MatchesRouteCompositionScene(
+            RouteSceneCompositionPlanEntry entry,
+            string scenePath,
+            string sceneName)
+        {
+            if (!string.IsNullOrWhiteSpace(entry.ScenePath))
+            {
+                return string.Equals(
+                    scenePath,
+                    entry.ScenePath,
+                    System.StringComparison.OrdinalIgnoreCase);
+            }
+
+            return !string.IsNullOrWhiteSpace(entry.SceneName) &&
+                string.Equals(
+                    sceneName,
+                    entry.SceneName,
+                    System.StringComparison.OrdinalIgnoreCase);
         }
 
         private static FrameworkAuthoringValidationReport ValidateRouteCycleResetTrigger(

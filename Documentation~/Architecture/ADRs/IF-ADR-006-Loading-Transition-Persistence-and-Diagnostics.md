@@ -4,6 +4,7 @@ Status: **Accepted**
 Last updated: 2026-10-12
 Related decisions: IF-ADR-001, IF-ADR-005, IF-ADR-007, IF-ADR-011, IF-ADR-015  
 Current reconciliation: [ADR-006 reconciliation](../Reconciliation/IMMERSIVE-FRAMEWORK-ADR-006-RECONCILIATION-2026-08-10.md)
+Stable value addition: [IF-ADR-006 Amendment 001 — Stable Loading Progress Value](IF-ADR-006-AMENDMENT-001-STABLE-LOADING-PROGRESS.md)
 
 > Current implementation, QA and FIRSTGAME integration status is tracked in
 > `../Tracking/IF-TRACK-Framework.md`. This ADR is normative and intentionally

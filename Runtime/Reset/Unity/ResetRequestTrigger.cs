@@ -7,7 +7,7 @@ namespace Immersive.Framework.Reset.Unity
 {
     /// <summary>API status: Experimental. One scene-authored surface for semantic Reset requests.</summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Reset/Reset Request Trigger")]
+    [AddComponentMenu("Immersive Framework/Reset/Framework Request Reset")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "IF-ADR-035 RESET-035-E semantic Reset request surface.")]
     public sealed class ResetRequestTrigger : MonoBehaviour
     {

@@ -13,7 +13,7 @@ namespace Immersive.Framework.Actors
     /// plain C# consumers explicitly.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Actors/Actor Occurrence Query")]
+    [AddComponentMenu("Immersive Framework/Actors/Framework Find Actor")]
     [FrameworkApiStatus(
         FrameworkApiStatus.Experimental,
         "Owner-bound on-demand Actor occurrence query and physical recognition anchor.")]

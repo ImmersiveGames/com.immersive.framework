@@ -10,7 +10,7 @@ namespace Immersive.Framework.PlayerParticipation
     /// It defines one Actor occurrence root and owns neither PlayerInput nor Actor-specific gameplay.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Player/Player Actor Runtime Host")]
+    [AddComponentMenu("Immersive Framework/Player/Framework Player Character Root")]
     [FrameworkApiStatus(
         FrameworkApiStatus.Experimental,
         "ADR-038 Actor occurrence runtime host; optional visual content is subordinate.")]

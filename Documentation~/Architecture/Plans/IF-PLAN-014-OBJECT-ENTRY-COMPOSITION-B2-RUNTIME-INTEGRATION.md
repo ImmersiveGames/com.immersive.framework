@@ -1,6 +1,6 @@
 # IF-PLAN-014 — Object Entry Composition B2 runtime integration
 
-Status: **Execution preflight / implementation pending** — 2026-11-05  
+Status: **B2 implemented/integrated; owner-provided validation recorded** — reconciled 2026-12-06
 Authority: [IF-ADR-014 Amendment 002](../ADRs/IF-ADR-014-AMENDMENT-002-OBJECT-ENTRY-PHYSICAL-COMPOSITION.md) (**Accepted**). This plan does not introduce a new feature owner or change the accepted architecture.  
 Implementation repository: `com.immersive.framework` (Framework Runtime Content/Object Entry); Composition kernel unchanged.
 
@@ -8,7 +8,7 @@ Implementation repository: `com.immersive.framework` (Framework Runtime Content/
 
 The Project Owner supplied a QAFramework Unity Test Runner screenshot on 2026-11-05 showing **511 Edit Mode tests passed, 0 failed**, including the nested `ObjectEntryCompositionAuthoringTests` suite (**10 tests**). This is owner-provided visual evidence, not a NUnit XML report. It does not expose the exact checkout commit or prove Inspector UI, Play Mode lifecycle, or a prefab materializer. B1 is authored and QA-observed, not full Object Entry composition certification.
 
-The Framework B1 PR #19 is merged into `master`. The source-side profile, authoring component, two Inspectors and Edit Mode tests are present. No runtime Composer activation has been implemented.
+Historical B1 state (2026-11-05): Framework PR #19 merged into master with the source-side profile, authoring component, two Inspectors and Edit Mode tests; no runtime Composer activation existed at that B1 baseline. Later B2 integration and evidence supersede that implementation status; see IF-PLAN-014-C (Dynamic Object Entry Composition).
 
 ## Source-confirmed seams
 
@@ -57,4 +57,4 @@ The Framework B1 PR #19 is merged into `master`. The source-side profile, author
 
 ## Exit gate
 
-B2 can be marked implemented after the runtime path is wired and compiles; **integrated/validated** requires the required QAFramework evidence. Do not publish a package release or promote the Experimental API based on Edit Mode authoring tests alone.
+B2 is implemented and integrated. IF-PLAN-014-C records Project Owner evidence of 518/518 Edit Mode and 10/10 Play Mode for the B2 boundary, separate from later C3/C4 evidence. The records are not machine-readable NUnit results and do not identify an immutable tested-source SHA; they were not rerun in this pass. B2 evidence does not promote the Experimental API, certify broader Session/mobile scope or imply a package release.

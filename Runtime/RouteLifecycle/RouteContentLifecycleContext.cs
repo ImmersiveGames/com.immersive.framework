@@ -9,7 +9,7 @@ namespace Immersive.Framework.RouteLifecycle
     /// Local context passed to scene-authored Route content receivers.
     /// This describes one Route content root reacting to the canonical Route lifecycle.
     /// </summary>
-    [FrameworkApiStatus(FrameworkApiStatus.Experimental, "Route local content callbacks are active in the F3 Route baseline and may still change before stabilization.")]
+    [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable immutable facts for one Route-owned content Enter/Exit callback.")]
     public readonly struct RouteContentLifecycleContext
     {
         internal RouteContentLifecycleContext(

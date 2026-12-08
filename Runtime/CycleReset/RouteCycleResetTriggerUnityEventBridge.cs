@@ -11,7 +11,7 @@ namespace Immersive.Framework.CycleReset
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(RouteCycleResetTrigger))]
-    [AddComponentMenu("Immersive Framework/Cycle Reset/Route Cycle Reset Trigger Unity Event Bridge")]
+    [AddComponentMenu("Immersive Framework/Cycle Reset/Framework Route Cycle Reset Events")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "F11F optional UnityEvent bridge for Route Cycle Reset authored triggers.")]
     public sealed class RouteCycleResetTriggerUnityEventBridge : MonoBehaviour
     {

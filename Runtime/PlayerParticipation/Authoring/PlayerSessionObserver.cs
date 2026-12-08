@@ -26,7 +26,7 @@ namespace Immersive.Framework.PlayerParticipation
     /// to the physically materialized Player.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Player/Player Session Observer")]
+    [AddComponentMenu("Immersive Framework/Player/Framework Player Session Status")]
     [FrameworkApiStatus(
         FrameworkApiStatus.Experimental,
         "IF-PLAYER-SURFACE-06 read-only scoped Player Session observer.")]

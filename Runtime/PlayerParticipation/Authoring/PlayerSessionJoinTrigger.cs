@@ -10,7 +10,7 @@ namespace Immersive.Framework.PlayerParticipation
     /// Route or Activity binding. A joined Player is not Actor/gameplay admission.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Player/Join (Manager-Provisioned)")]
+    [AddComponentMenu("Immersive Framework/Player/Framework Add Player to Session")]
     [FrameworkApiStatus(FrameworkApiStatus.Stable, "Bounded Manager-Provisioned Join boundary under IF-ADR-046.")]
     public sealed class PlayerSessionJoinTrigger : MonoBehaviour
     {

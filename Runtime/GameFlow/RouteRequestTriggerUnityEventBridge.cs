@@ -11,7 +11,7 @@ namespace Immersive.Framework.GameFlow
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(RouteRequestTrigger))]
-    [AddComponentMenu("Immersive Framework/Route Request Trigger Unity Event Bridge")]
+    [AddComponentMenu("Immersive Framework/Framework Route Request Events")]
     [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable authored Game Flow request trigger for Route/Activity navigation. Breaking changes require ADR/migration.")]
     public sealed class RouteRequestTriggerUnityEventBridge : MonoBehaviour
     {

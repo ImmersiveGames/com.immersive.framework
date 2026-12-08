@@ -16,7 +16,7 @@ namespace Immersive.Framework.PlayerParticipation
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(PlayerInput))]
-    [AddComponentMenu("Immersive Framework/Player/Local Player Host")]
+    [AddComponentMenu("Immersive Framework/Player/Framework Local Player Setup")]
     [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable Local Player Host surface. Scene-authored admission is Stable; manager provisioning and Session-Persistent remain Experimental.")]
     public sealed class LocalPlayerHostAuthoring : MonoBehaviour
     {

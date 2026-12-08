@@ -2,7 +2,7 @@ using Immersive.Framework.ApiStatus;
 
 namespace Immersive.Framework.ActivityFlow
 {
-    [FrameworkApiStatus(FrameworkApiStatus.Experimental, "Activity visibility matching remains part of the Experimental Activity Visibility rule contract.")]
+    [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable match mode for the Activity visibility rule contract.")]
     public enum ActivityVisibilityMatchMode
     {
         VisibleWhenAnyListedActivityIsActive = 0,

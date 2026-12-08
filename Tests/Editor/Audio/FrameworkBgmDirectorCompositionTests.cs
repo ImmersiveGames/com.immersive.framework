@@ -1,6 +1,12 @@
+using System;
 using System.Collections.Generic;
+using Object = UnityEngine.Object;
+using System.IO;
+using System.Linq;
+using System.Reflection;
 using Immersive.Audio.Authoring;
 using Immersive.Framework.Audio;
+using Immersive.Framework.ApiStatus;
 using Immersive.Framework.SceneLifecycle;
 using NUnit.Framework;
 using UnityEditor;
@@ -13,6 +19,43 @@ namespace Immersive.Framework.Audio.Editor.Tests
     {
         private readonly List<GameObject> _objects = new();
         private readonly List<Object> _assets = new();
+
+        [Test]
+        public void OptionalBgmStableContracts_MatchPublicApiAndProviderFloor()
+        {
+            Type[] stableContracts =
+            {
+                typeof(RouteBgmAuthoring),
+                typeof(ActivityBgmAuthoring),
+                typeof(FrameworkBgmDirector),
+                typeof(FrameworkBgmRoutePolicy),
+                typeof(FrameworkBgmActivityPolicy),
+                typeof(FrameworkBgmOperationResult),
+                typeof(FrameworkBgmOperation),
+                typeof(FrameworkBgmOperationOutcome)
+            };
+
+            string packageRoot = UnityEditor.PackageManager.PackageInfo.FindForAssembly(typeof(FrameworkBgmDirector).Assembly).resolvedPath;
+            string publicApi = File.ReadAllText(Path.Combine(packageRoot, "Documentation~", "API", "Public-API.md"));
+            string[] apiRows = publicApi.Replace("\r", string.Empty).Split('\n');
+            foreach (Type contract in stableContracts)
+            {
+                FrameworkApiStatusAttribute metadata = contract.GetCustomAttribute<FrameworkApiStatusAttribute>(false);
+                Assert.That(metadata, Is.Not.Null, contract.FullName + " is missing its maturity attribute.");
+                Assert.That(metadata.Note, Is.Not.Empty, contract.FullName);
+                Assert.That(metadata.Status, Is.EqualTo(FrameworkApiStatus.Stable), contract.FullName);
+
+                string apiEntry = apiRows.Single(line =>
+                {
+                    string[] columns = line.Split('|');
+                    return columns.Length > 2 && columns[1].Contains("`" + contract.Name + "`");
+                });
+                StringAssert.Contains("Stable", apiEntry, contract.Name);
+            }
+
+            string audioAssembly = File.ReadAllText(Path.Combine(packageRoot, "Runtime", "Audio", "Immersive.Framework.Audio.asmdef"));
+            StringAssert.Contains("\"expression\": \"0.2.4\"", audioAssembly);
+        }
 
         [TearDown]
         public void TearDown()

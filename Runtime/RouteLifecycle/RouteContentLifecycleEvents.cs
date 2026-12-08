@@ -9,7 +9,7 @@ namespace Immersive.Framework.RouteLifecycle
     /// Use this under a RouteContentContribution root when no custom gameplay script is needed.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Route Content Lifecycle Events")]
+    [AddComponentMenu("Immersive Framework/Framework Route Entry and Exit Events")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "Route local content callbacks are active in the F3 Route baseline and may still change before stabilization.")]
     public sealed class RouteContentLifecycleEvents : RouteContentBehaviour
     {

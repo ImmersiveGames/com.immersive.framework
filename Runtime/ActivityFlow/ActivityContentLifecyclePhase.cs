@@ -4,7 +4,7 @@ namespace Immersive.Framework.ActivityFlow
     /// <summary>
     /// Identifies the lifecycle phase represented by an Activity content callback context.
     /// </summary>
-    [FrameworkApiStatus(FrameworkApiStatus.Experimental, "Baseline surface kept for development use until the owning roadmap phase stabilizes it.")]
+    [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable Activity content lifecycle phase vocabulary; numeric values are preserved.")]
     public enum ActivityContentLifecyclePhase
     {
         None = 0,

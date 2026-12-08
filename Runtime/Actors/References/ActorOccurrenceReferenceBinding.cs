@@ -10,7 +10,7 @@ namespace Immersive.Framework.Actors
 {
     /// <summary>Superfície de autoria de cena e observação somente leitura de uma referência a ocorrência de Actor.</summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Actors/Actor Occurrence Reference")]
+    [AddComponentMenu("Immersive Framework/Actors/Framework Link to Actor")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "IF-ADR-049 scene binding for read-only Actor occurrence resolution.")]
     public sealed class ActorOccurrenceReferenceBinding : MonoBehaviour
     {

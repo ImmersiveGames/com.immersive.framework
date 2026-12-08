@@ -1,12 +1,12 @@
 # Actor Composition Usage
 
-Status: **Experimental — IF-ADR-050**. This guide describes the Actor composition
-source model following the ScriptableObject-per-part serialization decision in
-IF-SPEC-050 §3.4. The model is present in Framework `master`, whose current
-source candidate is `1.2.0-preview.4`; that candidate is not tagged or released.
-Composition `.3` has a signed GitHub Release, but OpenUPM registry installation
-has not been confirmed. These Experimental surfaces are not a Stable API
-promise.
+Status: **Experimental — IF-ADR-050**. Actor composition shipped in the Stable
+Framework `1.2.0` release and remains Experimental throughout the `1.2.x`
+line. This guide describes the current ScriptableObject-per-part model following
+the serialization decision in IF-SPEC-050 §3.4. The package version and release
+channel resolved by a consumer are recorded in the package manifest/lockfile;
+use the [package README](../../README.md) for current installation guidance.
+These Experimental surfaces carry no Stable API compatibility guarantee.
 
 ## What changed
 
@@ -293,18 +293,12 @@ results must be checked rather than treated as successful rollback.
   this guide are Experimental. Follow
   [API maturity governance](../Architecture/Governance/IF-GOV-001-API-MATURITY-AND-VALIDATION-GOVERNANCE.md)
   and the [public API reference](../API/Public-API.md#player-participation-and-actor).
-- For the released OpenUPM graph, install Framework only after the required
-  Framework and Composition versions are available there; Framework declares
-  Composition transitively. For Framework development from Git, list Framework,
-  Composition and its other custom Git dependencies directly in the project
-  manifest as described in the [package README](../../README.md). Unity's lock
-  file records exact commits, so a default-branch Git URL does not update itself.
-
-Framework `1.2.0-preview.4` already declares Composition `.3` as a UPM package
-dependency. The registry path will use the `com.immersive` OpenUPM scope and
-declare only Framework in `Packages/manifest.json`; Unity will resolve
-Composition transitively when both package versions are available from that
-registry. Composition is not a parallel Actor runtime. The feature remains
-optional for an Actor Profile with no Base parts.
+- For a registry install, follow the [package README](../../README.md) and let
+  UPM resolve Framework's declared Composition dependency. For Framework
+  development from Git, list Framework, Composition and the other custom Git
+  dependencies directly in the project manifest. Unity's lock file records the
+  resolved commits; a default-branch Git URL does not update itself.
+- Composition is not a parallel Actor runtime. The feature remains optional
+  for an Actor Profile with no Base parts.
 
 Decision: [IF-ADR-050](../Architecture/ADRs/IF-ADR-050-Actor-Occurrence-Lifecycle-Authority-and-Commit.md).

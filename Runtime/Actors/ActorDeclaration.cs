@@ -11,7 +11,7 @@ namespace Immersive.Framework.Actors
     /// This component does not own Actor lifetime, materialization, movement, input, reset, snapshot or save behavior.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Actors/Actor Declaration")]
+    [AddComponentMenu("Immersive Framework/Actors/Framework Actor Identity")]
     [FrameworkApiStatus(
         FrameworkApiStatus.Experimental,
         "F45A/P3J.1 base Actor identity declaration shared by specialized Actor declarations.")]

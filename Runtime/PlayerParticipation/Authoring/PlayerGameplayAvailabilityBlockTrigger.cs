@@ -8,7 +8,7 @@ namespace Immersive.Framework.PlayerParticipation
     /// Scene-authored owner of one transient Runtime Gameplay Availability block.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Player/Commands/Gameplay Availability Block")]
+    [AddComponentMenu("Immersive Framework/Player/Commands/Framework Block Player Gameplay")]
     [FrameworkApiStatus(FrameworkApiStatus.Stable,
         "IF-ADR-044 UnityEvent authoring surface for one consumer-owned gameplay availability block.")]
     public sealed class PlayerGameplayAvailabilityBlockTrigger : PlayerSessionScopedAccessConsumer

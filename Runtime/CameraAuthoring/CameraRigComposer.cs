@@ -18,7 +18,7 @@ namespace Immersive.Framework.CameraAuthoring
     /// or runtime Camera Output. It does not select an active camera.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Camera/Camera Rig Composer")]
+    [AddComponentMenu("Immersive Framework/Camera/Framework Camera Rig Setup")]
     [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable per-Output Camera product surface for explicit Session 1..N topology; split-screen remains out of scope.")]
     public sealed class CameraRigComposer : MonoBehaviour
     {

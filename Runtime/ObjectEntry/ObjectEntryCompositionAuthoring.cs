@@ -10,7 +10,7 @@ namespace Immersive.Framework.ObjectEntry
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(ObjectEntryDeclaration))]
-    [AddComponentMenu("Immersive Framework/Object Entry/Composition Authoring")]
+    [AddComponentMenu("Immersive Framework/Object Entry/Framework Object Entry Attachments")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "IF-ADR-014 Amendments 002/003 optional Object Entry composition authoring and exact-occurrence access handoff.")]
     public sealed class ObjectEntryCompositionAuthoring : MonoBehaviour
     {

@@ -2,10 +2,14 @@
 
 Status: **Accepted**  
 Date: 2026-08-11  
-Amended: **2026-10-12 — clarified that the preparatory Preferences implementation was retired; future persistence decisions remain pending.**
-Related decisions: IF-ADR-001, IF-ADR-002, IF-ADR-010  
+Amended: **2026-10-12 — clarified that the preparatory Preferences implementation was retired; 2026-12-06 — accepted Amendment 001 establishing the Stable project authoring boundary for Policy + Mode.**
+Related decisions: IF-ADR-001, IF-ADR-002, IF-ADR-010; [accepted Amendment 001](IF-ADR-017-AMENDMENT-001-STABLE-BOUNDARY.md)
 Current implementation cut: ADR017-A1..A4  
 QA certification: **CERTIFIED — ADR017-A5**
+
+## Amendment 001 — Stable authoring boundary (accepted 2026-12-06)
+
+The complete Stable authoring contract, serialized field guarantees, diagnostic exclusions and evidence are defined by [Amendment 001](IF-ADR-017-AMENDMENT-001-STABLE-BOUNDARY.md). The accepted boundary covers ApplicationFrameRatePolicy and ApplicationFrameRateMode only.
 
 ## Context
 

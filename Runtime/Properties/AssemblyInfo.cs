@@ -10,6 +10,7 @@ using System.Runtime.CompilerServices;
 [assembly: InternalsVisibleTo("Immersive.Framework.PlayerParticipation.Editor.Tests")]
 [assembly: InternalsVisibleTo("Immersive.Framework.Authoring.Editor.Tests")]
 [assembly: InternalsVisibleTo("Immersive.Framework.PersistentContent.Editor.Tests")]
+[assembly: InternalsVisibleTo("Immersive.Framework.Performance.Editor.Tests")]
 [assembly: InternalsVisibleTo("Immersive.Framework.PersistentContent.TestComponents")]
 [assembly: InternalsVisibleTo("Immersive.Framework.Pause.Editor.Tests")]
 [assembly: InternalsVisibleTo("Immersive.Framework.Identity.Editor.Tests")]

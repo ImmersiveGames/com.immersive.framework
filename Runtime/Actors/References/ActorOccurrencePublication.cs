@@ -7,7 +7,7 @@ namespace Immersive.Framework.Actors
 {
     /// <summary>Marcador explícito e opt-in na raiz física exata de um Actor NonPlayer.</summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Actors/Actor Occurrence Publication")]
+    [AddComponentMenu("Immersive Framework/Actors/Framework Make Actor Available")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "IF-ADR-049 owner-aware NonPlayer occurrence declaration; IF-ADR-050 D07 optional composition mount.")]
     public sealed class ActorOccurrencePublication : MonoBehaviour
     {
@@ -130,7 +130,7 @@ namespace Immersive.Framework.Actors
 
     /// <summary>Porta de publicação no escopo do owner para Actors NonPlayer criados por produtores em runtime.</summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Actors/Actor Occurrence Publication Scope")]
+    [AddComponentMenu("Immersive Framework/Actors/Framework Dynamic Actor Availability")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "IF-ADR-049 owner-bound NonPlayer publisher; IF-ADR-050 D07 exact-occurrence composition access.")]
     public sealed class ActorOccurrencePublicationScope : MonoBehaviour
     {

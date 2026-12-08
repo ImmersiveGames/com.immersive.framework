@@ -13,8 +13,8 @@ namespace Immersive.Framework.Audio
     /// persistent FrameworkBgmDirector injected by the Audio assembly runtime.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Audio/Route BGM Binding")]
-    [FrameworkApiStatus(FrameworkApiStatus.Experimental, "BGM-CONTINUITY-1 Route BGM intent adapter.")]
+    [AddComponentMenu("Immersive Framework/Audio/Framework Route Music")]
+    [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable optional Route BGM authoring under IF-ADR-013 Amendment 001.")]
     public sealed class RouteBgmAuthoring : RouteContentBehaviour, IFrameworkBgmDirectorConsumer, ISerializationCallbackReceiver
     {
         private const int CurrentRoutePolicySerializationVersion = 1;

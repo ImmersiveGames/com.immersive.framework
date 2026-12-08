@@ -13,7 +13,7 @@ namespace Immersive.Framework.TransitionEffects
     /// Async execution completes only after the requested visual phase has settled.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Transition Effects/Unity Fade Curtain Effect Adapter")]
+    [AddComponentMenu("Immersive Framework/Transition Effects/Framework Transition Fade")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "F24D3 Unity fade/curtain adapter with explicit visual settle phases.")]
     public sealed class UnityFadeCurtainEffectAdapter : MonoBehaviour, IAsyncTransitionEffectAdapter
     {

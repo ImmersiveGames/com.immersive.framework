@@ -13,7 +13,7 @@ namespace Immersive.Framework.Camera
     /// No global registration or lookup is performed.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Camera/Camera Output Authoring")]
+    [AddComponentMenu("Immersive Framework/Camera/Framework Camera Output")]
     [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable explicit Camera Output authoring for a Session 1..N topology.")]
     public sealed class CameraOutputAuthoring : MonoBehaviour
     {

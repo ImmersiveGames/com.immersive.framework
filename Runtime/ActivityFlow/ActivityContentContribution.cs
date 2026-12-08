@@ -13,8 +13,8 @@ namespace Immersive.Framework.ActivityFlow
     /// it does not decide GameObject visibility.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Activity Content Contribution")]
-    [FrameworkApiStatus(FrameworkApiStatus.Experimental, "Activity local contribution callbacks are active in the F4 baseline and may still change before stabilization.")]
+    [AddComponentMenu("Immersive Framework/Framework Activity Content Group")]
+    [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable scene-authored Activity content ownership boundary under IF-ADR-009 Amendment 001.")]
     public sealed class ActivityContentContribution : MonoBehaviour
     {
         [SerializeField]

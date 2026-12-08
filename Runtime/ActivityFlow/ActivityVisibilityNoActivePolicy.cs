@@ -2,7 +2,7 @@ using Immersive.Framework.ApiStatus;
 
 namespace Immersive.Framework.ActivityFlow
 {
-    [FrameworkApiStatus(FrameworkApiStatus.Experimental, "No-active-Activity visibility policy remains part of the Experimental Activity Visibility rule contract.")]
+    [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable no-active-Activity policy for the Activity visibility rule contract.")]
     public enum ActivityVisibilityNoActivePolicy
     {
         Hidden = 0,

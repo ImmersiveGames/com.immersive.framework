@@ -15,7 +15,7 @@ namespace Immersive.Framework.UnityInput
     /// physical PlayerInput/InputActionMap mutation to UnityPlayerInputStateWriter.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Unity Input/Unity PlayerInput Gate Adapter")]
+    [AddComponentMenu("Immersive Framework/Unity Input/Framework Gameplay Input Availability")]
     [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable single-player Pause/Input/Gate product surface. Multiplayer policy is out of scope.")]
     public sealed class UnityPlayerInputGateAdapter : MonoBehaviour
     {

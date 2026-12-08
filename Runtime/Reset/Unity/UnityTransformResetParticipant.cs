@@ -9,7 +9,7 @@ namespace Immersive.Framework.Reset.Unity
     /// API status: Experimental. Synchronous Transform reset participant that captures and restores a local transform baseline.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Reset/Unity Transform Reset Participant")]
+    [AddComponentMenu("Immersive Framework/Reset/Framework Restore Object Transform on Reset")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "preview.12B Unity Transform reset participant using ResetSubject, not ObjectEntryDeclaration.")]
     public sealed class UnityTransformResetParticipant : UnityResetParticipantBehaviour
     {

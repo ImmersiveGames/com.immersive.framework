@@ -10,7 +10,7 @@ namespace Immersive.Framework.Pause
     /// own input, change Time.timeScale, or control Route/Activity lifecycle.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Pause/Unity Pause Resident Surface Adapter")]
+    [AddComponentMenu("Immersive Framework/Pause/Framework Persistent Pause Screen")]
     [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable single-player Pause/Input/Gate product surface. Multiplayer policy is out of scope.")]
     public sealed class UnityPauseResidentSurfaceAdapter : MonoBehaviour, IPauseSurfaceAdapter
     {

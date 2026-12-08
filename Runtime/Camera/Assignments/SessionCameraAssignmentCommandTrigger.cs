@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Immersive.Framework.Camera
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Camera/Session Camera Assignment Command Trigger")]
+    [AddComponentMenu("Immersive Framework/Camera/Framework Camera Assignment Events")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "IF-ADR-039 game-facing Session Camera Assignment command boundary.")]
     public sealed class SessionCameraAssignmentCommandTrigger : MonoBehaviour, ISessionCameraAssignmentCommandConsumer
     {

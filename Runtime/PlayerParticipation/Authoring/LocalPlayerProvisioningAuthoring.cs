@@ -16,7 +16,7 @@ namespace Immersive.Framework.PlayerParticipation
     /// </summary>
     [DisallowMultipleComponent]
     [AddComponentMenu(
-        "Immersive Framework/Player/Provisioning/Local Player Provisioning")]
+        "Immersive Framework/Player/Provisioning/Framework Player Join Setup")]
     [FrameworkApiStatus(
         FrameworkApiStatus.Experimental,
         "P3G/P3J Local Player Provisioning setup, preparation and lifecycle observation surface.")]

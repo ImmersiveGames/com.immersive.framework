@@ -3,10 +3,10 @@ using Immersive.Framework.ApiStatus;
 namespace Immersive.Framework.LocalContribution
 {
     /// <summary>
-    /// API status: Experimental. Classifies the local contribution scope inside a known content owner.
+    /// Stable vocabulary classifying the local contribution scope inside a known content owner.
     /// This is not a target id, GameObject name, scene name or hierarchy path.
     /// </summary>
-    [FrameworkApiStatus(FrameworkApiStatus.Experimental, "Local contribution scope kind introduced by F5B.")]
+    [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable local scene-contribution scope vocabulary under IF-ADR-009 Amendment 001.")]
     public enum LocalContentScopeKind
     {
         /// <summary>

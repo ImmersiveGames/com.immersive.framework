@@ -6,6 +6,7 @@ Current certification: [IF-ADR-009 — Contribution / Visibility Technical Certi
 Historical reconciliation: [ADR-002 / ADR-009 reconciliation — 2026-08-10](../Reconciliation/IMMERSIVE-FRAMEWORK-ADR-002-009-RECONCILIATION-2026-08-10.md)
 Historical QA evidence: [ADR-009 QA certification — 2026-08-10](../Archive/IMMERSIVE-FRAMEWORK-ADR-009-QA-CERTIFICATION-2026-08-10.md)
 Related decisions: IF-ADR-001, IF-ADR-002, IF-ADR-006, IF-ADR-007, IF-ADR-010, IF-ADR-014
+Maturity amendments: [IF-ADR-009 Amendment 001 — Stable Activity Content Contribution Boundary](IF-ADR-009-AMENDMENT-001-STABLE-CONTENT-CONTRIBUTION-BOUNDARY.md), [IF-ADR-009 Amendment 002 — Stable Activity Visibility Boundary](IF-ADR-009-AMENDMENT-002-STABLE-ACTIVITY-VISIBILITY-BOUNDARY.md)
 
 ## Context
 

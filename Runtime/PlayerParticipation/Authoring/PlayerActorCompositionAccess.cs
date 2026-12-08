@@ -9,7 +9,7 @@ namespace Immersive.Framework.PlayerParticipation
     /// contributions for exact current Player Actor occurrences.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Player/Player Actor Composition Access")]
+    [AddComponentMenu("Immersive Framework/Player/Framework Player Character Additions")]
     [FrameworkApiStatus(
         FrameworkApiStatus.Experimental,
         "IF-ADR-050 public scoped binding for exact Player Actor composition contributions.")]

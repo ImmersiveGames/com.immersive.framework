@@ -15,7 +15,7 @@ namespace Immersive.Framework.PlayerParticipation
     /// or global discovery.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Player/Player Gameplay Input Reader")]
+    [AddComponentMenu("Immersive Framework/Player/Framework Gameplay Input Access")]
     [FrameworkApiStatus(
         FrameworkApiStatus.Experimental,
         "IF-PLAYER-GAMEPLAY-INPUT-CONSUMER-01 Actor-local generic gameplay input binding.")]
@@ -46,10 +46,13 @@ namespace Immersive.Framework.PlayerParticipation
             _runtimeActions != null &&
             _gameplayActionMap != null &&
             _readinessEvaluator != null &&
-            _availabilityEvaluator != null;
+            _availabilityEvaluator != null &&
+            _currentBindingTokenEvaluator != null &&
+            _currentBindingTokenEvaluator(_bindingToken.PlayerSlotId) ==
+                _bindingToken;
 
         public bool GameplayReady =>
-            _bindingToken.IsValid &&
+            HasCurrentGameplayBinding &&
             _readinessEvaluator != null &&
             _readinessEvaluator(_bindingToken);
 
@@ -74,6 +77,14 @@ namespace Immersive.Framework.PlayerParticipation
             value = default;
             if (!TryResolveReadableAction(authoredAction, out InputAction action))
                 return false;
+
+            if (TryGetResolvedValueType(action, out Type resolvedValueType) &&
+                !resolvedValueType.IsAssignableFrom(typeof(TValue)))
+            {
+                _diagnostic =
+                    $"Runtime action '{action.name}' could not be read as '{typeof(TValue).Name}'. Expected input value type is '{resolvedValueType.Name}'.";
+                return false;
+            }
 
             try
             {
@@ -157,10 +168,19 @@ namespace Immersive.Framework.PlayerParticipation
 
             if (!resolvedBindingToken.IsValid ||
                 resolvedReadinessEvaluator == null ||
-                resolvedAvailabilityEvaluator == null)
+                resolvedAvailabilityEvaluator == null ||
+                resolvedCurrentBindingTokenEvaluator == null)
             {
                 issue =
-                    "Player gameplay input reader requires a valid current gameplay input token, readiness evaluator and runtime availability evaluator.";
+                    "Player gameplay input reader requires a valid current gameplay input token, readiness evaluator, runtime availability evaluator and current-token evaluator.";
+                return false;
+            }
+
+            if (resolvedCurrentBindingTokenEvaluator(
+                    resolvedBindingToken.PlayerSlotId) != resolvedBindingToken)
+            {
+                issue =
+                    "Player gameplay input reader rejected a binding token that is no longer current for its Player Slot.";
                 return false;
             }
 
@@ -315,6 +335,41 @@ namespace Immersive.Framework.PlayerParticipation
             }
 
             return true;
+        }
+
+        private static bool TryGetResolvedValueType(
+            InputAction action,
+            out Type valueType)
+        {
+            valueType = action != null ? action.activeValueType : null;
+            if (valueType != null)
+                return true;
+
+            if (action == null)
+                return false;
+
+            var bindings = action.bindings;
+            for (int index = 0; index < bindings.Count; index++)
+            {
+                if (bindings[index].isComposite)
+                    return false;
+            }
+
+            var controls = action.controls;
+            if (controls.Count == 0)
+                return false;
+
+            valueType = controls[0].valueType;
+            for (int index = 1; index < controls.Count; index++)
+            {
+                if (controls[index].valueType != valueType)
+                {
+                    valueType = null;
+                    return false;
+                }
+            }
+
+            return valueType != null;
         }
 
         private PlayerGameplayInputAvailability ResolveRuntimeGameplayAvailability()

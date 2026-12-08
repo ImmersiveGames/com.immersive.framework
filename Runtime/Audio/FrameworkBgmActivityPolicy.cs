@@ -3,11 +3,11 @@ using Immersive.Framework.ApiStatus;
 namespace Immersive.Framework.Audio
 {
     /// <summary>
-    /// API status: Experimental. Defines which explicit BGM intent an Activity publishes.
+    /// Stable vocabulary defining which explicit BGM intent an Activity publishes.
     /// Absence of an Activity binding publishes no BGM intent and therefore preserves the confirmed
     /// sticky presentation.
     /// </summary>
-    [FrameworkApiStatus(FrameworkApiStatus.Experimental, "BGM-CONTINUITY-1 Activity BGM intent policy.")]
+    [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable optional Activity BGM intent policy under IF-ADR-013 Amendment 001.")]
     public enum FrameworkBgmActivityPolicy
     {
         /// <summary>

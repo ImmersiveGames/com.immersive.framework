@@ -5,7 +5,7 @@ namespace Immersive.Framework.ActivityFlow
     /// Implement this on a component under an ActivityContentContribution root when scene-authored content
     /// needs to react to Activity enter/exit without owning Activity Flow.
     /// </summary>
-    [FrameworkApiStatus(FrameworkApiStatus.Experimental, "Baseline surface kept for development use until the owning roadmap phase stabilizes it.")]
+    [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable read-only Enter/Exit callback contract for Activity-owned local content.")]
     public interface IActivityContentLifecycleReceiver
     {
         void OnActivityContentEntered(ActivityContentLifecycleContext context);

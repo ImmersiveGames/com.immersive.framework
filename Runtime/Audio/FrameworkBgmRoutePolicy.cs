@@ -3,9 +3,9 @@ using Immersive.Framework.ApiStatus;
 namespace Immersive.Framework.Audio
 {
     /// <summary>
-    /// API status: Experimental. Defines the complete BGM intent published by a Route.
+    /// Stable vocabulary for the complete BGM intent published by a Route.
     /// </summary>
-    [FrameworkApiStatus(FrameworkApiStatus.Experimental, "BGM-ROUTE-POLICY-1 Route BGM intent policy.")]
+    [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable optional Route BGM intent policy under IF-ADR-013 Amendment 001.")]
     public enum FrameworkBgmRoutePolicy
     {
         /// <summary>

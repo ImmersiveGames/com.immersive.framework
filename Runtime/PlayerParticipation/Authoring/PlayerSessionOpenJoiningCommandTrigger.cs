@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Immersive.Framework.PlayerParticipation
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Player/Commands/Open Joining")]
+    [AddComponentMenu("Immersive Framework/Player/Commands/Framework Open Player Joining")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental,
         "IF-PLAYER-SURFACE-07 explicit Player Session Open Joining command.")]
     public sealed class PlayerSessionOpenJoiningCommandTrigger : PlayerSessionCommandTriggerBase

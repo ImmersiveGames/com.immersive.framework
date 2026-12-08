@@ -12,8 +12,8 @@ namespace Immersive.Framework.ActivityFlow
     /// Activity Flow evaluates this rule against the canonical active Activity; it does not declare Activity ownership or local content identity.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Activity Visibility Rule")]
-    [FrameworkApiStatus(FrameworkApiStatus.Experimental, "Activity visibility rule surface kept for development use until the owning roadmap phase stabilizes it.")]
+    [AddComponentMenu("Immersive Framework/Framework Activity Visibility")]
+    [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable scene-authored presentation-only Activity visibility rule.")]
     public sealed class ActivityVisibilityRule : MonoBehaviour
     {
         [SerializeField]
@@ -30,7 +30,23 @@ namespace Immersive.Framework.ActivityFlow
         private ActivityVisibilityNoActivePolicy noActiveActivityPolicy =
             ActivityVisibilityNoActivePolicy.Hidden;
 
-        public IReadOnlyList<ActivityAsset> Activities => activities ?? Array.Empty<ActivityAsset>();
+        private ActivityAsset[] _activitiesViewSource;
+        private IReadOnlyList<ActivityAsset> _activitiesView;
+
+        public IReadOnlyList<ActivityAsset> Activities
+        {
+            get
+            {
+                ActivityAsset[] source = activities ?? Array.Empty<ActivityAsset>();
+                if (!ReferenceEquals(_activitiesViewSource, source))
+                {
+                    _activitiesViewSource = source;
+                    _activitiesView = Array.AsReadOnly(source);
+                }
+
+                return _activitiesView;
+            }
+        }
 
         public ActivityVisibilityMatchMode MatchMode => matchMode;
 

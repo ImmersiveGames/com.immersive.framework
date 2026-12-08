@@ -11,7 +11,7 @@ namespace Immersive.Framework.PlayerParticipation
     /// Route primary scene and Route-owned content scenes.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Player/Route Player Spatial Entry")]
+    [AddComponentMenu("Immersive Framework/Player/Framework Route Player Start Points")]
     [FrameworkApiStatus(
         FrameworkApiStatus.Experimental,
         "IF-ADR-021 Model B Route-owned Player spatial entry authoring surface.")]

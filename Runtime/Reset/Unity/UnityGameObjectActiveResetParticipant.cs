@@ -9,7 +9,7 @@ namespace Immersive.Framework.Reset.Unity
     /// API status: Experimental. Synchronous GameObject active-state reset participant.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Reset/Unity GameObject Active Reset Participant")]
+    [AddComponentMenu("Immersive Framework/Reset/Framework Restore Active State on Reset")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "preview.12B Unity GameObject active reset participant using ResetSubject, not ObjectEntryDeclaration.")]
     public sealed class UnityGameObjectActiveResetParticipant : UnityResetParticipantBehaviour
     {

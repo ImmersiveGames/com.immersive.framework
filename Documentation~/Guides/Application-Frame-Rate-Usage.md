@@ -1,7 +1,7 @@
 # Application Frame Rate
 
-Status: Current Stage A product surface; ADR017-A5 technically certified
-Architecture: `IF-ADR-017 — Application Frame Rate Project Authority`
+Status: Stable authoring contract for ApplicationFrameRatePolicy + ApplicationFrameRateMode, accepted by IF-ADR-017 Amendment 001 on 2026-12-06; first included in the next eligible MINOR after 1.2.3.
+Architecture: IF-ADR-017 — Application Frame Rate Project Authority; accepted [Amendment 001](../Architecture/ADRs/IF-ADR-017-AMENDMENT-001-STABLE-BOUNDARY.md)
 
 ## Purpose
 
@@ -18,6 +18,12 @@ Edit
 ```
 
 The backing asset is `ImmersiveFrameworkSettingsAsset`.
+
+## Stable 1.x authoring contract
+
+The Stable contract covers `ApplicationFrameRatePolicy` and `ApplicationFrameRateMode` only. It preserves the serialized fields `mode`, `targetFrameRate` and `vSyncCount`, their current defaults (UseUnityDefaults, 60 and 1), and the enum values UseUnityDefaults=0, TargetFrameRate=10 and VerticalSync=20. TargetFrameRate requires a positive target; VerticalSync requires a count from 1 through 4. Fields unused by the selected mode retain their authored values and do not affect the selected behavior.
+
+The contract begins with the next eligible MINOR release after the published 1.2.3 package; it does not change the already published package. Typed runtime result/status declarations remain Experimental and have no public consumer access path.
 
 `GameApplicationAsset` does not own frame-rate policy.
 
@@ -139,7 +145,9 @@ message
 ```
 
 Summary diagnostics use Info or Warning. Invalid policy uses Error. Detailed evidence
-is emitted at Debug level.
+is emitted at Debug level. The typed ApplicationFrameRateApplicationResult and
+ApplicationFrameRateApplicationStatus declarations remain Experimental; consumers
+currently receive no public accessor for those types.
 
 ## Validation
 

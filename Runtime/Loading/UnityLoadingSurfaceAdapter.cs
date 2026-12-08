@@ -11,7 +11,7 @@ namespace Immersive.Framework.Loading
     /// It does not animate over time, use DOTween, own loading lifecycle or discover other adapters.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Loading/Unity Loading Surface Adapter")]
+    [AddComponentMenu("Immersive Framework/Loading/Framework Loading Screen")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "F24D/F26C minimal Unity loading surface adapter boundary; no registry, tweening or lifecycle ownership.")]
     public sealed class UnityLoadingSurfaceAdapter : MonoBehaviour, ILoadingSurfaceProgressPresentationAdapter
     {

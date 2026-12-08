@@ -11,7 +11,7 @@ namespace Immersive.Framework.CycleReset
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(ActivityCycleResetTrigger))]
-    [AddComponentMenu("Immersive Framework/Cycle Reset/Activity Cycle Reset Trigger Unity Event Bridge")]
+    [AddComponentMenu("Immersive Framework/Cycle Reset/Framework Activity Cycle Reset Events")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "F11F optional UnityEvent bridge for Activity Cycle Reset authored triggers.")]
     public sealed class ActivityCycleResetTriggerUnityEventBridge : MonoBehaviour
     {

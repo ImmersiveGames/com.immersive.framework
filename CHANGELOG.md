@@ -2,16 +2,34 @@
 
 All notable package changes are documented in this file.
 
-## [1.2.3] — Release candidate
+## [1.3.0] - 2026-12-08
+
+- Gives `RouteContentContribution` the Framework-owned Inspector title `Immersive Framework Route Lifecycle Binding` through its Add Component menu leaf; the Stable C# type, serialized fields and existing component references are preserved. See the [Unity component catalog](Documentation~/API/Unity-Component-Catalog.md).
+- Requires Foundation `0.3.1` for the design-facing Unity timer host title.
+- Aligns Route Content Contribution authoring validation with the active Route composition: the Primary Scene and execution-ready Additional Scenes are accepted, while unrelated loaded scenes remain outside Route discovery.
+- Promotes the Activity and Route local content lifecycle contracts and shared local ID/scope/requiredness values to Stable for the next eligible 1.x MINOR under IF-ADR-009 Amendment 001 and IF-ADR-041 Amendment 002. The UnityEvent lifecycle bridges and broader LocalContentIdentity remain Experimental.
+- Promotes ActivityVisibilityRule, ActivityVisibilityEvaluation, ActivityVisibilityMatchMode and ActivityVisibilityNoActivePolicy to Stable for the next eligible 1.x MINOR under IF-ADR-009 Amendment 002. Serialized field names and enum values remain unchanged; Activities now returns a read-only view.
+- Promotes the standalone LoadingProgress normalized scalar to Stable under IF-ADR-006 Amendment 001 for the next eligible 1.x MINOR. It does not stabilize the Loading surface policy, adapters or readiness progress behavior.
+- Promotes the optional Audio BGM authoring, Director, policy and logical result contracts to Stable under IF-ADR-013 Amendment 001. The optional Framework.Audio assembly now uses provider version define 0.2.4; physical playback and fade/crossfade timing remain provider-owned.
+- Promotes RouteActivityTransitionObserverBinding, RouteActivityTransitionContext and IRouteActivityTransitionObserver to Stable for the next eligible 1.x MINOR. The accepted boundary supports explicit Route composition registration and RouteContentContribution discovery.
+
+- Adds the Stable project-level frame-rate authoring contract for ApplicationFrameRatePolicy and ApplicationFrameRateMode, including serialized fields, defaults, validation ranges and stable enum values. Accepted under IF-ADR-017 Amendment 001 on 2026-12-06; intended for the next eligible MINOR after 1.2.3.
+- Keeps ApplicationFrameRateApplicationResult and ApplicationFrameRateApplicationStatus Experimental; the current runtime does not expose a typed diagnostic access path to consumers.
+
+## [1.2.3] — Published Stable on GitHub Releases and OpenUPM
 
 - Exposes one Editor operation for Inspector and CLI authoring to apply the
   PlayerInputManager limit derived from its Player Session Profile.
 - Reports a missing materialized Camera Session fallback during boot preflight
   and in the Project Settings boot status, before runtime startup.
-- A disposable Unity `6000.6.10f1` project verified the local candidate's
+- Reconciles consumer documentation with the `1.2.x` release and maturity
+  boundaries, including the shared Input Actions asset/Gate split, Experimental
+  gameplay input, Actor composition/occurrence surfaces, and version-specific
+  boot diagnostics.
+- A disposable Unity `6000.6.10f1` project verified the `1.2.3` release's
   repeated limit application and the camera preflight with and without a
   materialized fallback. Full Play Mode boot and Player admission remain
-  unverified for this candidate.
+  unverified for this release.
 
 ## [1.2.2] — Published on OpenUPM
 

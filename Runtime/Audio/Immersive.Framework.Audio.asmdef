@@ -19,7 +19,7 @@
   "versionDefines": [
     {
       "name": "com.immersive.audio",
-      "expression": "0.2.0",
+      "expression": "0.2.4",
       "define": "IMMERSIVE_FRAMEWORK_AUDIO"
     }
   ],

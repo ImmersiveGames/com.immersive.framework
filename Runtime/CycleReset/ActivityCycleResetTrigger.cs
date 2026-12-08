@@ -9,7 +9,7 @@ using UnityEngine;
 namespace Immersive.Framework.CycleReset
 {
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Cycle Reset/Activity Cycle Reset Trigger")]
+    [AddComponentMenu("Immersive Framework/Cycle Reset/Framework Reset Activity Cycle")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "F11F public authored trigger for Activity Cycle Reset requests.")]
     public sealed class ActivityCycleResetTrigger : MonoBehaviour
     {

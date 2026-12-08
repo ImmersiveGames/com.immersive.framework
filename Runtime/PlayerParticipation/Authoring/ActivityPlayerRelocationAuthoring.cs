@@ -12,7 +12,7 @@ namespace Immersive.Framework.PlayerParticipation
     /// live in the Route primary scene, Route content, or current Activity content.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Player/Activity Player Relocation")]
+    [AddComponentMenu("Immersive Framework/Player/Framework Activity Player Destinations")]
     [FrameworkApiStatus(
         FrameworkApiStatus.Experimental,
         "IF-ADR-021 Model B Activity-owned explicit Player relocation authoring surface.")]

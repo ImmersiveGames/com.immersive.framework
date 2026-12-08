@@ -9,7 +9,7 @@ namespace Immersive.Framework.ActivityFlow
     /// Use this under an ActivityContentContribution root when no custom gameplay script is needed.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Activity Content Lifecycle Events")]
+    [AddComponentMenu("Immersive Framework/Framework Activity Entry and Exit Events")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "Baseline surface kept for development use until the owning roadmap phase stabilizes it.")]
     public sealed class ActivityContentLifecycleEvents : ActivityContentBehaviour
     {

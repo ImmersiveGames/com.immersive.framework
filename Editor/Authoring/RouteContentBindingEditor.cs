@@ -11,8 +11,8 @@ namespace Immersive.Framework.Editor.Authoring
     internal sealed class RouteContentContributionEditor : UnityEditor.Editor
     {
         private static readonly GUIContent HeaderLabel = new GUIContent(
-            "Route Content Contribution",
-            "Declares one scene-local Route content boundary. Route lifecycle callbacks are dispatched to receivers in this GameObject subtree.");
+            "Route lifecycle callbacks",
+            "Associates this group with a Route so its components receive entry and exit callbacks. It does not load or unload scenes or control object visibility.");
 
         private static readonly GUIContent RouteLabel = new GUIContent(
             "Route",

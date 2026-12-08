@@ -1,6 +1,7 @@
 # IF-ADR-041 — Route-Scoped Activity Transition Observation
 
 Status: **Accepted — Implemented / Tested / Integrated / Validated**
+Current maturity boundaries: [Amendment 001 — Stable Observer Registration](IF-ADR-041-AMENDMENT-001-STABLE-OBSERVER-REGISTRATION.md); [Amendment 002 — Stable Route Content Lifecycle](IF-ADR-041-AMENDMENT-002-STABLE-ROUTE-CONTENT-LIFECYCLE.md)
 Proposed: **2026-10-03**
 Type: architecture / Activity Flow / Route composition
 Depends on: **IF-ADR-001, IF-ADR-039, IF-ADR-040**
@@ -16,7 +17,7 @@ ActivityFlow remains the sole owner of Activity transition preparation, commit a
 
 The notification is delivered exactly once for each committed Activity transition, after Activity content Exit/Enter callbacks complete and before the outgoing Activity content is released. A Route exit that commits `CurrentActivity == null` is observed before the Route composition is released. Failed or uncommitted transitions produce no notification.
 
-Observers are discovered from explicit Route composition roots and follow the binding and release lifetime in IF-ADR-040. The mechanism uses no event bus, singleton, polling or global scene lookup.
+Observers are discovered from explicit Route composition roots and follow the binding and release lifetime in IF-ADR-040. RouteActivityTransitionObserverBinding is the independent Stable registration target; RouteContentContribution and its callback/observer-discovery path are Stable under Amendment 002. The mechanism uses no event bus, singleton, polling or global scene lookup.
 
 ## Ownership
 
@@ -49,7 +50,7 @@ namespace Immersive.Framework.RouteLifecycle
 }
 ```
 
-`PreviousActivity` is null on initial entry; `CurrentActivity` is null when the Route exits to Activity None. The receiver exposes no transition command or mutable Activity state. Implementations are scene-authored beneath a Route composition contribution; ActivityFlow dispatches through the current explicit Route scope.
+`PreviousActivity` is null on initial entry; `CurrentActivity` is null when the Route exits to Activity None. The receiver exposes no transition command or mutable Activity state. The selected registration component is RouteActivityTransitionObserverBinding beneath a Route-owned composition root. Existing Experimental consumers may continue placing observers beneath RouteContentContribution. ActivityFlow dispatches through the current explicit Route scope.
 
 ## Scope
 

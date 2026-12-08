@@ -13,7 +13,7 @@ namespace Immersive.Framework.CycleReset
     /// It does not resolve lifecycle state or execute reset; it forwards to its explicitly bound runtime port.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Cycle Reset/Route Cycle Reset Trigger")]
+    [AddComponentMenu("Immersive Framework/Cycle Reset/Framework Reset Route Cycle")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "F11F public authored trigger for Route Cycle Reset requests.")]
     public sealed class RouteCycleResetTrigger : MonoBehaviour
     {

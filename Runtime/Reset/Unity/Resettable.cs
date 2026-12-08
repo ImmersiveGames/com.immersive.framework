@@ -14,7 +14,7 @@ namespace Immersive.Framework.Reset.Unity
     /// A nested Resettable is a collection boundary; capabilities below it belong to the nested unit.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Reset/Resettable")]
+    [AddComponentMenu("Immersive Framework/Reset/Framework Reset Object")]
     [FrameworkApiStatus(
         FrameworkApiStatus.Experimental,
         "IF-ADR-035 RESET-035-B Resettable registered by owner-aware Route/Activity transactions.")]

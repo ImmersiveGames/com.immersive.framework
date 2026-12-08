@@ -7,7 +7,7 @@ namespace Immersive.Framework.Actors
 {
     /// <summary>Explicit access to the Session runtime's live Groups from a committed Framework content owner.</summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Actors/Actor Group Access")]
+    [AddComponentMenu("Immersive Framework/Actors/Framework Actor Groups")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "IF-ADR-051 owner-bound Group creation, membership and query surface.")]
     public sealed class ActorGroupAccessBinding : MonoBehaviour
     {

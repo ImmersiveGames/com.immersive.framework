@@ -12,7 +12,7 @@ namespace Immersive.Framework.ActivityFlow
     /// runtime configuration path. ActivityFlow remains the occurrence authority.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Activity Readiness Participant")]
+    [AddComponentMenu("Immersive Framework/Framework Activity Setup Requirement")]
     [FrameworkApiStatus(
         FrameworkApiStatus.Experimental,
         "M03 authorable Activity readiness participant.")]

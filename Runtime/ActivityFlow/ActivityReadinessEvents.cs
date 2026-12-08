@@ -6,7 +6,7 @@ namespace Immersive.Framework.ActivityFlow
 {
     /// <summary>Explicit scene observer for Activity readiness presentation. It never decides readiness.</summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Activity Readiness Events")]
+    [AddComponentMenu("Immersive Framework/Framework Activity Readiness Events")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "M03 authorable Activity readiness UI observer.")]
     public sealed class ActivityReadinessEvents : MonoBehaviour
     {

@@ -4,6 +4,10 @@ Current work and next actions live on the mutable tracker:
 
 - [IF-TRACK-Framework](../Tracking/IF-TRACK-Framework.md)
 
+Approved API maturity route — staged execution; each Stable promotion remains decision-gated:
+
+- [1.x API Maturity and 2.0 Readiness v1](IF-PLAN-1X-API-MATURITY-AND-2.0-READINESS.v1.md)
+
 Active immutable distribution plan:
 
 - [OpenUPM Signed Distribution v2](IF-PLAN-OPENUPM-SIGNED-DISTRIBUTION.v2.md)

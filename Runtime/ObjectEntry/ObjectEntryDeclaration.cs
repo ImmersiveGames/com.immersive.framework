@@ -8,7 +8,7 @@ namespace Immersive.Framework.ObjectEntry
 {
     /// <summary>Declares Object Entry requiredness and its optional stable boundary identity.</summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Object Entry/Object Entry Declaration")]
+    [AddComponentMenu("Immersive Framework/Object Entry/Framework Tracked Object Identity")]
     [FrameworkApiStatus(FrameworkApiStatus.Experimental, "Scene-authored Object Entry metadata admitted under its transaction owner.")]
     public sealed class ObjectEntryDeclaration : MonoBehaviour
     {

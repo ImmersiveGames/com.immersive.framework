@@ -7,7 +7,7 @@ namespace Immersive.Framework.Actors
     /// Explicit observation evidence owned by one Actor occurrence.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Actors/Camera Subject")]
+    [AddComponentMenu("Immersive Framework/Actors/Framework Actor Camera Target")]
     [FrameworkApiStatus(
         FrameworkApiStatus.Experimental,
         "CAMERA-038 Actor occurrence observation Transform; IF-ADR-050 D07 requires targets outside replaceable composition mounts.")]

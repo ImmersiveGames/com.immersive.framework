@@ -6,9 +6,15 @@ using System.Reflection;
 using Immersive.Framework.Actors;
 using Immersive.Framework.ApiStatus;
 using Immersive.Framework.Authoring;
+using Immersive.Framework.ActivityFlow;
+using Immersive.Framework.ContentFlow;
 using Immersive.Framework.Identity;
+using Immersive.Framework.LocalContribution;
+using Immersive.Framework.Loading;
 using Immersive.Framework.ObjectEntry;
+using Immersive.Framework.Performance;
 using Immersive.Framework.PlayerSlots;
+using Immersive.Framework.RouteLifecycle;
 using NUnit.Framework;
 using UnityEditor.PackageManager;
 
@@ -133,6 +139,87 @@ namespace Immersive.Framework.Identity.Tests
             foreach (string name in governedNames)
             {
                 StringAssert.Contains("| `" + name + "` |", governance);
+            }
+        }
+
+        [Test]
+        public void StableLifecycleDependencyContracts_MatchPublicApiAndKeepBridgesExperimental()
+        {
+            Type[] stableContracts =
+            {
+                typeof(RouteActivityTransitionObserverBinding),
+                typeof(RouteActivityTransitionContext),
+                typeof(IRouteActivityTransitionObserver),
+                typeof(ActivityContentContribution),
+                typeof(ActivityContentBehaviour),
+                typeof(ActivityContentLifecycleContext),
+                typeof(ActivityContentLifecyclePhase),
+                typeof(IActivityContentLifecycleReceiver),
+                typeof(RouteContentContribution),
+                typeof(RouteContentBehaviour),
+                typeof(RouteContentLifecycleContext),
+                typeof(RouteContentLifecyclePhase),
+                typeof(IRouteContentLifecycleReceiver),
+                typeof(LocalContentId),
+                typeof(LocalContentScopeKind),
+                typeof(FrameworkContentRequiredness)
+            };
+
+            Type[] experimentalBoundaries =
+            {
+                typeof(ActivityContentLifecycleEvents),
+                typeof(RouteContentLifecycleEvents),
+                typeof(LocalContentIdentity)
+            };
+
+            string packageRoot = PackageInfo.FindForAssembly(typeof(FrameworkIdentityKey).Assembly).resolvedPath;
+            string publicApi = File.ReadAllText(Path.Combine(packageRoot, "Documentation~", "API", "Public-API.md"));
+            string[] apiRows = publicApi.Replace("\r", string.Empty).Split('\n');
+            AssertApiStatuses(stableContracts, FrameworkApiStatus.Stable, apiRows);
+            AssertApiStatuses(experimentalBoundaries, FrameworkApiStatus.Experimental, apiRows);
+        }
+
+        [Test]
+        public void ActivityVisibilityContracts_AreStableAndListedInPublicApi()
+        {
+            Type[] contracts =
+            {
+                typeof(ActivityVisibilityRule),
+                typeof(ActivityVisibilityEvaluation),
+                typeof(ActivityVisibilityMatchMode),
+                typeof(ActivityVisibilityNoActivePolicy)
+            };
+
+            string packageRoot = PackageInfo.FindForAssembly(typeof(FrameworkIdentityKey).Assembly).resolvedPath;
+            string publicApi = File.ReadAllText(Path.Combine(packageRoot, "Documentation~", "API", "Public-API.md"));
+            string[] apiRows = publicApi.Replace("\r", string.Empty).Split('\n');
+            AssertApiStatuses(contracts, FrameworkApiStatus.Stable, apiRows);
+        }
+
+        [Test]
+        public void LoadingProgressContract_IsStableAndListedInPublicApi()
+        {
+            string packageRoot = PackageInfo.FindForAssembly(typeof(FrameworkIdentityKey).Assembly).resolvedPath;
+            string publicApi = File.ReadAllText(Path.Combine(packageRoot, "Documentation~", "API", "Public-API.md"));
+            string[] apiRows = publicApi.Replace("\r", string.Empty).Split('\n');
+            AssertApiStatuses(new[] { typeof(LoadingProgress) }, FrameworkApiStatus.Stable, apiRows);
+        }
+
+        private static void AssertApiStatuses(Type[] contracts, FrameworkApiStatus expectedStatus, string[] apiRows)
+        {
+            foreach (Type contract in contracts)
+            {
+                FrameworkApiStatusAttribute metadata = contract.GetCustomAttribute<FrameworkApiStatusAttribute>(false);
+                Assert.That(metadata, Is.Not.Null, contract.FullName + " is missing its maturity attribute.");
+                Assert.That(metadata.Note, Is.Not.Empty, contract.FullName);
+                Assert.That(metadata.Status, Is.EqualTo(expectedStatus), contract.FullName);
+
+                string apiEntry = apiRows.Single(line =>
+                {
+                    string[] columns = line.Split('|');
+                    return columns.Length > 2 && columns[1].Contains("`" + contract.Name + "`");
+                });
+                StringAssert.Contains(expectedStatus.ToString(), apiEntry, contract.Name);
             }
         }
 
@@ -374,6 +461,64 @@ namespace Immersive.Framework.Identity.Tests
                     {
                         string[] columns = line.Split('|');
                         return columns.Length > 2 && columns[1].Contains("`" + contract.Name + "`");
+                    });
+                StringAssert.Contains("Experimental", apiEntry, contract.Name);
+            }
+        }
+
+        [Test]
+        public void ProjectFrameRateAuthoringContracts_AreStableWhileDiagnosticsRemainExperimentalAndListedInPublicApi()
+        {
+            Type[] stableContracts =
+            {
+                typeof(ApplicationFrameRatePolicy),
+                typeof(ApplicationFrameRateMode)
+            };
+
+            foreach (Type contract in stableContracts)
+            {
+                AssertStable(contract);
+            }
+
+            Type[] experimentalDiagnostics =
+            {
+                typeof(ApplicationFrameRateApplicationResult),
+                typeof(ApplicationFrameRateApplicationStatus)
+            };
+
+            foreach (Type contract in experimentalDiagnostics)
+            {
+                FrameworkApiStatusAttribute metadata = contract.GetCustomAttribute<FrameworkApiStatusAttribute>(false);
+                Assert.That(metadata, Is.Not.Null, contract.FullName + " is missing its maturity attribute.");
+                Assert.That(metadata.Status, Is.EqualTo(FrameworkApiStatus.Experimental), contract.FullName);
+                Assert.That(metadata.Note, Is.Not.Empty, contract.FullName);
+            }
+
+            string packageRoot = PackageInfo.FindForAssembly(typeof(FrameworkIdentityKey).Assembly).resolvedPath;
+            string publicApi = File.ReadAllText(Path.Combine(packageRoot, "Documentation~", "API", "Public-API.md"));
+
+            foreach (Type contract in stableContracts)
+            {
+                string apiEntry = publicApi
+                    .Replace("\r", string.Empty)
+                    .Split('\n')
+                    .Single(line =>
+                    {
+                        string[] columns = line.Split('|');
+                        return columns.Length > 2 && columns[1].Contains(((char)96).ToString() + contract.Name + ((char)96));
+                    });
+                StringAssert.Contains("Stable", apiEntry, contract.Name);
+            }
+
+            foreach (Type contract in experimentalDiagnostics)
+            {
+                string apiEntry = publicApi
+                    .Replace("\r", string.Empty)
+                    .Split('\n')
+                    .Single(line =>
+                    {
+                        string[] columns = line.Split('|');
+                        return columns.Length > 2 && columns[1].Contains(((char)96).ToString() + contract.Name + ((char)96));
                     });
                 StringAssert.Contains("Experimental", apiEntry, contract.Name);
             }

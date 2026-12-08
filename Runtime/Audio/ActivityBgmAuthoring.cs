@@ -9,12 +9,12 @@ using UnityEngine;
 namespace Immersive.Framework.Audio
 {
     /// <summary>
-    /// API status: Experimental. Activity content authoring that publishes explicit BGM intent to
+    /// Stable optional Activity content authoring that publishes explicit BGM intent to
     /// the persistent FrameworkBgmDirector injected by the Audio assembly runtime.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Audio/Activity BGM Authoring")]
-    [FrameworkApiStatus(FrameworkApiStatus.Experimental, "BGM-CONTINUITY-1 Activity BGM intent adapter.")]
+    [AddComponentMenu("Immersive Framework/Audio/Framework Activity Music")]
+    [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable optional Activity BGM authoring under IF-ADR-013 Amendment 001.")]
     public sealed class ActivityBgmAuthoring : ActivityContentBehaviour, IFrameworkBgmDirectorConsumer
     {
         [SerializeField] private ActivityAsset assignedActivity;

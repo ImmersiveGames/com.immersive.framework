@@ -331,7 +331,7 @@ waiting Activity active
   show return-to-Baseline request
 ```
 
-`ActivityVisibilityRule` controls presentation only. `ActivityRequestTrigger` / Game Flow remains the request path and `ActivityFlowRuntime` remains readiness authority. It does not make the Route-owned menu Activity-owned.
+`ActivityVisibilityRule` is a Stable presentation-only contract under [IF-ADR-009 Amendment 002](../Architecture/ADRs/IF-ADR-009-AMENDMENT-002-STABLE-ACTIVITY-VISIBILITY-BOUNDARY.md). `ActivityRequestTrigger` / Game Flow remains the request path and `ActivityFlowRuntime` remains readiness authority. The rule does not make the Route-owned menu Activity-owned.
 
 ## Advanced and runtime diagnostics
 

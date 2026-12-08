@@ -15,7 +15,7 @@ namespace Immersive.Framework.GameFlow
     /// Designed for UnityEvents/UI Buttons to invoke requests, while publishing typed Foundation events for results.
     /// </summary>
     [DisallowMultipleComponent]
-    [AddComponentMenu("Immersive Framework/Activity Request Trigger")]
+    [AddComponentMenu("Immersive Framework/Framework Request Activity")]
     [FrameworkApiStatus(FrameworkApiStatus.Stable, "Stable authored Game Flow request trigger for Route/Activity navigation. Breaking changes require ADR/migration.")]
     public sealed class ActivityRequestTrigger : MonoBehaviour
     {

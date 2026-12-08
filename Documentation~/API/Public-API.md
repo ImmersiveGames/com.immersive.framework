@@ -2,24 +2,28 @@
 
 This is a curated map of supported consumer surfaces, not a list of every public C# type. Follow the linked guide for normal usage and check each row’s maturity before depending on it.
 
+See [Public Unity Component Catalog](Unity-Component-Catalog.md) for GameObject components, Inspector titles, Add Component paths, naming recommendations and serialization boundaries.
+
 ## Compatibility baseline
 
 Framework `1.1.0` remains the first official Stable compatibility baseline.
-Package version `1.2.0` is Stable; compatibility guarantees
-apply to each contract classified Stable under
+Framework `1.2.0` was the first Stable release in the `1.2.x` line. The
+changelog records `1.2.3` as the current published Stable package. Stable
+compatibility guarantees apply only to
+each contract classified Stable under
 [IF-GOV-001](../Architecture/Governance/IF-GOV-001-API-MATURITY-AND-VALIDATION-GOVERNANCE.md)
 and [IF-ADR-047](../Architecture/ADRs/IF-ADR-047-Initial-Stable-Baseline-and-Versioning-Policy.md).
 Earlier releases, including 1.0.2 and `1.1.0-preview.*`, remain historical and
 do not establish a compatibility or migration obligation to this baseline.
-This package release does not change the per-type categories below or promote
-an Experimental or Internal contract. The current 1.2.0 additions to Actor and
-Object Entry APIs remain Experimental unless a row explicitly states otherwise.
+Package releases do not promote an Experimental or Internal contract. The accepted Activity/Route lifecycle, optional Audio BGM, Activity visibility, `LoadingProgress` and project frame-rate contracts are Stable in the local 1.3.0 candidate; this candidate is unpublished and is not part of the published 1.2.3 artifact. Package version alone does not make an Actor, Object Entry or gameplay input surface Stable.
 
 ## Maturity and categories
 
 The package uses type-level `FrameworkApiStatusAttribute` metadata to classify types as `Stable`, `Experimental`, `Internal`, `Deferred`, `Removed` or `DevelopmentTooling`. A Stable type can still have a scope limitation, and one authoring workflow may combine types of different maturity. See [API maturity governance](../Architecture/Governance/IF-GOV-001-API-MATURITY-AND-VALIDATION-GOVERNANCE.md).
 
 ## API maturity metadata
+
+During the approved 1.x review, the [source-indexed contract ledger](../Architecture/Reconciliation/IF-API-MATURITY-1X-LEDGER.v1.md) supplements this curated map with Experimental declarations and provisional dispositions. The ledger is traceability, not independent maturity authority; its member-level reconciliation remains in progress.
 
 | Surface | Category / maturity | Purpose |
 |---|---|---|
@@ -83,7 +87,10 @@ Guide: [Object Entry Occurrence Queries](../Guides/Object-Entry-Occurrence-Queri
 | Surface | Category / maturity | Purpose |
 |---|---|---|
 | `ImmersiveFrameworkSettingsAsset` | Project Settings asset · Stable | Owns framework-level project settings. |
-| `ApplicationFrameRatePolicy` | Project Settings policy · Experimental | Declares requested application frame-rate behavior within platform limits; it is not per-application configuration. |
+| `ApplicationFrameRatePolicy` | Project Settings policy · Stable | Serialized mode, targetFrameRate and vSyncCount fields/defaults; validates policy intent and declares application-level frame pacing, not per-application configuration. Stable from the next eligible MINOR after 1.2.3. |
+| `ApplicationFrameRateMode` | Project Settings policy enum · Stable | Stable serialized values: UseUnityDefaults=0, TargetFrameRate=10, VerticalSync=20. |
+| `ApplicationFrameRateApplicationResult` | Runtime diagnostic declaration · Experimental | Typed result has no public consumer access path in the current Framework host. |
+| `ApplicationFrameRateApplicationStatus` | Runtime diagnostic declaration · Experimental | Typed status has no public consumer access path in the current Framework host. |
 
 Guide: [Application Frame Rate](../Guides/Application-Frame-Rate-Usage.md). Check the tracker for current validation scope.
 
@@ -97,7 +104,10 @@ Guide: [Application Frame Rate](../Guides/Application-Frame-Rate-Usage.md). Chec
 | `FlowRequestOutcome`, `FlowRequestEventPhase` | Request event vocabulary · Stable | Coarse public outcome and event phase only; detailed framework result kinds remain outside this contract. |
 | `RouteContentSceneEntry`, `ActivityContentSceneEntry`, `ActivityContentSceneLoadMode`, `ActivityContentReleasePolicy`, `ActivityVisualTransitionMode` | Serialized content declarations · Stable | Stable declarations and stored intent; their presence does not independently guarantee that every declared scene or transition behavior executes. Runtime ownership and execution remain governed by [IF-ADR-006](../Architecture/ADRs/IF-ADR-006-Loading-Transition-Persistence-and-Diagnostics.md), [IF-ADR-007](../Architecture/ADRs/IF-ADR-007-Activity-Entry-Readiness-and-Reveal-Gating.md), [IF-ADR-008](../Architecture/ADRs/IF-ADR-008-Persistent-Application-Content-Composition.md) and [IF-ADR-011](../Architecture/ADRs/IF-ADR-011-Participant-Aware-Activity-Readiness-Loading-Progress.md). |
 | `RouteRequestTriggerUnityEventBridge`, `ActivityRequestTriggerUnityEventBridge`, `RouteRequestTriggerEvent`, `ActivityRequestTriggerEvent` | Request event adapters/payloads · Stable | UnityEvent delivery and request event data for the corresponding triggers; they do not own navigation authority. |
-| `RouteActivityTransitionContext`, `IRouteActivityTransitionObserver` | Lifecycle observer · Experimental | Read-only, Route-scoped observation of one committed Activity transition, including previous/current Activity, source and reason. It cannot request or control Activity Flow. |
+| `RouteContentContribution`, `RouteContentBehaviour`, `IRouteContentLifecycleReceiver`, `RouteContentLifecycleContext`, `RouteContentLifecyclePhase` | Route-owned content lifecycle · Stable | Explicit Route-owned scene content and descendant Enter/Exit callbacks. Contributions may be in the Primary Scene or an execution-ready Additional Scene in that Route's profile. Discovery starts only from loaded roots in the active Route composition and requires the exact assigned Route asset; unrelated loaded scenes are not searched. Enter is parent-first; Exit is child-first; inactive descendants are included and receiver failures are isolated. `localContentId` is explicit identity data but is not required for Route callback dispatch. `Requiredness` is declarative metadata and does not reject Route transitions. This contribution hierarchy can also host Stable Route Activity observers; `RouteActivityTransitionObserverBinding` remains the independent registration option. See [Scene Lifecycle Events](../Guides/Scene-Lifecycle-Events.md), [IF-ADR-041](../Architecture/ADRs/IF-ADR-041-Route-Scoped-Activity-Transition-Observation.md) and [Amendment 002](../Architecture/ADRs/IF-ADR-041-AMENDMENT-002-STABLE-ROUTE-CONTENT-LIFECYCLE.md). |
+| `RouteContentLifecycleEvents` | Route Inspector callback bridge · Experimental | Serialized UnityEvent adapter for Route content. The Stable base/interface/context path is available for typed callbacks. |
+| `RouteActivityTransitionContext`, `IRouteActivityTransitionObserver` | Lifecycle observer · Stable | Read-only facts and one callback for each committed Activity transition in the active Route scope. Initial entry has a null PreviousActivity; clearing has a null CurrentActivity. Delivery follows Activity Exit/Enter and precedes outgoing content release; failed pre-commit transitions produce no callback. The callback cannot control Activity Flow. |
+| `RouteActivityTransitionObserverBinding` | Route Activity observer registration · Stable | Place beneath a loaded root in the active Route composition to discover observers on that object and its descendants. Registration follows hierarchy membership: disabled markers/observers and inactive GameObjects remain registered until the marker or observer is removed or the Route scope is released. Explicit Route scope supplies ownership; the binding has no Route-content identity or requiredness fields. Overlapping binding/legacy discovery notifies each observer once. |
 
 Guide: [Game Flow](../Guides/Game-Flow.md); [Activity Readiness](../Guides/Activity-Readiness.md).
 
@@ -114,7 +124,9 @@ Guide: [Activity Readiness](../Guides/Activity-Readiness.md).
 
 | Surface | Category / maturity | Purpose |
 |---|---|---|
-| `LoadingSurfacePolicy`, `ILoadingSurfaceAdapter`, `ILoadingSurfaceProgressPresentationAdapter`, `IAsyncLoadingSurfaceAdapter`, `UnityLoadingSurfaceAdapter` | Loading policy/presentation adapters · Experimental | Compose an explicit persistent loading presentation; determinate progress requires a progress-capable adapter. |
+| `LoadingProgress` | Normalized Loading progress scalar · Stable | Immutable finite value in the inclusive range 0–1; `FromPercent` converts 0–100 and `PercentRounded` rounds midpoints away from zero. This value alone does not promise a UI, supported adapter or readiness progress. See [IF-ADR-006 Amendment 001](../Architecture/ADRs/IF-ADR-006-AMENDMENT-001-STABLE-LOADING-PROGRESS.md). |
+| `LoadingSurfacePolicy`, `ILoadingSurfaceAdapter`, `ILoadingSurfaceProgressPresentationAdapter`, `UnityLoadingSurfaceAdapter` | Loading policy/presentation adapters · Experimental | Persistent presentation and its request/result contracts remain Experimental. `LoadingSurfacePolicy` currently has no serialized GameApplication field or runtime decision path; do not treat it as an active configured policy. Determinate progress requires a progress-capable adapter. |
+| `IAsyncLoadingSurfaceAdapter` | Async Loading adapter extension · Experimental | Optional Awaitable show/update/hide extension. It remains separately Experimental pending consumer and lifecycle evidence. |
 | `ITransitionEffectAdapter`, `IAsyncTransitionEffectAdapter`, `UnityFadeCurtainEffectAdapter` | Transition presentation adapters · Experimental | Present covered transitions; these adapters do not own Route or Activity flow. |
 
 Guide: [Game Flow](../Guides/Game-Flow.md), [Activity Readiness](../Guides/Activity-Readiness.md). Wait Covered has explicit transition and persistent surface prerequisites.
@@ -125,6 +137,7 @@ Guide: [Game Flow](../Guides/Game-Flow.md), [Activity Readiness](../Guides/Activ
 |---|---|---|
 | `SceneProvidedLocalPlayerAuthoring` | Authoring component · Stable | Declares a scene-authored Local Player candidate, Slot/Profile references and admission timing. Its required `ActorProfile` and admission timing type have separate Experimental maturity. |
 | `LocalPlayerHostAuthoring` | Authoring component · Stable | Explicit technical Host boundary for PlayerInput, ActorMount and Actor Runtime Host configuration. Manager provisioning remains Experimental. |
+| `PlayerGameplayInputReader`, `IPlayerGameplayInputReader` | Actor-local gameplay input reader · Experimental | Optional Actor endpoint bound by the Framework to the exact current Activity gameplay input occurrence. Accepts `InputActionReference` as stable action identity and reads from the bound `PlayerInput`'s exact Gameplay Action Map only while gameplay is ready and available. It does not author bindings, own `PlayerInput`, or change map posture. Reuse the Input Actions asset assigned to `PlayerInput`. See [Player Gameplay Input Usage](../Guides/Player-Gameplay-Input-Usage.md). |
 | `PlayerSlotProfile` | Profile · Stable for Scene-Provided use | Owns a stable Slot ID and presentation metadata; optional default Actor intent is separate from runtime allocation. |
 | `ActorProfile` | Profile · Experimental | Reusable Actor identity/classification and ordered references to Base content part assets. The `visual` key uses the Actor root's existing `VisualContentMount`; the profile does not own an Actor occurrence or its spatial state. Existing inline or legacy serialized data requires the explicit part-asset migration before materialization; no Runtime fallback is used. |
 | `GroupId` | Identity value · Experimental | Typed identity of one logical Group, independent of `ActorId`, membership and physical occurrences. |
@@ -222,6 +235,7 @@ Reset authoring is Experimental. The supported consumer model is semantic author
 | `Resettable` | Authoring component · Experimental | One independently executable Reset subject and hierarchy boundary for local Reset capabilities. Nested Resettables form independent boundaries. |
 | `ResetComposition` | Authoring component · Experimental | Resolves a deterministic set of Resettables. It is not itself a Reset subject. |
 | `ResetRequestTrigger` | Request component · Experimental | Sole normal Reset request surface for Object, Composition, CurrentActivity and CurrentRoute targets. |
+| `ActivityRestartTrigger`, `ActivityRestartTriggerEvent`, `ActivityRestartResult`, `ActivityRestartResultStatus` | Activity restart request/results · Experimental | Clears and re-enters an Activity while executing its selected ResetTarget. Use this component for restart; it is not a substitute for ordinary Reset requests. See [Reset Usage](../Guides/Reset-Usage.md). |
 | `ResetTarget`, `ResetObjectTarget`, `ResetCompositionTarget` | Target values · Experimental | Express semantic target intent and Direct/Stable addressing without exposing registry mechanics. |
 | `ResetMembership` | Authoring policy · Experimental | Controls CurrentActivity/CurrentRoute inclusion independently from content ownership. |
 | `ResetReferenceMode` | Addressing policy · Experimental | Selects Direct typed references or Stable IF-ADR-014 addressing for Object/Composition. |
@@ -236,7 +250,11 @@ Guide: [Reset Usage](../Guides/Reset-Usage.md). Architecture: [IF-ADR-035](../Ar
 
 ## Optional Audio
 
-`ActivityBgmAuthoring` and `FrameworkBgmDirector` are Experimental optional BGM surfaces. Audio is not required to start an application.
+The Audio assembly and BGM feature are optional; Framework Core does not require Audio to start an application. The following contract is Stable when `Immersive.Framework.Audio` is enabled with the `com.immersive.audio` provider boundary at v0.2.4 or newer.
+
+| Surface | Category / maturity | Purpose |
+|---|---|---|
+| `RouteBgmAuthoring`, `ActivityBgmAuthoring`, `FrameworkBgmDirector`, `FrameworkBgmRoutePolicy`, `FrameworkBgmActivityPolicy`, `FrameworkBgmOperationResult`, `FrameworkBgmOperation`, `FrameworkBgmOperationOutcome` | Optional Audio BGM intent and logical outcomes · Stable | Independent Route/Activity intent policies, explicit Director operations and provider-confirmed logical outcomes. The Framework owns intent and confirmed evidence; the Audio provider owns physical playback and transition execution. Stable status does not guarantee audibility, fade/crossfade behavior or timing. See [IF-ADR-013 Amendment 001](../Architecture/ADRs/IF-ADR-013-AMENDMENT-001-STABLE-OPTIONAL-BGM-CONTRACT.md). |
 
 Guide: [Audio Usage](../Guides/Audio-Usage.md).
 
@@ -251,6 +269,11 @@ Guide: [Logging Usage](../Guides/Logging-Usage.md).
 | Surface | Category / maturity | Purpose |
 |---|---|---|
 | `SceneLifecycleEvents` | Observer component · Experimental | Observes events for Framework-managed scene scope; it does not replace Unity SceneManager or create a general lifecycle authority. |
+| `ActivityContentContribution`, `ActivityContentBehaviour`, `IActivityContentLifecycleReceiver`, `ActivityContentLifecycleContext`, `ActivityContentLifecyclePhase` | Activity-owned content and lifecycle callbacks · Stable | Explicit Activity plus localContentId ownership with descendant Enter/Exit receivers. Use the base/interface when callback code needs the immutable transition context. Invalid Required contributions may reject before commit; invalid Optional contributions are non-blocking. Visibility remains a separate ActivityVisibilityRule contract. Shared ID/scope/requiredness values are listed below. See [Scene Lifecycle Events](../Guides/Scene-Lifecycle-Events.md) and [IF-ADR-009 Amendment 001](../Architecture/ADRs/IF-ADR-009-AMENDMENT-001-STABLE-CONTENT-CONTRIBUTION-BOUNDARY.md). |
+| `ActivityContentLifecycleEvents` | Activity Inspector callback bridge · Experimental | Serialized UnityEvent adapter without lifecycle context parameters; use the Stable receiver/base-class path for typed callbacks. |
+| `LocalContentId`, `LocalContentScopeKind`, `FrameworkContentRequiredness` | Shared local contribution values · Stable | `LocalContentId` is explicit, normalized and ordinally compared; its default is invalid. `LocalContentScopeKind` values are Unknown=0 and SceneAuthored=10. `FrameworkContentRequiredness` values are Optional=0 and Required=10; each owning contract defines whether and how that value affects behavior. `LocalContentIdentity` remains Experimental. See [IF-ADR-009 Amendment 001](../Architecture/ADRs/IF-ADR-009-AMENDMENT-001-STABLE-CONTENT-CONTRIBUTION-BOUNDARY.md). |
+| `LocalContentIdentity` | Local content identity composition · Experimental | Combines the stable local ID with broader scope/owner metadata and depends on Experimental `FrameworkContentScope`. Use `LocalContentId` and `LocalContentScopeKind` directly when only the stable value vocabulary is needed. See [IF-ADR-009 Amendment 001](../Architecture/ADRs/IF-ADR-009-AMENDMENT-001-STABLE-CONTENT-CONTRIBUTION-BOUNDARY.md). |
+| `ActivityVisibilityRule`, `ActivityVisibilityEvaluation`, `ActivityVisibilityMatchMode`, `ActivityVisibilityNoActivePolicy` | Activity presentation visibility · Stable | Evaluates an explicit Activity list and match/no-active policies, then controls only the rule GameObject presentation state. Invalid rules are ignored and non-blocking. It does not own content, Requiredness or transition readiness. See [Scene Lifecycle Events](../Guides/Scene-Lifecycle-Events.md) and [IF-ADR-009 Amendment 002](../Architecture/ADRs/IF-ADR-009-AMENDMENT-002-STABLE-ACTIVITY-VISIBILITY-BOUNDARY.md). |
 
 Guide: [Scene Lifecycle Events](../Guides/Scene-Lifecycle-Events.md).
 
